@@ -45,6 +45,7 @@ function demo() {
     <button class="btn grande" hidden>Continuar o simulado: pergunta 2 de ${N} →</button>`;
   el.querySelectorAll(".op").forEach(b => b.onclick = () => {
     const ok = corrige(el, b, q), p = el.querySelector(".btn");
+    registra("q1");
     p.hidden = false;
     p.onclick = () => iniciar("simulado", { q, ok });
   });
@@ -57,6 +58,7 @@ function faixaPlacas() {
 
 // `feita` = pergunta já respondida na demonstração ({q, ok}): entra como a 1ª das 10.
 function iniciar(m, feita) {
+  registra("inicio");
   modo = m; i = feita ? 1 : 0; acertos = feita && feita.ok ? 1 : 0;
   fila = m === "placas" ? embaralha(Object.keys(PLACAS)).slice(0, N).map(questaoPlaca)
     : feita ? [feita.q, ...embaralha(QUESTOES.filter(q => q !== feita.q)).slice(0, N - 1)]
@@ -88,6 +90,7 @@ function mostrar() {
 }
 
 function resultado() {
+  registra("fim");
   const pct = acertos / N, faixa = pct >= 0.8 ? 2 : pct >= 2 / 3 ? 1 : 0;
   const ver = (modo === "placas" ? [
     "As placas ainda estão confundindo. Elas são uma boa parte da prova.",
@@ -123,7 +126,7 @@ function resultado() {
         <li><b>Plano de 14 dias</b>, 1 hora por dia</li>
         <li><b>Passo a passo do processo</b>, custos e o site oficial dos 27 DETRANs</li></ul>
         <p class="preco">R$ ${PRECO} <small>pagamento único, PDF na hora</small></p>
-        <a class="btn grande" href="${linkCompra("site-" + modo)}">Quero o guia completo →</a>
+        <a class="btn grande" href="${linkCompra("site-" + modo)}" onclick="registra('compra-simulado')">Quero o guia completo →</a>
         <p class="nota-legal">Garantia de 7 dias pela Hotmart: se não gostar, pede o dinheiro de volta. Material independente, sem vínculo com o DETRAN. Nenhum material garante aprovação: o guia organiza o estudo do que cai na prova.</p>
       </div>
     </div>
@@ -131,5 +134,6 @@ function resultado() {
   ativaFx($("#quiz"));
 }
 
+registra("simulado-pagina");
 demo();
 faixaPlacas();

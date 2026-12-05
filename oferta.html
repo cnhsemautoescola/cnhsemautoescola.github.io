@@ -151,7 +151,9 @@
 </div></footer>
 <script src="config.js"></script><script src="fx.js"></script>
 <script>
+registra("oferta");
 document.querySelectorAll("a.compra").forEach(a => {
+  a.addEventListener("click", () => registra("compra-oferta"));
   if (CHECKOUT) a.href = CHECKOUT + (CHECKOUT.includes("?") ? "&" : "?") + "src=site-oferta";
   else if (a.getAttribute("href") === "#") a.href = "#comprar";
 });
