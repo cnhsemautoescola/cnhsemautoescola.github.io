@@ -294,3 +294,7 @@ footer b,footer a{color:var(--txt)}
 .zap svg{width:30px;height:30px;fill:#fff;flex:none}
 .zap span{display:none}
 @media (min-width:900px){.zap{bottom:24px;padding:12px 18px 12px 12px}.zap span{display:inline}}
+/* 6 páginas (placas, simulado, prática): 3 colunas; etiqueta diz de qual material é a página, para não prometer o complemento como parte do guia */
+.miolo.seis{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.miolo a[data-tag]::before{content:attr(data-tag);position:absolute;left:10px;top:10px;z-index:1;padding:6px 10px;border-radius:999px;font:600 11.5px/1.2 var(--sans);color:#1b1303;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 6px 16px -6px #000}
+.miolo a[data-tag="Guia"]::before{background:#EEEAE1}
