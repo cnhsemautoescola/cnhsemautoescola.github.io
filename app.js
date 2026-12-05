@@ -66,7 +66,7 @@ function resultado() {
       <h3 class="pronto">Sua nota está pronta.</h3>
       <p class="mut">Antes de ver: na prova do DETRAN são <b>30 questões</b> e você precisa de <b>20 acertos</b>.
       Estas ${N} saíram do guia, que tem <b>150 questões comentadas e 3 simulados completos</b>.</p>
-      <a class="btn grande" href="${linkCompra("site-simulado")}" onclick="registra('compra-simulado')">Quero o guia por R$ ${PRECO} →</a>
+      <a class="btn grande compra" href="${linkCompra("site-simulado")}" onclick="registra('compra-simulado')">Quero o guia por R$ ${PRECO} →</a>
       <button class="btn fan grande" id="ver-nota">Ver minha nota</button>
     </div>
     <div class="resultado" id="nota" hidden>
@@ -76,7 +76,7 @@ function resultado() {
       </div>
       <p class="veredito">${ver}</p>
       <p class="mut">Você fez <b>${Math.round(pct * 100)}%</b>. Para passar na prova são 20 de 30 (67%).</p>
-      <a class="btn grande" href="${linkCompra("site-nota")}" onclick="registra('compra-nota')">Quero o guia completo →</a>
+      <a class="btn grande compra" href="${linkCompra("site-nota")}" onclick="registra('compra-nota')">Quero o guia completo →</a>
       <button class="btn fan" onclick="iniciar()">Refazer com outras perguntas</button>
     </div>`;
   $("#ver-nota").onclick = () => {
