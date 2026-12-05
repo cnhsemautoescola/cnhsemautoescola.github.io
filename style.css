@@ -273,3 +273,8 @@ footer b,footer a{color:var(--txt)}
   .js .rev{opacity:1;transform:none}
   .anel .pr{stroke-dashoffset:var(--alvo)}
 }
+.oferta .seguro{list-style:none;display:grid;gap:12px;padding:16px 0 0;margin:18px 0 0;border-top:1px solid var(--line2)}
+.oferta .seguro li{padding:0;display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--mut)}
+.seguro b{display:block;color:var(--txt);font-weight:600;font-size:14px}
+.seguro svg{flex:none;width:32px;height:32px;padding:6px;border-radius:50%;border:1px solid var(--gold);fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.oferta .seguro li::before{content:none}
