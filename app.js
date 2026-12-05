@@ -1,24 +1,13 @@
-// Motor dos quizzes: "simulado" (5 questões da amostra do e-book) e "placas" (5 placas reais).
-// 5 e não 10, e a oferta antes da nota: pedido do usuário (05/12/2026), para o grátis não matar a vontade de comprar.
+// Simulado de 5 questões dentro da página de venda (página única, pedido do usuário em 05/12/2026).
+// Tudo acontece no cartão #demo; no fim a oferta vem antes da nota, para o grátis não matar a vontade de comprar.
 const N = 5, L = "ABCD", ANEL = 339.3;  // ANEL = comprimento do círculo do resultado (2πr, r = 54)
-let fila = [], i = 0, acertos = 0, modo = "";
 const $ = s => document.querySelector(s);
-const placaSrc = c => IMG[c];
+let fila = [], i = 0, acertos = 0;
 
 function embaralha(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
 
 function linkCompra(origem) {
-  return CHECKOUT ? CHECKOUT + (CHECKOUT.includes("?") ? "&" : "?") + "src=" + origem : "oferta.html";
-}
-
-function questaoPlaca(cod) {
-  const grupo = GRUPOS.find(g => g.c.includes(cod)).c.filter(c => c !== cod);
-  const mesmoTipo = Object.keys(PLACAS).filter(c => c[0] === cod[0] && c !== cod && !grupo.includes(c));
-  const erradas = embaralha(grupo).concat(embaralha(mesmoTipo)).slice(0, 3).map(c => PLACAS[c]);
-  const tipo = cod[0] === "R" ? "regulamentação" : "advertência";
-  return { t: cod[0] === "R" ? "Regulamentação" : "Advertência", img: cod, p: "O que esta placa significa?", c: PLACAS[cod], e: erradas,
-           x: `${cod}: ${PLACAS[cod]}. É uma placa de ${tipo}${cod[0] === "R" ? ": desobedecer é infração" : ": avisa o que vem à frente"}.`,
-           f: "Anexo II do CTB / Manual Brasileiro de Sinalização de Trânsito" };
+  return CHECKOUT ? CHECKOUT + (CHECKOUT.includes("?") ? "&" : "?") + "src=" + origem : "#comprar";
 }
 
 function opcoes(q) {
@@ -38,117 +27,65 @@ function corrige(raiz, b, q) {
   return ok;
 }
 
-// Primeira pergunta já aberta na página: a pessoa responde ali mesmo e segue para as outras 9.
-function demo() {
-  const el = $("#demo"), q = embaralha(QUESTOES)[0];
-  el.innerHTML = `<div class="qtopo"><span class="tag">${q.t}</span><span>Pergunta 1 de ${N}</span></div>
-    <p class="pergunta">${q.p}</p>${opcoes(q)}
-    <button class="btn grande" hidden>Continuar o simulado: pergunta 2 de ${N} →</button>`;
-  el.querySelectorAll(".op").forEach(b => b.onclick = () => {
-    const ok = corrige(el, b, q), p = el.querySelector(".btn");
-    registra("q1");
-    p.hidden = false;
-    p.onclick = () => iniciar("simulado", { q, ok });
-  });
-}
-
-function faixaPlacas() {
-  const imgs = embaralha(Object.keys(PLACAS)).slice(0, 12).map(c => `<img src="${placaSrc(c)}" alt="" loading="lazy">`).join("");
-  $("#faixa-placas").innerHTML = `<div>${imgs}${imgs}</div>`;  // duas vezes: a faixa rola sem emenda
-}
-
-// `feita` = pergunta já respondida na demonstração ({q, ok}): entra como a 1ª das N.
-function iniciar(m, feita) {
-  registra("inicio");
-  modo = m; i = feita ? 1 : 0; acertos = feita && feita.ok ? 1 : 0;
-  fila = m === "placas" ? embaralha(Object.keys(PLACAS)).slice(0, N).map(questaoPlaca)
-    : feita ? [feita.q, ...embaralha(QUESTOES.filter(q => q !== feita.q)).slice(0, N - 1)]
-    : embaralha(QUESTOES).slice(0, N);
-  document.querySelectorAll(".some-no-quiz").forEach(e => e.style.display = "none");
-  $("#quiz").style.display = "block";
-  mostrar(); window.scrollTo(0, 0);
+function iniciar() {
+  fila = embaralha(QUESTOES).slice(0, N); i = 0; acertos = 0;
+  mostrar();
 }
 
 function mostrar() {
-  const q = fila[i];
-  $("#quiz .wrap").innerHTML = `
-    <div class="qcab"><a class="sair" href="./">← Sair</a><span>${acertos} ${acertos === 1 ? "acerto" : "acertos"} até aqui</span></div>
-    <div class="cartao quiz-card">
-      <div class="qtopo"><span class="tag">${q.t}</span><span>Pergunta ${i + 1} de ${N}</span></div>
-      <div class="barra"><i style="width:${i / N * 100}%"></i></div>
-      ${q.img ? `<img class="qplaca" src="${placaSrc(q.img)}" alt="Placa de trânsito">` : ""}
-      <p class="pergunta">${q.p}</p>${opcoes(q)}
-      <button class="btn grande" id="prox" hidden>${i + 1 < N ? "Próxima pergunta →" : "Ver meu resultado →"}</button>
-    </div>`;
-  const cartao = $("#quiz .quiz-card");
-  cartao.querySelectorAll(".op").forEach(b => b.onclick = () => {
-    if (corrige(cartao, b, q)) acertos++;
-    const p = $("#prox");
+  const el = $("#demo"), q = fila[i];
+  el.innerHTML = `<div class="qtopo"><span class="tag">${q.t}</span><span>Pergunta ${i + 1} de ${N}</span></div>
+    <div class="barra"><i style="width:${i / N * 100}%"></i></div>
+    <p class="pergunta">${q.p}</p>${opcoes(q)}
+    <button class="btn grande" hidden>${i + 1 < N ? "Próxima pergunta →" : "Ver meu resultado →"}</button>`;
+  el.querySelectorAll(".op").forEach(b => b.onclick = () => {
+    if (corrige(el, b, q)) acertos++;
+    if (i === 0) registra("q1");
+    const p = el.querySelector(".btn");
     p.hidden = false;
-    p.onclick = () => { i++; i < N ? mostrar() : resultado(); window.scrollTo(0, 0); };
+    p.onclick = () => {
+      i++;
+      i < N ? mostrar() : resultado();
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
     p.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 }
 
 function resultado() {
   registra("fim");
-  const pct = acertos / N, faixa = pct === 1 ? 2 : pct >= 2 / 3 ? 1 : 0;
-  const ver = (modo === "placas" ? [
-    "As placas ainda estão confundindo. Elas são uma boa parte da prova.",
-    "Você reconhece a maioria das placas, mas ainda erra as parecidas.",
-    `Muito bem! Mas foram só ${N} placas: a prova cobra dezenas delas, e as parecidas é que derrubam.`
-  ] : [
+  const el = $("#demo"), pct = acertos / N, faixa = pct === 1 ? 2 : pct >= 2 / 3 ? 1 : 0;
+  const ver = [
     "Neste ritmo você ainda não passaria. A boa notícia: dá para resolver estudando o que realmente cai.",
     "Neste ritmo você passaria, mas no limite. Na prova real, um dia de nervoso derruba a nota.",
     `Muito bem! Mas foram só ${N} perguntas: a prova tem 30, de todos os temas. Treine com simulados completos antes de agendar.`
-  ])[faixa];
-  const outro = modo === "placas" ? "simulado" : "placas";
-  $("#quiz .wrap").innerHTML = `
-    <div class="cartao resultado">
+  ][faixa];
+  el.innerHTML = `
+    <div class="fim-teste">
       <p class="eyebrow centro">Você terminou as ${N} perguntas</p>
       <h3 class="pronto">Sua nota está pronta.</h3>
-      <p class="mut">Antes de ver: na prova do DETRAN são <b>30 questões</b> e você precisa de <b>20 acertos</b>. Isto foi só uma amostra de ${N}.
-      As outras perguntas, com a resposta comentada e o artigo da lei, estão no guia.</p>
+      <p class="mut">Antes de ver: na prova do DETRAN são <b>30 questões</b> e você precisa de <b>20 acertos</b>.
+      Estas ${N} saíram do guia, que tem <b>150 questões comentadas e 3 simulados completos</b>.</p>
+      <a class="btn grande" href="${linkCompra("site-simulado")}" onclick="registra('compra-simulado')">Quero o guia por R$ ${PRECO} →</a>
+      <button class="btn fan grande" id="ver-nota">Ver minha nota</button>
     </div>
-    <div class="oferta">
-      <div class="livro" data-tilt="14" data-base="-20"><img src="capa-ebook.jpg" alt="Capa do guia CNH Sem Autoescola"></div>
-      <div>
-        <h3>Treine com a prova completa, não só com ${N} perguntas</h3>
-        <p class="mut">O guia <b style="color:var(--txt)">CNH Sem Autoescola</b> tem o caminho completo para tirar a carteira pela regra nova:</p>
-        <ul><li><b>150 questões comentadas</b>, cada resposta com o artigo da lei</li>
-        <li><b>3 simulados de 30 questões</b>, no formato da prova</li>
-        <li><b>Plano de 14 dias</b>, 1 hora por dia</li>
-        <li><b>Passo a passo do processo</b>, custos e o site oficial dos 27 DETRANs</li></ul>
-        <p class="preco">R$ ${PRECO} <small>pagamento único, PDF na hora</small></p>
-        <a class="btn grande" href="${linkCompra("site-" + modo)}" onclick="registra('compra-simulado')">Quero o guia completo →</a>
-        <p class="nota-legal">Garantia de 7 dias pela Hotmart: se não gostar, pede o dinheiro de volta. Material independente, sem vínculo com o DETRAN. Nenhum material garante aprovação: o guia organiza o estudo do que cai na prova.</p>
-      </div>
-    </div>
-    <div class="centro"><button class="btn fan" id="ver-nota">Ver minha nota →</button></div>
-    <div class="cartao resultado" id="nota" hidden>
-      <p class="eyebrow centro">Seu resultado</p>
+    <div class="resultado" id="nota" hidden>
       <div class="anel f${faixa}">
         <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="54"/><circle class="pr" cx="60" cy="60" r="54" style="--alvo:${(ANEL * (1 - pct)).toFixed(1)}"/></svg>
         <div class="nota"><span>${acertos}<small>/${N}</small></span></div>
       </div>
       <p class="veredito">${ver}</p>
       <p class="mut">Você fez <b>${Math.round(pct * 100)}%</b>. Para passar na prova são 20 de 30 (67%).</p>
-      <a class="btn grande" href="${linkCompra("site-" + modo)}" onclick="registra('compra-nota')">Quero o guia por R$ ${PRECO} →</a>
-      <div class="botoes centro">
-        <button class="btn fan" onclick="iniciar('${modo}')">Refazer com outras perguntas</button>
-        <button class="btn fan" onclick="iniciar('${outro}')">${outro === "simulado" ? "Fazer o simulado geral" : "Fazer o quiz das placas"}</button>
-      </div>
-    </div>
-    <p class="centro"><a href="oferta.html">Ver o que tem dentro do guia →</a></p>`;
+      <a class="btn grande" href="${linkCompra("site-nota")}" onclick="registra('compra-nota')">Quero o guia completo →</a>
+      <button class="btn fan" onclick="iniciar()">Refazer com outras perguntas</button>
+    </div>`;
   $("#ver-nota").onclick = () => {
     registra("nota");
-    $("#ver-nota").parentElement.remove();
+    $(".fim-teste").remove();
     $("#nota").hidden = false;
-    $("#nota").scrollIntoView({ behavior: "smooth", block: "start" });
+    ativaFx(el);
   };
-  ativaFx($("#quiz"));
 }
 
-registra("simulado-pagina");
-demo();
-faixaPlacas();
+registra("pagina");
+iniciar();
