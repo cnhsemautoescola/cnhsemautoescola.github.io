@@ -6,8 +6,8 @@ let fila = [], i = 0, acertos = 0;
 
 function embaralha(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
 
-function linkCompra(origem) {
-  return CHECKOUT ? CHECKOUT + (CHECKOUT.includes("?") ? "&" : "?") + "src=" + origem : "#comprar";
+function linkCompra(o) {
+  return CHECKOUT ? CHECKOUT + (CHECKOUT.includes("?") ? "&" : "?") + "src=" + origem() + "-" + o : "#comprar";
 }
 
 function opcoes(q) {

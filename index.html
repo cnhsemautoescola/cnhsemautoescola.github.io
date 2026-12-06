@@ -98,7 +98,7 @@
 <script>
 document.querySelectorAll("a.compra").forEach(a => {
   a.addEventListener("click", () => registra("compra-oferta"));
-  if (CHECKOUT) a.href = CHECKOUT + (CHECKOUT.includes("?") ? "&" : "?") + "src=site-oferta";
+  if (CHECKOUT) a.href = CHECKOUT + (CHECKOUT.includes("?") ? "&" : "?") + "src=" + origem() + "-site-oferta";
   else if (a.getAttribute("href") === "#") a.href = "#comprar";
 });
 // Barra de compra fixa: nada de preço enquanto a pessoa está no teste; aparece depois que ela passou do teste
