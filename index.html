@@ -158,13 +158,20 @@ addEventListener("keydown", e => { const d = zoom.open && { ArrowRight: 1, Arrow
 // Vídeo de venda: o navegador só deixa tocar sozinho sem som; ao tocar no aviso, volta do início com som e sem repetir.
 const vv = document.getElementById("vsl-video"), vs = document.getElementById("vsl-som");
 let somLigado = false;
-const comSom = () => { if (somLigado) return; somLigado = true; vv.muted = false; vv.loop = false; vv.currentTime = 0; vv.controls = true; vv.play(); vs.remove(); registra("vsl-som"); };
+const mudo = () => { vv.muted = true; vv.play().catch(() => {}); };
+const comSom = () => { if (somLigado) return; somLigado = true;
+  vv.muted = false; vv.loop = false; vv.currentTime = 0;
+  vv.play().then(() => { vv.controls = true; vs.remove(); registra("vsl-som"); })
+    .catch(() => { somLigado = false; mudo(); }); }; // toque que o navegador não aceita (ex.: rolagem): segue mudo e tocando
 vs.onclick = comSom;
 vv.addEventListener("click", () => { if (vv.muted) comSom(); });
-// O navegador só deixa tocar com som sozinho para quem já usa o site; tenta, e se bloquear liga no 1º toque em qualquer lugar.
-vv.muted = false;
-vv.play().then(() => { somLigado = true; vv.loop = false; vv.controls = true; vs.remove(); registra("vsl-som-auto"); })
-  .catch(() => { vv.muted = true; vv.play(); ["pointerup", "keydown"].forEach(t => addEventListener(t, comSom, { once: true })); });
+["pointerup", "touchend", "click", "keydown"].forEach(t => addEventListener(t, comSom)); // 1º toque em qualquer lugar liga o som
+mudo();
+// Som sem toque só existe no computador (e só para quem já visitou); no celular a tentativa pausa o vídeo, então nem tenta.
+if (matchMedia("(min-width: 900px)").matches) {
+  vv.muted = false;
+  vv.play().then(() => { somLigado = true; vv.loop = false; vv.controls = true; vs.remove(); registra("vsl-som-auto"); }).catch(mudo);
+}
 // Contador até o fim do preço de lançamento (15/12/2026 23:59, horário de MS). Prazo real: o preço sobe na Hotmart nessa data.
 const FIM = new Date("2026-12-15T23:59:59-04:00");
 const relogio = () => {
