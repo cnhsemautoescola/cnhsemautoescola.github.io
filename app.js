@@ -29,6 +29,7 @@ function corrige(raiz, b, q) {
 
 function iniciar() {
   fila = embaralha(QUESTOES).slice(0, N); i = 0; acertos = 0;
+  $("#demo").classList.remove("fim");
   mostrar();
 }
 
@@ -52,39 +53,41 @@ function mostrar() {
   });
 }
 
+// A nota aparece na hora (06/12/2026): segurar a nota atrás da oferta afastava (4 terminaram, 0 clicaram em nada).
+// Logo abaixo da nota vem a oferta curta, com o preço só agora, depois que a pessoa sentiu a prova.
 function resultado() {
-  registra("fim");
+  registra("fim"); registra("nota");
+  document.body.classList.add("terminou");
   const el = $("#demo"), pct = acertos / N, faixa = pct === 1 ? 2 : pct >= 2 / 3 ? 1 : 0;
   const ver = [
-    "Neste ritmo você ainda não passaria. A boa notícia: dá para resolver estudando o que realmente cai.",
-    "Neste ritmo você passaria, mas no limite. Na prova real, um dia de nervoso derruba a nota.",
-    `Muito bem! Mas foram só ${N} perguntas: a prova tem 30, de todos os temas. Treine com simulados completos antes de agendar.`
+    "Do jeito que está, você reprovaria.",
+    "Passaria, mas no limite.",
+    "Mandou bem! Mas foram só 5."
   ][faixa];
+  const sub = [
+    "Na prova real: 30 questões, precisa acertar 20.",
+    "Na prova real: 30 questões. Nervoso derruba a nota.",
+    "A prova real tem 30. Treine com simulados completos."
+  ][faixa];
+  el.classList.add("fim");  // o cartão sai do amarelo de placa e vira o cartão escuro da oferta
   el.innerHTML = `
-    <div class="fim-teste">
-      <p class="eyebrow centro">Você terminou as ${N} perguntas</p>
-      <h3 class="pronto">Sua nota está pronta.</h3>
-      <p class="mut">Antes de ver: na prova do DETRAN são <b>30 questões</b> e você precisa de <b>20 acertos</b>.
-      Estas ${N} saíram do guia, que tem <b>150 questões comentadas e 3 simulados completos</b>.</p>
-      <a class="btn grande compra" href="${linkCompra("site-simulado")}" onclick="registra('compra-simulado')">Quero o guia por R$ ${PRECO} →</a>
-      <button class="btn fan grande" id="ver-nota">Ver minha nota</button>
-    </div>
-    <div class="resultado" id="nota" hidden>
+    <div class="resultado">
       <div class="anel f${faixa}">
         <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="54"/><circle class="pr" cx="60" cy="60" r="54" style="--alvo:${(ANEL * (1 - pct)).toFixed(1)}"/></svg>
         <div class="nota"><span>${acertos}<small>/${N}</small></span></div>
       </div>
       <p class="veredito">${ver}</p>
-      <p class="mut">Você fez <b>${Math.round(pct * 100)}%</b>. Para passar na prova são 20 de 30 (67%).</p>
-      <a class="btn grande compra" href="${linkCompra("site-nota")}" onclick="registra('compra-nota')">Quero o guia completo →</a>
-      <button class="btn fan" onclick="iniciar()">Refazer com outras perguntas</button>
-    </div>`;
-  $("#ver-nota").onclick = () => {
-    registra("nota");
-    $(".fim-teste").remove();
-    $("#nota").hidden = false;
-    ativaFx(el);
-  };
+      <p class="mut">${sub}</p>
+    </div>
+    <div class="mini-oferta">
+      <p class="mo-tit">Treine até passar</p>
+      <ul class="ico"><li>✅ <b>150</b> questões comentadas</li><li>📝 <b>3</b> simulados de 30</li><li>📱 Passo a passo da CNH</li></ul>
+      <p class="mo-preco">R$ ${PRECO} <small>PDF na hora · garantia de 7 dias</small></p>
+      <a class="btn grande compra" href="${linkCompra("site-nota")}" onclick="registra('compra-nota')">Quero o guia por R$ ${PRECO} →</a>
+      <a class="mo-ver" href="#guia">Ver as páginas do guia antes ↓</a>
+    </div>
+    <button class="refaz" onclick="iniciar()">Refazer com outras perguntas</button>`;
+  ativaFx(el);
 }
 
 registra("pagina");

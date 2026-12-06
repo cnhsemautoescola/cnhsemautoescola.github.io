@@ -1,5 +1,5 @@
 :root{
-  --ink:#090C12;--ink2:#0D1119;--card:#131823;
+  --ink:#0A1426;--ink2:#0E1B32;--card:#15233D;
   --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.17);
   --txt:#EEEAE1;--mut:#A1A8B6;
   --gold:#E3B45A;--gold2:#F6D98F;--goldd:#B8872B;
@@ -298,3 +298,62 @@ footer b,footer a{color:var(--txt)}
 .miolo.seis{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .miolo a[data-tag]::before{content:attr(data-tag);position:absolute;left:10px;top:10px;z-index:1;padding:6px 10px;border-radius:999px;font:600 11.5px/1.2 var(--sans);color:#1b1303;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 6px 16px -6px #000}
 .miolo a[data-tag="Guia"]::before{background:#EEEAE1}
+
+/* ===== Versão "teste primeiro" (06/12/2026) =====
+   1ª tela = a 1ª questão num cartão amarelo de placa de advertência, o mesmo visual dos Reels (quem vem do vídeo reconhece).
+   Verde continua só no botão de compra e na resposta certa. */
+.pula{font:600 13.5px/1 var(--sans);color:var(--mut);text-decoration:none;padding:10px 4px}
+.pula:hover{color:var(--gold2)}
+.abre{padding:22px 0 40px;background:radial-gradient(90% 50% at 50% 0,rgba(255,204,0,.12),transparent 70%)}
+.abre h1{font-size:clamp(31px,5.4vw,54px)}
+.abre .eyebrow{margin-bottom:12px}
+.sub{color:var(--mut);margin:10px 0 18px;font-size:16px;line-height:1.45}
+#demo{scroll-margin-top:72px}
+.placa-card{position:relative;border-radius:20px;padding:20px 18px 22px;background:#FFCC00;color:#14110a;
+  border:3px solid #14110a;box-shadow:0 0 0 4px #FFCC00,0 30px 70px -30px rgba(255,204,0,.55)}
+.placa-card .qtopo{color:#3b3214;font-weight:600}
+.placa-card .tag{background:#14110a;color:#FFCC00}
+.placa-card .barra{background:rgba(20,17,10,.18)}
+.placa-card .barra i{background:#14110a}
+.placa-card .pergunta{color:#14110a;font-weight:600;margin:16px 0 12px}
+.placa-card .op{background:#fffdf3;border:2px solid rgba(20,17,10,.22);color:#14110a;font-weight:500}
+.placa-card .op b{border-color:#14110a;color:#14110a}
+.placa-card .op:hover:not([disabled]){border-color:#14110a;background:#fff;transform:translateX(3px)}
+.placa-card .op[disabled]:not(.certa):not(.errada){opacity:.55}
+.placa-card .op.certa{border-color:#14833f;background:#dff7e8}
+.placa-card .op.certa b{background:#1FAF5C;border-color:#1FAF5C;color:#fff}
+.placa-card .op.errada{border-color:#c63b31;background:#fde3e0}
+.placa-card .op.errada b{background:#E2483D;border-color:#E2483D;color:#fff}
+.placa-card .expl{background:#fffdf3;border:2px solid rgba(20,17,10,.18);border-left:5px solid #14110a;color:#14110a}
+.placa-card .expl .s{color:#14833f}.placa-card .expl .n{color:#c63b31}
+.placa-card .expl .lei{color:#4a4128}
+.placa-card .btn.grande:not(.compra){background:#14110a;color:#FFCC00;box-shadow:none}
+/* terminou: vira o cartão escuro da oferta */
+.placa-card.fim{background:var(--card);color:var(--txt);border:1px solid rgba(227,180,90,.55);box-shadow:0 30px 80px -30px rgba(227,180,90,.35)}
+.placa-card.fim .resultado{padding:6px 0 4px}
+.placa-card.fim .veredito{font-size:26px;margin-bottom:8px}
+.pular{text-align:center;margin:16px 0 0;font-size:14px}
+.pular a{color:var(--mut)}
+.mini-oferta{margin-top:18px;padding:18px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line2);text-align:left}
+.mo-tit{font:500 21px/1.2 var(--serif);margin:0 0 8px}
+.mini-oferta ul{list-style:none;padding:0;margin:0 0 12px}
+.mini-oferta li{position:relative;padding:4px 0 4px 24px;font-size:15px;color:var(--mut)}
+.mini-oferta li b{color:var(--txt)}
+.mini-oferta li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.mo-preco{font:500 38px/1 var(--serif);color:var(--gold);margin:6px 0 14px}
+.mo-preco small{display:block;font:500 13px/1.4 var(--sans);color:var(--mut);margin-top:6px}
+.mo-ver{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--mut)}
+.refaz{display:block;margin:14px auto 0;background:none;border:0;color:var(--mut);font:500 14px var(--sans);text-decoration:underline;cursor:pointer}
+.ancora{font-size:14px;color:var(--mut);margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--no);background:rgba(242,109,98,.07);border-radius:0 10px 10px 0}
+/* 4 páginas do próprio guia, com legenda curta embaixo */
+.miolo.quatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+.miolo a>span{display:block;margin-top:10px;font-size:14px;font-weight:600;text-align:center}
+.miolo a::after{bottom:44px}
+#guia .nums{margin-top:34px}
+@media(max-width:880px){
+  .miolo a{width:62%}
+  #guia .sec-h{margin-bottom:22px}
+}
+/* listas com ícone no lugar do ✓ (06/12/2026: menos texto, mais figura) */
+.oferta .ico li,.mini-oferta .ico li{padding-left:0}
+.oferta .ico li::before,.mini-oferta .ico li::before{content:none}

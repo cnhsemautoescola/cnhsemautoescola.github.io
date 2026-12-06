@@ -2,6 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><title>CNH Sem Autoescola</title>
 <!-- A oferta e o simulado viraram uma página só (05/12/2026): este endereço antigo, usado no anúncio C, leva para lá. -->
 <link rel="canonical" href="./">
-<script>location.replace("./" + location.search + location.hash)</script>
+<!-- 06/12/2026: quem vem do anúncio C já viu o guia e o preço no vídeo, então cai direto nas páginas do guia (#guia), não no teste. -->
+<script>location.replace("./" + location.search + (location.hash || "#guia"))</script>
 <meta http-equiv="refresh" content="0;url=./">
 </head><body><p><a href="./">Toque aqui para abrir o guia CNH Sem Autoescola.</a></p></body></html>
