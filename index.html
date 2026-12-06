@@ -157,9 +157,14 @@ zoom.onclick = e => { const d = e.target.dataset.d; d ? vai(atual() + +d, true) 
 addEventListener("keydown", e => { const d = zoom.open && { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); vai(atual() + d, true); } });
 // Vídeo de venda: o navegador só deixa tocar sozinho sem som; ao tocar no aviso, volta do início com som e sem repetir.
 const vv = document.getElementById("vsl-video"), vs = document.getElementById("vsl-som");
-const comSom = () => { vv.muted = false; vv.loop = false; vv.currentTime = 0; vv.controls = true; vv.play(); vs.remove(); registra("vsl-som"); };
+let somLigado = false;
+const comSom = () => { if (somLigado) return; somLigado = true; vv.muted = false; vv.loop = false; vv.currentTime = 0; vv.controls = true; vv.play(); vs.remove(); registra("vsl-som"); };
 vs.onclick = comSom;
 vv.addEventListener("click", () => { if (vv.muted) comSom(); });
+// O navegador só deixa tocar com som sozinho para quem já usa o site; tenta, e se bloquear liga no 1º toque em qualquer lugar.
+vv.muted = false;
+vv.play().then(() => { somLigado = true; vv.loop = false; vv.controls = true; vs.remove(); registra("vsl-som-auto"); })
+  .catch(() => { vv.muted = true; vv.play(); ["pointerup", "keydown"].forEach(t => addEventListener(t, comSom, { once: true })); });
 // Contador até o fim do preço de lançamento (15/12/2026 23:59, horário de MS). Prazo real: o preço sobe na Hotmart nessa data.
 const FIM = new Date("2026-12-15T23:59:59-04:00");
 const relogio = () => {
