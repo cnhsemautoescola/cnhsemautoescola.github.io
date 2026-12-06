@@ -28,9 +28,13 @@
   <p class="eyebrow centro">Edição 2027 · regra nova</p>
   <h1>Não arrisque reprovar na prova do <em>DETRAN</em></h1>
   <div class="vsl-box">
-    <video id="vsl-video" src="vsl.mp4" poster="vsl-capa.jpg" autoplay muted playsinline loop preload="auto"></video>
+    <video id="vsl-video" autoplay muted playsinline loop preload="auto"></video>
     <button class="vsl-som" id="vsl-som" type="button">🔊 Toque para ouvir</button>
   </div>
+  <script>// computador (tela larga) = vídeo horizontal grande; celular = vertical. Escolhido antes de baixar qualquer um.
+  (() => { const h = matchMedia("(min-width: 900px)").matches, v = document.getElementById("vsl-video");
+    if (h) { v.parentElement.classList.add("h"); document.getElementById("vsl-som").textContent = "🔊 Clique para ouvir"; }
+    v.poster = h ? "vsl-h-capa.jpg" : "vsl-capa.jpg"; v.src = h ? "vsl-h.mp4" : "vsl.mp4"; })();</script>
   <p class="vsl-preco"><b>R$ <span class="preco-txt">19,90</span></b></p>
   <p class="prazo" id="prazo">Preço de lançamento até 15/12 · depois R$ 29,90<br><span id="relogio"></span></p>
   <a class="btn grande compra" href="#" data-o="site-vsl" data-e="compra-vsl">Quero o guia agora →</a>

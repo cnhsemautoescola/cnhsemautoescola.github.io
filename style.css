@@ -372,3 +372,5 @@ footer b,footer a{color:var(--txt)}
 .vsl .compra{width:min(100%,420px)}
 .selos.centro{justify-content:center}
 @media (prefers-reduced-motion:reduce){.vsl-som{animation:none}}
+.vsl-box.h{width:min(100%,960px,max(560px,calc((100vh - 430px) * 16 / 9)));aspect-ratio:16/9}
+.vsl:has(.vsl-box.h) .wrap.estreito{max-width:1000px}
