@@ -374,3 +374,86 @@ footer b,footer a{color:var(--txt)}
 @media (prefers-reduced-motion:reduce){.vsl-som{animation:none}}
 .vsl-box.h{width:min(100%,960px,max(560px,calc((100vh - 430px) * 16 / 9)));aspect-ratio:16/9}
 .vsl:has(.vsl-box.h) .wrap.estreito{max-width:1000px}
+
+/* ---- Versão "primeira habilitação", TEMA CLARO (06/12/2026) ----
+   Pedido do usuário: o visual estava "muito preto, muito dark" e branco/amarelo em fundo preto "confunde a visão".
+   Regra das cores (o que conta é contraste e uma cor só para a ação): fundo claro + texto marinho (leitura e confiança),
+   azul = destaque, VERDE = só botões de compra, VERMELHO = só o prazo. As variáveis --gold* agora valem o azul de destaque. */
+:root{--ink:#F6F8FC;--ink2:#EAF0F9;--card:#FFFFFF;--line:rgba(11,30,66,.10);--line2:rgba(11,30,66,.20);
+  --txt:#0B1E42;--mut:#51607A;--gold:#1457D6;--gold2:#0F46B0;--goldd:#0C3A94;--ok:#17A552;--no:#D63026}
+body{background:var(--ink)}
+body::before{display:none}
+.topo{background:rgba(255,255,255,.88)}
+.fixo{background:rgba(255,255,255,.92);box-shadow:0 -10px 30px -18px rgba(11,30,66,.35)}
+.btn{color:#fff}
+.cartao{background:#fff;box-shadow:0 18px 44px -28px rgba(11,30,66,.35)}
+.selos li::before{color:var(--ok)}
+.oferta{border-color:rgba(20,87,214,.35);background:#fff;box-shadow:0 30px 70px -40px rgba(11,30,66,.45)}
+.miolo img{box-shadow:0 26px 50px -30px rgba(11,30,66,.6),0 0 0 1px var(--line)}
+.miolo a::after{color:#fff}
+.miolo a[data-tag]::before{color:#fff;background:#0B1E42}
+.miolo a[data-tag="Guia"]::before{color:#fff;background:var(--gold)}
+.zoom{color:#EEEAE1}
+.zoom button{color:#EEEAE1;border-color:rgba(255,255,255,.25)}
+.zl{color:#A1A8B6;border-color:rgba(255,255,255,.12)}
+.livro>img,.livro-in img{box-shadow:0 30px 60px -24px rgba(11,30,66,.7)}
+/* verde = ação (só nos botões de compra; o vídeo manda tocar no "botão verde") */
+.btn.compra{color:#fff;background:linear-gradient(180deg,#2FCB74,#17A552);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 34px -12px rgba(23,165,82,.75);font-weight:700}
+.btn.compra:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 42px -10px rgba(23,165,82,.9)}
+.vsl .btn.compra{animation:respira 2.2s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.03)}}
+/* vermelho = prazo */
+.urg{position:relative;z-index:41;text-align:center;font:600 13.5px/1.3 var(--sans);color:#fff;padding:9px 12px;margin:0;background:#C8281E}
+.urg b{color:#fff;font-variant-numeric:tabular-nums}
+.prazo{color:#C8281E}
+.urg.prazo{color:#fff;font-size:13.5px;margin:0}
+.conta{margin:14px auto 18px}
+.conta p{margin:0 0 10px;font-size:14px}
+.relogio{display:inline-flex;gap:8px}
+.relogio span{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:9px 6px 7px;border-radius:12px;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A2A22;background:#FDECEA;border:1px solid rgba(200,40,30,.35)}
+.relogio b{font:600 27px/1 var(--serif);letter-spacing:0;color:#C8281E;margin-bottom:5px;font-variant-numeric:tabular-nums}
+/* abertura: o cartaz do vídeo, desfocado e bem claro, vira a luz de fundo */
+.abre{background:none}
+.vsl{position:relative;isolation:isolate;overflow:hidden}
+.vsl::before{content:"";position:absolute;inset:-60px;z-index:-1;background:url(vsl-h-capa.jpg) center/cover;filter:blur(50px) saturate(1.2);opacity:.38}
+.vsl::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(246,248,252,.35),var(--ink) 94%)}
+.vsl h1{margin-bottom:8px}
+.vsl .sub{max-width:520px;margin:0 auto 16px;color:#33425F}
+.vsl-box{border:4px solid #fff;background:#DDE5F2;box-shadow:0 30px 70px -28px rgba(11,30,66,.55),0 0 0 1px var(--line)}
+.vsl-som{background:var(--gold);color:#fff}
+.vsl-preco small{font:500 13.5px/1 var(--sans);color:var(--mut);margin-left:6px}
+/* o que mudou */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mud{padding:26px 24px;border-radius:18px}
+.mud small{display:block;font:500 12.5px/1.3 var(--sans);color:var(--mut);text-decoration:line-through;text-decoration-color:var(--no);margin-bottom:12px}
+.mud b{display:block;font:500 25px/1.15 var(--serif);color:var(--gold2);margin-bottom:10px}
+.mud span{font-size:15px;color:var(--mut)}
+.alerta{margin:26px 0 0;padding:18px 20px;border-radius:14px;border:1px solid rgba(20,87,214,.3);background:#fff;font-size:16px}
+.alerta b{color:var(--gold2)}
+.como li.alvo{color:var(--txt)}
+.como li.alvo::before{background:var(--gold);color:#fff}
+#teste h2{margin-bottom:6px}
+@media(max-width:880px){.tres{grid-template-columns:1fr}.relogio span{min-width:56px}}
+@media (prefers-reduced-motion:reduce){.vsl .btn.compra{animation:none}}
+/* 1ª tela do celular: vídeo um pouco menor para o botão verde caber sem rolar; o relógio fica logo abaixo do botão */
+.vsl-box:not(.h){width:min(100%,360px,calc(41vh * 9 / 16))}
+.vsl-preco{margin:12px 0 10px}
+.vsl .conta{margin-top:16px}
+@media(max-width:880px){.vsl .sub{font-size:15px;margin-bottom:12px}.abre{padding-top:16px}}
+/* computador: título e subtítulo em uma linha, para o vídeo deitado ficar o maior possível na 1ª tela */
+.vsl:has(.vsl-box.h) h1,.vsl:has(.vsl-box.h) .sub{max-width:none}
+.vsl-box.h{width:min(100%,960px,max(560px,calc((100vh - 370px) * 16 / 9)))}
+/* teste de 5 questões no tema claro: cartão branco (o amarelo com preto cansava a vista) */
+.placa-card{background:#fff;color:var(--txt);border:1px solid var(--line2);box-shadow:0 30px 70px -40px rgba(11,30,66,.45)}
+.placa-card .qtopo{color:var(--mut)}
+.placa-card .tag{background:var(--gold);color:#fff}
+.placa-card .barra{background:var(--line2)}
+.placa-card .barra i{background:var(--gold)}
+.placa-card .pergunta{color:var(--txt)}
+.placa-card .op{background:var(--ink);border:1.5px solid var(--line2);color:var(--txt)}
+.placa-card .op b{border-color:var(--gold);color:var(--gold)}
+.placa-card .op:hover:not([disabled]){border-color:var(--gold);background:#fff}
+.placa-card .expl{background:var(--ink);border:1px solid var(--line2);border-left:5px solid var(--gold);color:var(--txt)}
+.placa-card .expl .lei{color:var(--mut)}
+.placa-card .btn.grande:not(.compra){background:var(--gold);color:#fff}
+.placa-card.fim{border-color:rgba(20,87,214,.35);box-shadow:0 30px 70px -40px rgba(11,30,66,.45)}

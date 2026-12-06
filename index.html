@@ -3,30 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0A1426">
-<title>Guia CNH Sem Autoescola 2027 | Não arrisque reprovar na prova do DETRAN</title>
-<meta name="description" content="Responda 5 questões do tipo que cai na prova teórica do DETRAN e veja sua nota na hora, com a resposta comentada. Depois, conheça o guia CNH Sem Autoescola (Edição 2027).">
-<meta property="og:description" content="5 perguntas, 1 minuto, nota na hora e resposta comentada com o artigo da lei.">
-<meta property="og:title" content="Você passaria na prova do DETRAN? Faça o teste grátis">
+<meta name="theme-color" content="#F6F8FC">
+<title>CNH Sem Autoescola 2027 | Guia para tirar a primeira habilitação estudando sozinho</title>
+<meta name="description" content="Vai tirar a primeira CNH? Pela regra nova o curso teórico é grátis e a prática pede só 2 horas. O guia mostra o passo a passo até a carteira e prepara você para a prova teórica do DETRAN: 150 questões comentadas e 3 simulados.">
+<meta property="og:description" content="Passo a passo até a carteira, 150 questões comentadas e 3 simulados para a prova teórica do DETRAN. Preço de lançamento até 15/12.">
+<meta property="og:title" content="Agora dá pra tirar a CNH sem autoescola: o guia para estudar sozinho">
 <meta property="og:image" content="https://cnhsemautoescola.github.io/capa-ebook.jpg">
 <script>document.documentElement.className="js"</script>
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261206">
+<link rel="stylesheet" href="style.css?v=20261206g">
 </head>
 <body>
-<!-- Versão "venda direta" (06/12/2026, pedido do usuário após 8 mil impressões sem venda): a 1ª tela é o vídeo de venda +
-     preço de lançamento com prazo real (R$ 19,90 até 15/12, depois R$ 29,90) + botão de compra. O simulado grátis desceu para
-     depois da oferta. Versão anterior: antigo-2026-12-06-teste-primeiro/. -->
+<!-- Versão "primeira habilitação" (06/12/2026, pedido do usuário): o público é quem AINDA VAI tirar a CNH, não quem reprovou.
+     Mensagem: pela regra nova (Res. Contran 1.020/2025) dá para tirar a CNH sem autoescola, e o guia ensina a estudar sozinho.
+     Cores: tema claro (ver o fim do style.css): texto marinho, azul no destaque, verde só no botão de compra, vermelho só no prazo.
+     Prazo REAL: R$ 19,90 até 15/12/2026, depois R$ 29,90. Versão anterior: antigo-2026-12-06-venda-direta-reprova/. -->
+<div class="urg prazo" id="urg"><span>🔥 Preço de lançamento <b>R$ <span class="preco-txt">19,90</span></b> termina em <b class="relogio-txt"></b></span></div>
 <header class="topo"><div class="wrap topo-in">
   <a class="marca" href="./"><b>CNH</b><span>Sem Autoescola</span></a>
-  <a class="pula" href="#guia">Ver o guia ↓</a>
+  <a class="pula" href="#caminho">Como funciona ↓</a>
 </div></header>
 
 <section class="abre vsl" id="vsl"><div class="wrap estreito">
-  <p class="eyebrow centro">Edição 2027 · regra nova</p>
-  <h1>Não arrisque reprovar na prova do <em>DETRAN</em></h1>
+  <p class="eyebrow centro">Primeira habilitação · regra nova</p>
+  <h1>Agora dá pra tirar a CNH <em>sem autoescola</em></h1>
+  <p class="sub">Vai fazer a prova do DETRAN pela primeira vez? Estude sozinho, do zero até a carteira.</p>
   <div class="vsl-box">
     <video id="vsl-video" autoplay muted playsinline loop preload="auto"></video>
     <button class="vsl-som" id="vsl-som" type="button">🔊 Toque para ouvir</button>
@@ -35,27 +38,59 @@
   (() => { const h = matchMedia("(min-width: 900px)").matches, v = document.getElementById("vsl-video");
     if (h) { v.parentElement.classList.add("h"); document.getElementById("vsl-som").textContent = "🔊 Clique para ouvir"; }
     v.poster = h ? "vsl-h-capa.jpg" : "vsl-capa.jpg"; v.src = h ? "vsl-h.mp4" : "vsl.mp4"; })();</script>
-  <p class="vsl-preco"><b>R$ <span class="preco-txt">19,90</span></b></p>
-  <p class="prazo" id="prazo">Preço de lançamento até 15/12 · depois R$ 29,90<br><span id="relogio"></span></p>
-  <a class="btn grande compra" href="#" data-o="site-vsl" data-e="compra-vsl">Quero o guia agora →</a>
+  <p class="vsl-preco"><b>R$ <span class="preco-txt">19,90</span></b> <small>pagamento único</small></p>
+  <a class="btn grande compra" href="#" data-o="site-vsl" data-e="compra-vsl">Quero começar a estudar hoje →</a>
+  <div class="prazo conta" aria-label="Tempo até o fim do preço de lançamento">
+    <p>Preço de lançamento · depois de 15/12 sobe para R$ 29,90</p>
+    <div class="relogio"><span><b data-r="d">0</b>dias</span><span><b data-r="h">00</b>horas</span><span><b data-r="m">00</b>min</span><span><b data-r="s">00</b>seg</span></div>
+  </div>
   <ul class="selos centro"><li>PDF na hora no e-mail</li><li>Pix ou cartão</li><li>Garantia de 7 dias</li></ul>
 </div></section>
 
+<section class="sec tom" id="mudou"><div class="wrap">
+  <div class="sec-h rev"><p class="eyebrow">O que mudou</p><h2>A autoescola deixou de ser <em>obrigatória</em></h2>
+    <p>É o que diz a regra nacional da primeira habilitação (Resolução Contran nº 1.020/2025).</p></div>
+  <div class="tres rev">
+    <div class="cartao mud"><small>Antes: curso pago na autoescola</small><b>Curso teórico grátis</b><span>Pela plataforma do Governo Federal, pela internet e no seu ritmo.</span></div>
+    <div class="cartao mud"><small>Antes: muitas horas obrigatórias</small><b>Só 2 horas de aula prática</b><span>É o mínimo nacional, com instrutor autônomo credenciado ou autoescola.</span></div>
+    <div class="cartao mud"><small>Antes: só o carro da autoescola</small><b>Pode ser no seu carro</b><span>Aula e exame no carro do instrutor, no seu ou no de alguém, dentro dos requisitos do DETRAN.</span></div>
+  </div>
+  <p class="alerta rev"><b>O que não mudou:</b> a prova teórica do DETRAN. São 30 questões e você precisa acertar 20. Sem o cursinho da autoescola, quem estuda é você. É para isso que o guia existe.</p>
+</div></section>
+
+<section class="sec" id="caminho"><div class="wrap col2 alto">
+  <div class="rev">
+    <p class="eyebrow">Do zero até a carteira</p>
+    <h2>O caminho, <em>passo a passo</em></h2>
+    <p class="lead">Você nunca fez isso antes, e tudo bem. O guia explica cada etapa, o que levar, onde fazer e o site oficial do DETRAN do seu estado.</p>
+    <a class="btn compra" href="#" data-o="site-caminho" style="margin-top:26px">Quero o guia por R$ <span class="preco-txt">19,90</span> →</a>
+  </div>
+  <ol class="como rev d1">
+    <li><b>Abrir o processo.</b> Pelo aplicativo ou site do governo e do DETRAN.</li>
+    <li><b>Curso teórico grátis.</b> Na plataforma federal, pela internet.</li>
+    <li><b>Biometria e exames.</b> Cadastro no DETRAN, exame médico e avaliação psicológica.</li>
+    <li class="alvo"><b>Prova teórica: 30 questões.</b> Aprova com 20 acertos. É aqui que o guia mais ajuda.</li>
+    <li><b>Aulas práticas.</b> Mínimo de 2 horas, com instrutor credenciado.</li>
+    <li><b>Exame de direção.</b> O guia explica como a pontuação funciona.</li>
+    <li><b>Permissão para Dirigir.</b> Vale 1 ano e depois vira a CNH definitiva.</li>
+  </ol>
+</div></section>
+
 <section class="sec tom" id="guia"><div class="wrap">
-  <div class="sec-h rev"><h2>Por dentro do guia</h2><p>Toque para ampliar 👆</p></div>
+  <div class="sec-h rev"><p class="eyebrow">Feito para quem nunca fez a prova</p><h2>Por dentro do <em>guia</em></h2><p>Toque para ampliar 👆</p></div>
   <div class="miolo seis rev">
-    <a href="pag-1.jpg" data-tag="Complemento Placas na Mão"><img src="pag-1.jpg" alt="Placas de regulamentação (complemento Placas na Mão)" loading="lazy"><span>Placas de regulamentação</span></a>
-    <a href="pag-2.jpg" data-tag="Complemento Placas na Mão"><img src="pag-2.jpg" alt="Placas de advertência (complemento Placas na Mão)" loading="lazy"><span>Placas de advertência</span></a>
-    <a href="miolo-1.jpg" data-tag="Guia"><img src="miolo-1.jpg" alt="Checklist do processo, etapa por etapa" loading="lazy"><span>Checklist das 10 etapas</span></a>
+    <a href="miolo-1.jpg" data-tag="Guia"><img src="miolo-1.jpg" alt="Checklist do processo, etapa por etapa" loading="lazy"><span>Checklist das etapas</span></a>
     <a href="miolo-2.jpg" data-tag="Guia"><img src="miolo-2.jpg" alt="Resumo das infrações que mais caem" loading="lazy"><span>Resumos do que mais cai</span></a>
     <a href="miolo-3.jpg" data-tag="Guia"><img src="miolo-3.jpg" alt="Questões comentadas de legislação" loading="lazy"><span>150 questões comentadas</span></a>
     <a href="pag-3.jpg" data-tag="Guia"><img src="pag-3.jpg" alt="Gabarito comentado do simulado" loading="lazy"><span>3 simulados com gabarito</span></a>
+    <a href="pag-1.jpg" data-tag="Complemento Placas na Mão"><img src="pag-1.jpg" alt="Placas de regulamentação (complemento Placas na Mão)" loading="lazy"><span>Placas de regulamentação</span></a>
+    <a href="pag-2.jpg" data-tag="Complemento Placas na Mão"><img src="pag-2.jpg" alt="Placas de advertência (complemento Placas na Mão)" loading="lazy"><span>Placas de advertência</span></a>
   </div>
   <div class="nums rev">
-    <div><strong data-n="150">150</strong><span>questões</span></div>
+    <div><strong data-n="150">150</strong><span>questões comentadas</span></div>
     <div><strong data-n="3">3</strong><span>simulados</span></div>
-    <div><strong data-n="14">14</strong><span>dias de plano</span></div>
-    <div><strong data-n="27">27</strong><span>DETRANs</span></div>
+    <div><strong data-n="14">14</strong><span>dias de plano de estudo</span></div>
+    <div><strong data-n="27">27</strong><span>sites oficiais dos DETRANs</span></div>
   </div>
 </div></section>
 
@@ -65,11 +100,13 @@
     <div>
       <p class="eyebrow">Edição 2027 · regra nova</p>
       <h3>Guia CNH Sem Autoescola</h3>
-      <ul class="ico"><li>📱 Passo a passo até a carteira</li><li>✅ 150 questões + 3 simulados</li><li>🗓️ Plano de 14 dias</li></ul>
-      <p class="ancora">Reprovar = nova taxa + nova espera.</p>
-      <p class="prazo">Preço de lançamento até 15/12 · depois R$ 29,90</p>
-      <p class="preco">R$ <span class="preco-txt">19,90</span> <small>pagamento único</small></p>
-      <a class="btn grande compra" href="#">Quero o guia agora →</a>
+      <ul class="ico"><li>📱 Passo a passo do zero até a carteira</li><li>🗓️ Plano de estudo de 14 dias</li><li>✅ 150 questões comentadas, com o artigo da lei</li><li>📝 3 simulados com gabarito</li></ul>
+      <div class="prazo conta">
+        <p>Preço de lançamento · depois de 15/12 sobe para R$ 29,90</p>
+        <div class="relogio"><span><b data-r="d">0</b>dias</span><span><b data-r="h">00</b>horas</span><span><b data-r="m">00</b>min</span><span><b data-r="s">00</b>seg</span></div>
+      </div>
+      <p class="preco">R$ <span class="preco-txt">19,90</span> <small>pagamento único · sem mensalidade</small></p>
+      <a class="btn grande compra" href="#">Quero começar a estudar hoje →</a>
       <div class="garantia">
         <div class="selo7">7<small>dias</small></div>
         <p><b>Garantia de 7 dias.</b> Não gostou, devolvemos.</p>
@@ -79,19 +116,22 @@
   </div>
 </div></section>
 
-<section class="sec" id="teste"><div class="wrap estreito">
-  <p class="eyebrow">Quer testar antes? · 1 minuto</p>
-  <h1>Você passaria na prova do <em>DETRAN</em>?</h1>
-  <p class="sub">5 perguntas · nota na hora</p>
+<section class="sec tom" id="teste"><div class="wrap estreito">
+  <p class="eyebrow">Veja como é a prova · 1 minuto</p>
+  <h2>Você passaria na prova do <em>DETRAN</em> hoje?</h2>
+  <p class="sub">5 perguntas do tipo que cai · nota na hora</p>
   <div class="placa-card" id="demo"></div>
 </div></section>
 
-<section class="sec tom"><div class="wrap estreito">
+<section class="sec"><div class="wrap estreito">
   <div class="sec-h rev"><h2>Dúvidas</h2></div>
+  <details><summary>Dá mesmo para tirar a CNH sem autoescola?</summary><p>Sim. Pela regra nacional, o curso teórico pode ser feito de graça na plataforma do governo e as aulas práticas (mínimo de 2 horas) podem ser com instrutor autônomo credenciado. A prova teórica e o exame de direção continuam obrigatórios. Cada DETRAN está se adaptando no seu ritmo: confira no site do seu estado.</p></details>
+  <details><summary>Nunca estudei trânsito. Serve para mim?</summary><p>Sim, o guia foi feito para a primeira habilitação. Ele começa do zero, com um plano de estudo de 14 dias.</p></details>
   <details><summary>Como eu recebo o guia?</summary><p>PDF no seu e-mail. No Pix e no cartão, na hora.</p></details>
   <details><summary>Serve para o meu estado?</summary><p>Sim. A regra é nacional e o guia traz o site oficial dos 27 DETRANs.</p></details>
   <details><summary>As informações são confiáveis?</summary><p>Sim. Conferido no Código de Trânsito, na Res. Contran 1.020/2025 e no manual oficial de exames. Cada resposta traz o artigo da lei.</p></details>
   <details><summary>O guia garante que eu vou passar?</summary><p>Ninguém pode garantir. O guia treina você no formato real da prova.</p></details>
+  <details><summary>O preço vai subir mesmo?</summary><p>Sim. R$ 19,90 é o preço de lançamento e vale até 15/12. Depois passa a R$ 29,90.</p></details>
   <details><summary>E se eu não gostar?</summary><p>7 dias de garantia: pede o reembolso na Hotmart.</p></details>
   <details><summary>Isto é do DETRAN?</summary><p>Não. É um material independente.</p></details>
 </div></section>
@@ -129,7 +169,7 @@ const naTela = el => { const r = el.getBoundingClientRect(); return r.top < inne
 const barras = () => {
   const passou = teste.getBoundingClientRect().bottom < 0 || document.body.classList.contains("terminou");
   fixo.style.display = passou && !naTela(comprar) && !naTela(demo) ? "block" : "none";
-  zap.style.display = naTela(demo) || naTela(document.querySelector(".vsl-box")) ? "none" : "";
+  zap.style.display = naTela(demo) || naTela(teste) ? "none" : "";
 };
 addEventListener("scroll", barras, { passive: true });
 new MutationObserver(barras).observe(demo, { childList: true });  // resultado troca o conteúdo sem rolar a página
@@ -176,11 +216,12 @@ if (matchMedia("(min-width: 900px)").matches) {
 const FIM = new Date("2026-12-15T23:59:59-04:00");
 const relogio = () => {
   const s = Math.floor((FIM - new Date()) / 1000);
-  if (s <= 0) { document.querySelectorAll(".prazo").forEach(e => e.remove()); return; }
-  const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, z = n => String(n).padStart(2, "0");
-  document.getElementById("relogio").textContent = `termina em ${d}d ${z(h)}h ${z(m)}min`;
+  if (s <= 0) { document.querySelectorAll(".prazo").forEach(e => e.remove()); clearInterval(tic); return; }
+  const z = n => String(n).padStart(2, "0"), v = { d: Math.floor(s / 86400), h: z(Math.floor(s / 3600) % 24), m: z(Math.floor(s / 60) % 60), s: z(s % 60) };
+  document.querySelectorAll("[data-r]").forEach(e => e.textContent = v[e.dataset.r]);
+  document.querySelectorAll(".relogio-txt").forEach(e => e.textContent = `${v.d}d ${v.h}h ${v.m}min ${v.s}s`);
 };
-relogio(); setInterval(relogio, 30000);
+const tic = setInterval(relogio, 1000); relogio();
 </script>
 </body>
 </html>
