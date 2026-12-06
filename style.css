@@ -420,7 +420,7 @@ body::before{display:none}
 .vsl h1{margin-bottom:8px}
 .vsl .sub{max-width:520px;margin:0 auto 16px;color:#33425F}
 .vsl-box{border:4px solid #fff;background:#DDE5F2;box-shadow:0 30px 70px -28px rgba(11,30,66,.55),0 0 0 1px var(--line)}
-.vsl-som{background:var(--gold);color:#fff}
+.vsl-som{background:var(--gold);color:#fff;bottom:auto;top:14px}
 .vsl-preco small{font:500 13.5px/1 var(--sans);color:var(--mut);margin-left:6px}
 /* o que mudou */
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
