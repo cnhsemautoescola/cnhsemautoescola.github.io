@@ -457,3 +457,6 @@ body::before{display:none}
 .placa-card .expl .lei{color:var(--mut)}
 .placa-card .btn.grande:not(.compra){background:var(--gold);color:#fff}
 .placa-card.fim{border-color:rgba(20,87,214,.35);box-shadow:0 30px 70px -40px rgba(11,30,66,.45)}
+
+/* Aviso "não é governo" (07/12/2026): pedido após a suspensão do Google Ads por "phishing". */
+.aviso-gov{margin:0;padding:8px 16px;text-align:center;font-size:13px;line-height:1.4;background:#EAF1FB;color:#0A1F44;border-bottom:1px solid var(--line)}
