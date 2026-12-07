@@ -81,10 +81,10 @@ function resultado() {
     </div>
     <div class="mini-oferta">
       <p class="mo-tit">Treine até passar</p>
-      <ul class="ico"><li>✅ <b>150</b> questões comentadas</li><li>📝 <b>3</b> simulados de 30</li><li>📱 Passo a passo da CNH</li></ul>
+      <ul class="ico"><li>✅ <b>225</b> questões comentadas</li><li>📝 <b>3</b> simulados de 30</li><li>🚦 <b>120</b> placas com imagem</li></ul>
       <p class="mo-preco">R$ ${PRECO} <small>PDF na hora · garantia de 7 dias</small></p>
-      <a class="btn grande compra" href="${linkCompra("site-nota")}" onclick="registra('compra-nota')">Quero o guia por R$ ${PRECO} →</a>
-      <a class="mo-ver" href="#guia">Ver as páginas do guia antes ↓</a>
+      <a class="btn grande compra" href="${linkCompra("site-nota")}" onclick="registra('compra-nota')">Quero o manual por R$ ${PRECO} →</a>
+      <a class="mo-ver" href="#guia">Ver as páginas do manual antes ↓</a>
     </div>
     <button class="refaz" onclick="iniciar()">Refazer com outras perguntas</button>`;
   ativaFx(el);

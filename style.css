@@ -460,3 +460,58 @@ body::before{display:none}
 
 /* Aviso "não é governo" (07/12/2026): pedido após a suspensão do Google Ads por "phishing". */
 .aviso-gov{margin:0;padding:8px 16px;text-align:center;font-size:13px;line-height:1.4;background:#EAF1FB;color:#0A1F44;border-bottom:1px solid var(--line)}
+
+/* Selos de confiança (07/12/2026, pedido do usuário). Só o que é verdade: HTTPS do GitHub Pages, checkout e garantia da Hotmart.
+   Nada de selo de marca de terceiros (ex.: "Site Blindado" é certificação paga: usar sem contrato é propaganda enganosa). */
+.conf{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0;margin:24px 0 0}
+.conf.dois{grid-template-columns:repeat(2,minmax(0,1fr))}
+.conf li{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--line2);border-radius:12px;background:var(--card);text-align:left}
+.conf svg{grid-row:span 2;width:28px;height:28px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.conf b{font-size:13.5px;line-height:1.2;color:var(--txt)}
+.conf span{font-size:12px;line-height:1.3;color:var(--mut)}
+@media(max-width:760px){.conf{grid-template-columns:repeat(2,minmax(0,1fr))}.conf li{padding:10px}.conf svg{width:24px;height:24px}}
+.oferta ul.conf{margin:22px 0 0}
+.oferta .conf li{position:static;padding:10px;font-size:inherit}
+.oferta .conf li::before{content:none}
+
+/* ===== Página do Manual, versão profissional (07/12/2026, pedido do usuário: "o mais profissional possível") =====
+   Nome do produto em destaque, faixa de números, sumário das 7 partes, galeria de 8 páginas, como funciona, fontes e chamada final. */
+.menu{display:flex;align-items:center;gap:26px}
+.menu a:not(.btn){font:600 13.5px/1 var(--sans);color:var(--mut);text-decoration:none}
+.menu a:not(.btn):hover{color:var(--gold2)}
+.vsl::before{background-image:url(manual-h-capa.jpg)}
+.vsl .conf{margin-top:22px}
+.fatos-sec{padding:0 0 64px}
+.fatos{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px -40px rgba(11,30,66,.5)}
+.fatos li{padding:24px 12px;text-align:center;border-left:1px solid var(--line)}
+.fatos li:first-child{border-left:0}
+.fatos b{display:block;font:500 clamp(30px,3.6vw,46px)/1 var(--serif);color:var(--gold2);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fatos span{display:block;margin-top:8px;font-size:13.5px;line-height:1.3;color:var(--mut)}
+.pilha{position:sticky;top:96px;width:min(100%,430px);aspect-ratio:1/1.1;margin:0 auto}
+.pilha img{position:absolute;width:60%;border-radius:6px;box-shadow:0 30px 60px -28px rgba(11,30,66,.65),0 0 0 1px var(--line)}
+.pilha .a{left:1%;top:11%;transform:rotate(-9deg)}
+.pilha .b{right:1%;top:11%;transform:rotate(9deg)}
+.pilha .c{left:20%;top:3%}
+.sumario.uma{grid-template-columns:1fr;margin-top:26px}
+.sumario.uma li{padding:18px 0}
+#guia .alerta{margin-top:8px}
+.sec-h.centro{margin-inline:auto;text-align:center}
+.passo{padding:28px 24px}
+.passo i{display:flex;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:var(--gold);color:#fff;font:600 19px/1 var(--serif);font-style:normal;margin-bottom:16px}
+.passo b{display:block;font:500 22px/1.2 var(--serif);margin-bottom:8px}
+.passo span{font-size:15px;color:var(--mut)}
+.fontes div{background:#fff}
+.fim-cta{text-align:center}
+.fim-cta .sub{margin:14px auto 24px;max-width:560px}
+.fim-cta .btn{width:min(100%,420px)}
+.fim-cta .conf{max-width:900px;margin:28px auto 0}
+@media(max-width:880px){
+  .menu a:not(.btn){display:none}
+  .pilha{position:relative;top:auto;width:min(100%,330px)}
+  .fatos-sec{padding-bottom:44px}
+  .fatos{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .fatos li{grid-column:span 2;padding:16px 6px}
+  .fatos li:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)}
+  .fatos li:nth-child(4){border-left:0}
+}
+@media(max-width:520px){.so-g{display:none}}
