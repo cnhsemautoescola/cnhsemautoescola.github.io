@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Simulador da Prova do DETRAN · Manual da Primeira Habilitação</title>
+<link rel="icon" href="pl-R-1.png">
+<style>
+:root{--navy:#0B1F3A;--azul:#1457D6;--verde:#16A34A;--verm:#C8102E;--fundo:#F6F8FC;--linha:#DCE3EE;--mut:#55657E}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--navy)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+header{background:#fff;border-bottom:1px solid var(--linha)}
+header .wrap{padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:18px}header small{color:var(--mut)}
+h1{font-size:26px;margin:18px 0 6px}h2{font-size:21px;margin:22px 0 10px}
+p.sub{color:var(--mut);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:18px;margin:12px 0}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--linha);background:#fff;color:var(--navy);padding:12px 16px}
+.btn{background:var(--azul);color:#fff;border:0;font-weight:600;width:100%;padding:15px}
+.btn.sec{background:#fff;color:var(--azul);border:2px solid var(--azul)}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grade button{text-align:left;font-weight:600}.grade button small{display:block;font-weight:400;color:var(--mut)}
+.topo-q{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-bottom:8px}
+.barra{height:6px;background:var(--linha);border-radius:3px;overflow:hidden;margin-bottom:14px}.barra i{display:block;height:100%;background:var(--azul)}
+.tema{display:inline-block;font-size:13px;font-weight:600;color:var(--azul);background:#EAF0FE;border-radius:20px;padding:2px 10px}
+.enun{font-size:19px;font-weight:600;margin:10px 0 14px}
+.qimg{display:block;width:140px;height:140px;object-fit:contain;margin:6px auto 10px}
+.ops button{display:flex;gap:10px;width:100%;text-align:left;margin:8px 0;align-items:flex-start}
+.ops button b{flex:none;width:28px;height:28px;border-radius:50%;background:#EEF2F8;display:grid;place-items:center}
+.ops button.marcada{border:2px solid var(--azul);background:#F2F6FF}
+.ops button.certa{border:2px solid var(--verde);background:#EAF7EE}
+.ops button.errada{border:2px solid var(--verm);background:#FDECEF}
+.exp{border-left:4px solid var(--azul);background:#F2F6FF;padding:10px 14px;border-radius:8px;margin-top:10px;font-size:16px}
+.exp small{display:block;color:var(--mut);margin-top:4px}
+.nav{display:flex;gap:10px;margin-top:14px}.nav button{flex:1}
+.nota{font-size:56px;font-weight:800;text-align:center;margin:6px 0}
+.ok{color:var(--verde)}.nok{color:var(--verm)}
+.mapa{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.mapa span{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff}
+.mapa .v{background:var(--verde)}.mapa .x{background:var(--verm)}.mapa .b{background:#9AA6B8}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:6px 4px;border-bottom:1px solid var(--linha)}
+.rodape{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div><b>Simulador da Prova do DETRAN</b><br><small>Manual da Primeira Habilitação · Edição 2027</small></div><small id="relogio"></small></div></header>
+<main class="wrap" id="app"></main>
+<p class="rodape wrap">Material de estudo independente, sem vínculo com o DETRAN, a Senatran ou o Contran. Seu progresso fica salvo só neste aparelho.</p>
+<script src="questoes.js"></script>
+<script>
+// Simulador do Manual: prova de 30 (aprova com 20), treino por matéria com resposta na hora e revisão dos erros.
+// Banco: 190 questões geradas por exportar.py a partir do manual. Progresso em localStorage (nada sai do aparelho).
+const L = "ABCD", app = document.getElementById("app"), rel = document.getElementById("relogio");
+BANCO.forEach((q, i) => q.id = i);
+const TEMAS = [...new Set(BANCO.map(q => q.t))];
+// mistura da prova: proporcional ao peso das matérias no manual
+const MIX = { "Legislação de trânsito": 11, "Sinalização": 4, "Placas": 4, "Direção defensiva": 5, "Primeiros socorros": 2, "Meio ambiente e cidadania": 2, "Mecânica básica": 2 };
+console.assert(Object.values(MIX).reduce((a, b) => a + b) === 30 && TEMAS.every(t => t in MIX), "MIX tem de somar 30 e cobrir os temas");
+const guarda = { get: (k, d) => { try { return JSON.parse(localStorage.getItem("sim-" + k)) ?? d; } catch { return d; } },
+                 set: (k, v) => { try { localStorage.setItem("sim-" + k, JSON.stringify(v)); } catch {} } };
+const embaralha = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+let S = null, timer = null;
+
+function inicio() {
+  clearInterval(timer); rel.textContent = "";
+  const hist = guarda.get("hist", []), erros = guarda.get("erros", []);
+  app.innerHTML = `<h1>Treine para a prova teórica</h1><p class="sub">A prova oficial tem 30 questões e aprova com 20 acertos. Aqui você treina do mesmo jeito, quantas vezes quiser.</p>
+  <button class="btn" onclick="prova()">Fazer uma prova completa (30 questões)</button>
+  <h2>Treinar por matéria</h2><p class="sub">Responde e vê na hora se acertou, com a explicação.</p>
+  <div class="grade">${TEMAS.map(t => `<button onclick="treino('${t}')">${t}<small>${BANCO.filter(q => q.t === t).length} questões</small></button>`).join("")}</div>
+  <h2>Revisar meus erros</h2>
+  ${erros.length ? `<button class="btn sec" onclick="revisaErros()">Refazer as ${erros.length} questões que errei</button>` : `<p class="sub">Quando errar alguma questão, ela aparece aqui para você refazer.</p>`}
+  ${hist.length ? `<h2>Minhas provas</h2><div class="card"><table>${hist.slice(-8).reverse().map(h => `<tr><td>${h.d}</td><td><b class="${h.n >= 20 ? "ok" : "nok"}">${h.n} de 30</b></td><td>${h.n >= 20 ? "Aprovado" : "Reprovado"}</td></tr>`).join("")}</table></div>` : ""}`;
+  scrollTo(0, 0);
+}
+
+function monta(lista) { return lista.map(q => ({ q, ops: embaralha([q.c, ...q.e]), r: null })); }
+
+function prova() {
+  const lista = embaralha(Object.entries(MIX).flatMap(([t, n]) => embaralha(BANCO.filter(q => q.t === t)).slice(0, n)));
+  S = { modo: "prova", itens: monta(lista), k: 0, t0: Date.now() };
+  relogio(); tela();
+}
+function relogio() { timer = setInterval(() => { const s = (Date.now() - S.t0) / 1000 | 0; rel.textContent = `⏱ ${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; }, 1000); }
+function treino(t) { S = { modo: "treino", itens: monta(embaralha(BANCO.filter(q => q.t === t))), k: 0, nome: t }; tela(); }
+function revisaErros() { const e = new Set(guarda.get("erros", [])); S = { modo: "treino", itens: monta(embaralha(BANCO.filter(q => e.has(q.id)))), k: 0, nome: "Meus erros" }; tela(); }
+
+function anotaErro(q, errou) {
+  const e = new Set(guarda.get("erros", []));
+  errou ? e.add(q.id) : e.delete(q.id);
+  guarda.set("erros", [...e]);
+}
+
+function tela() {
+  const it = S.itens[S.k], q = it.q, n = S.itens.length, mostra = S.modo === "treino" && it.r !== null;
+  app.innerHTML = `<div class="topo-q"><span>${S.modo === "prova" ? "Prova completa" : esc(S.nome)}</span><span>Questão ${S.k + 1} de ${n}</span></div>
+  <div class="barra"><i style="width:${(S.k + 1) / n * 100}%"></i></div>
+  <div class="card"><span class="tema">${esc(q.t)}</span>${q.img ? `<img class="qimg" src="${q.img}" alt="Placa de trânsito">` : ""}
+  <p class="enun">${esc(q.p)}</p>
+  <div class="ops">${it.ops.map((o, i) => {
+    let c = it.r === i ? "marcada" : "";
+    if (mostra) c = o === q.c ? "certa" : it.r === i ? "errada" : "";
+    return `<button class="${c}" onclick="marca(${i})" ${mostra ? "disabled" : ""}><b>${L[i]}</b><span>${esc(o)}</span></button>`; }).join("")}</div>
+  ${mostra ? `<div class="exp"><b>${it.ops[it.r] === q.c ? "✅ Certa!" : "❌ Resposta certa: " + esc(q.c)}</b> ${esc(q.x)}<small>Fundamento: ${esc(q.f)}</small></div>` : ""}
+  </div>
+  <div class="nav">${S.k ? `<button onclick="vai(-1)">← Anterior</button>` : `<button onclick="sair()">Sair</button>`}
+  ${S.k < n - 1 ? `<button class="btn" onclick="vai(1)">Próxima →</button>` : `<button class="btn" onclick="fim()">${S.modo === "prova" ? "Entregar a prova" : "Terminar"}</button>`}</div>`;
+  scrollTo(0, 0);
+}
+function marca(i) {
+  const it = S.itens[S.k];
+  if (S.modo === "treino" && it.r !== null) return;
+  it.r = i;
+  if (S.modo === "treino") anotaErro(it.q, it.ops[i] !== it.q.c);
+  tela();
+}
+function vai(d) { S.k += d; tela(); }
+function sair() { if (confirm("Sair e voltar ao início?")) inicio(); }
+
+function fim() {
+  clearInterval(timer);
+  const it = S.itens, acertos = it.filter(x => x.r !== null && x.ops[x.r] === x.q.c).length, branco = it.filter(x => x.r === null).length;
+  if (S.modo === "prova") {
+    if (branco && !confirm(`Você deixou ${branco} em branco. Entregar assim mesmo?`)) { relogio(); return; }
+    it.forEach(x => anotaErro(x.q, x.r === null || x.ops[x.r] !== x.q.c));
+    guarda.set("hist", [...guarda.get("hist", []), { d: new Date().toLocaleDateString("pt-BR"), n: acertos }]);
+  }
+  const ok = S.modo === "prova" ? acertos >= 20 : acertos >= it.length * 2 / 3;
+  app.innerHTML = `<h1>${S.modo === "prova" ? "Resultado da prova" : "Fim do treino"}</h1>
+  <div class="card"><div class="nota ${ok ? "ok" : "nok"}">${acertos} de ${it.length}</div>
+  <p style="text-align:center;margin:0">${S.modo === "prova" ? (ok ? "✅ Aprovado: na prova oficial, 20 acertos já passam." : `Faltaram ${20 - acertos} acertos para os 20 da aprovação. Revise os erros abaixo.`) : "Os erros ficam guardados em \"Revisar meus erros\"."}</p>
+  <div class="mapa">${it.map((x, i) => `<span class="${x.r === null ? "b" : x.ops[x.r] === x.q.c ? "v" : "x"}">${i + 1}</span>`).join("")}</div></div>
+  <button class="btn" onclick="inicio()">Voltar ao início</button>
+  <h2>Correção comentada</h2>
+  ${it.map((x, i) => { const certo = x.r !== null && x.ops[x.r] === x.q.c; return `<div class="card"><span class="tema">${i + 1} · ${esc(x.q.t)}</span>${x.q.img ? `<img class="qimg" src="${x.q.img}" alt="">` : ""}
+    <p class="enun">${esc(x.q.p)}</p><p>${certo ? "✅" : "❌"} Sua resposta: <b>${x.r === null ? "em branco" : esc(x.ops[x.r])}</b>${certo ? "" : `<br>Certa: <b>${esc(x.q.c)}</b>`}</p>
+    <div class="exp">${esc(x.q.x)}<small>Fundamento: ${esc(x.q.f)}</small></div></div>`; }).join("")}`;
+  scrollTo(0, 0);
+}
+inicio();
+</script>
+</body>
+</html>
