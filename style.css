@@ -515,3 +515,5 @@ body::before{display:none}
   .fatos li:nth-child(4){border-left:0}
 }
 @media(max-width:520px){.so-g{display:none}}
+
+.nota-pag{font-size:13px;line-height:1.4;color:var(--txt2,#5a6475);margin:10px auto 0;max-width:440px;text-align:center}
