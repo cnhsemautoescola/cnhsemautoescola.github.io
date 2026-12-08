@@ -1,9 +1,263 @@
 <!doctype html>
 <html lang="pt-BR">
+<head>
 <meta charset="utf-8">
-<title>Edições Liberna</title>
-<link rel="canonical" href="https://edicoesliberna.com.br/cnh/">
-<script>location.replace("https://edicoesliberna.com.br/cnh/" + location.search + location.hash)</script>
-<meta http-equiv="refresh" content="0;url=https://edicoesliberna.com.br/cnh/">
-<p><a href="https://edicoesliberna.com.br/cnh/">Toque aqui para abrir.</a></p>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edições Liberna · Livros digitais práticos</title>
+<meta name="description" content="Edições Liberna: livros digitais práticos, em linguagem simples, com conteúdo conferido na fonte oficial. Conheça nossos títulos.">
+<link rel="canonical" href="https://edicoesliberna.com.br/">
+<meta property="og:title" content="Edições Liberna · Livros digitais práticos">
+<meta property="og:description" content="Conhecimento útil, em linguagem simples, para resolver o que importa.">
+<meta property="og:image" content="https://edicoesliberna.com.br/cnh/capa-manual.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a3fa0'/%3E%3Cpath d='M22 14v36h22' stroke='%23ffc83d' stroke-width='8' fill='none'/%3E%3C/svg%3E">
+<script>
+// Links antigos da raiz (bio, anúncios, e-mails com ?src= ou #ancora) eram do site da CNH: continuam indo para /cnh/.
+if (location.search || (location.hash && !["#catalogo", "#sobre", "#contato"].includes(location.hash)))
+  location.replace("/cnh/" + location.search + location.hash);
+</script>
+<style>
+:root{--azul:#1a3fa0;--marinho:#0d1f4f;--ouro:#ffc83d;--coral:#ff6b5b;--verde:#17a673;--lilas:#7b5cff;--ceu:#e9f0ff;--texto:#33405e;--borda:#e3e8f4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--texto);background:#fff;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--marinho);line-height:1.15}
+
+/* topo */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--borda)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.selo{width:38px;height:38px;border-radius:10px;background:var(--azul);display:grid;place-items:center}
+.selo svg{width:22px;height:22px}
+.nome{font-family:Georgia,serif;font-size:21px;color:var(--marinho);letter-spacing:.2px}
+.nome b{color:var(--azul)}
+nav a{margin-left:26px;text-decoration:none;font-weight:600;font-size:15px;color:var(--marinho)}
+nav a:hover{color:var(--azul)}
+
+/* abertura */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#f4f7ff 0%,#fff6e3 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:80px;padding-bottom:90px}
+.etiqueta{display:inline-block;background:#fff;border:1px solid var(--borda);color:var(--azul);font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:99px}
+.hero h1{font-size:clamp(36px,5vw,58px);margin:20px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--ouro) 62%)}
+.hero p{font-size:19px;max-width:520px}
+.botoes{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+.bt{display:inline-block;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:12px;transition:transform .15s}
+.bt:hover{transform:translateY(-2px)}
+.bt.cheio{background:var(--azul);color:#fff;box-shadow:0 10px 24px rgba(26,63,160,.25)}
+.bt.linha{border:2px solid var(--azul);color:var(--azul);background:#fff}
+.estante{position:relative;height:420px}
+.livro{position:absolute;border-radius:6px 12px 12px 6px;box-shadow:0 24px 48px rgba(13,31,79,.22);overflow:hidden}
+.livro.l1{width:250px;left:50%;top:10px;transform:translateX(-50%) rotate(-3deg);z-index:3}
+.livro.l1 img{width:100%;display:block}
+.livro.l2,.livro.l3{width:190px;height:270px;top:80px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;font-family:Georgia,serif;font-size:19px}
+.livro.l2{left:0;background:linear-gradient(160deg,var(--coral),#ff9f43);transform:rotate(-10deg)}
+.livro.l3{right:0;background:linear-gradient(160deg,var(--lilas),#36c2ff);transform:rotate(9deg)}
+.livro small{display:block;font-family:"Segoe UI",sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.9;margin-bottom:6px}
+.bolha{position:absolute;border-radius:50%;opacity:.5;filter:blur(2px)}
+
+/* faixas */
+section{padding:90px 0}
+.titulo{text-align:center;max-width:640px;margin:0 auto 48px}
+.titulo h2{font-size:clamp(28px,3.6vw,40px);margin:12px 0}
+.temas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.tema{padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px}
+
+/* catálogo */
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{border:1px solid var(--borda);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(13,31,79,.10)}
+.capa{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.capa img{height:88%;border-radius:4px;box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.card .corpo{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:22px}
+.card .tag{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.card .rodape{margin-top:auto;padding-top:10px}
+.card a.bt{padding:11px 20px;font-size:15px}
+.breve{font-weight:700;color:#8a94ad}
+.capa.vazia{color:#fff;font-family:Georgia,serif;font-size:24px;text-align:center;padding:30px}
+
+/* pilares */
+.pilares{background:var(--ceu)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pilar{background:#fff;border-radius:18px;padding:30px;border-top:5px solid}
+.pilar .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;margin-bottom:16px}
+.pilar h3{font-size:21px;margin-bottom:8px}
+
+/* compra segura */
+.seguro{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.item{text-align:center;padding:26px 16px;border:1px solid var(--borda);border-radius:16px}
+.item b{display:block;color:var(--marinho);margin:8px 0 4px;font-size:17px}
+.item span{font-size:14px}
+.item .ic{font-size:30px}
+
+/* contato */
+.contato{background:linear-gradient(135deg,var(--azul),#2f6bff);color:#fff;border-radius:26px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.contato h2{color:#fff;font-size:34px;margin-bottom:8px}
+.contato .bt{background:var(--ouro);color:var(--marinho)}
+
+footer{padding:40px 0;border-top:1px solid var(--borda);font-size:14px;color:#6b7591}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{margin-left:18px}
+
+@media (max-width:860px){
+  nav a:not(:last-child){display:none}
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:60px}
+  .estante{height:360px}
+  .livro.l1{width:210px}
+  .livro.l2,.livro.l3{width:150px;height:220px;font-size:16px}
+  .grade,.trio{grid-template-columns:1fr}
+  .seguro{grid-template-columns:1fr 1fr}
+  section{padding:64px 0}
+  .contato{padding:36px 26px}
+  footer a{margin:0 16px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="/" aria-label="Edições Liberna, início">
+      <span class="selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v17h11" stroke="#ffc83d" stroke-width="3.4" fill="none"/></svg></span>
+      <span class="nome">Edições <b>Liberna</b></span>
+    </a>
+    <nav>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <span class="bolha" style="width:260px;height:260px;background:#ffd76e;right:-80px;top:-60px"></span>
+  <span class="bolha" style="width:180px;height:180px;background:#b9c9ff;left:-60px;bottom:-40px"></span>
+  <div class="wrap">
+    <div>
+      <span class="etiqueta">Editora de livros digitais</span>
+      <h1>Conhecimento útil, em <em>linguagem simples</em>.</h1>
+      <p>A Edições Liberna publica guias e manuais digitais para quem quer aprender sozinho, no próprio ritmo, com conteúdo organizado e conferido na fonte oficial.</p>
+      <div class="botoes">
+        <a class="bt cheio" href="#catalogo">Ver os títulos</a>
+        <a class="bt linha" href="#sobre">Conhecer a editora</a>
+      </div>
+    </div>
+    <div class="estante" aria-hidden="true">
+      <div class="livro l2"><small>Em breve</small>Novos títulos</div>
+      <div class="livro l1"><img src="/cnh/capa-manual.jpg" alt=""></div>
+      <div class="livro l3"><small>Em preparação</small>Guias práticos</div>
+    </div>
+  </div>
+</div>
+
+<section id="catalogo">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="etiqueta">Catálogo</span>
+      <h2>Nossos títulos</h2>
+      <p>Cada livro resolve uma necessidade concreta, do começo ao fim.</p>
+    </div>
+    <div class="grade">
+      <article class="card">
+        <div class="capa" style="background:linear-gradient(160deg,#dfe8ff,#fff1c9)"><img src="/cnh/capa-manual.jpg" alt="Capa do Manual da Primeira Habilitação"></div>
+        <div class="corpo">
+          <span class="tag" style="color:var(--azul)">Trânsito · Edição 2027</span>
+          <h3>Manual da Primeira Habilitação</h3>
+          <p>Apostila completa para estudar sozinho e treinar para a prova teórica do DETRAN: as 6 matérias, 225 questões comentadas com o artigo da lei e 3 simulados.</p>
+          <div class="rodape"><a class="bt cheio" href="/cnh/">Conhecer o livro</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="capa vazia" style="background:linear-gradient(160deg,var(--coral),#ff9f43)">Novo título<br>em preparação</div>
+        <div class="corpo">
+          <span class="tag" style="color:var(--coral)">Em breve</span>
+          <h3>Próximo lançamento</h3>
+          <p>Estamos preparando novos guias práticos no mesmo padrão: linguagem simples, passo a passo e conteúdo conferido.</p>
+          <div class="rodape"><span class="breve">Em breve</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="capa vazia" style="background:linear-gradient(160deg,var(--lilas),#36c2ff)">Sugira<br>um tema</div>
+        <div class="corpo">
+          <span class="tag" style="color:var(--lilas)">Sua ideia</span>
+          <h3>Qual livro falta para você?</h3>
+          <p>Conte para nós o que você gostaria de aprender. As sugestões dos leitores ajudam a escolher os próximos títulos.</p>
+          <div class="rodape"><a class="bt linha" href="mailto:contato@edicoesliberna.com.br?subject=Sugest%C3%A3o%20de%20livro">Enviar sugestão</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" class="pilares">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="etiqueta">Sobre a editora</span>
+      <h2>Como fazemos nossos livros</h2>
+      <p>A Edições Liberna nasceu para transformar assuntos que parecem complicados em material claro, bonito e fácil de estudar.</p>
+      <div class="temas">
+        <span class="tema" style="background:#e6edff;color:var(--azul)">Estudo e provas</span>
+        <span class="tema" style="background:#ffe9e6;color:#d94a3a">Vida prática</span>
+        <span class="tema" style="background:#e3f7ef;color:#11845b">Guias passo a passo</span>
+        <span class="tema" style="background:#efeaff;color:#5d3fe0">Manuais de referência</span>
+      </div>
+    </div>
+    <div class="trio">
+      <div class="pilar" style="border-color:var(--azul)">
+        <div class="ic" style="background:#e6edff">📘</div>
+        <h3>Linguagem simples</h3>
+        <p>Textos diretos, com exemplos, quadros e resumos. Feito para quem quer entender, não decorar.</p>
+      </div>
+      <div class="pilar" style="border-color:var(--verde)">
+        <div class="ic" style="background:#e3f7ef">✔️</div>
+        <h3>Conferido na fonte</h3>
+        <p>O conteúdo é checado no texto oficial (leis, normas e documentos públicos), com a referência indicada.</p>
+      </div>
+      <div class="pilar" style="border-color:var(--coral)">
+        <div class="ic" style="background:#ffe9e6">⚡</div>
+        <h3>Acesso imediato</h3>
+        <p>Livros digitais em PDF, liberados logo após a compra. Leia no celular, no computador ou imprima.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="titulo">
+      <span class="etiqueta">Compra segura</span>
+      <h2>Tranquilidade do começo ao fim</h2>
+    </div>
+    <div class="seguro">
+      <div class="item"><div class="ic">🔒</div><b>Site seguro</b><span>Conexão protegida (HTTPS)</span></div>
+      <div class="item"><div class="ic">💳</div><b>Pagamento pela Hotmart</b><span>Pix, cartão ou boleto</span></div>
+      <div class="item"><div class="ic">↩️</div><b>Garantia de 7 dias</b><span>Devolução pela própria plataforma</span></div>
+      <div class="item"><div class="ic">📩</div><b>Atendimento</b><span>Resposta por e-mail</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" style="padding-top:0">
+  <div class="wrap">
+    <div class="contato">
+      <div>
+        <h2>Fale com a editora</h2>
+        <p>Dúvidas sobre um livro, compra ou acesso? Escreva para nós.</p>
+      </div>
+      <a class="bt" href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Edições Liberna · Livros digitais</span>
+    <span><a href="/cnh/privacidade.html">Política de privacidade</a><a href="mailto:contato@edicoesliberna.com.br">Contato</a></span>
+  </div>
+</footer>
+</body>
 </html>
