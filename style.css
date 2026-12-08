@@ -517,3 +517,7 @@ body::before{display:none}
 @media(max-width:520px){.so-g{display:none}}
 
 .nota-pag{font-size:13px;line-height:1.4;color:var(--txt2,#5a6475);margin:10px auto 0;max-width:440px;text-align:center}
+/* 08/12/2026 auditoria: preço por dia na caixa de compra; WhatsApp em branco para o verde ficar só no botão de compra */
+.por-dia{margin:-8px 0 16px;font-size:14px;color:var(--mut)}.por-dia b{color:var(--txt)}
+.zap{background:#fff;color:#0B1E42;border:1.5px solid #25D366;box-shadow:0 10px 28px -10px rgba(11,30,66,.35)}
+.zap svg{fill:#25D366}
