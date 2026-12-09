@@ -521,3 +521,7 @@ body::before{display:none}
 .por-dia{margin:-8px 0 16px;font-size:14px;color:var(--mut)}.por-dia b{color:var(--txt)}
 .zap{background:#fff;color:#0B1E42;border:1.5px solid #25D366;box-shadow:0 10px 28px -10px rgba(11,30,66,.35)}
 .zap svg{fill:#25D366}
+
+.bonus{margin:8px auto 4px;font:500 15px/1.35 var(--sans);color:var(--gold2);text-align:center;max-width:440px}
+.bonus b{color:var(--gold)}
+.oferta .ico li.bonus{text-align:left;margin:6px 0 0;max-width:none;font-size:inherit}
