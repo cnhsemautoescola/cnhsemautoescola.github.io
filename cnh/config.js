@@ -1,6 +1,6 @@
 // Link do checkout da Hotmart (produto principal). Vazio = botões levam para a página da oferta sem vender.
-// Checkout SIMPLES (sem checkoutMode=10) desde 10/12/2026: no celular o personalizado mostrava 3 banners e o formulário só depois de 1 tela de rolagem; 33 cliques em comprar e só 1 Pix real.
-const CHECKOUT = "https://pay.hotmart.com/I108799445G?off=rn2ssrgj";
+// checkoutMode=10 = página personalizada (capa do Manual + bônus R$ 0,00 + formulário; garantia embaixo). Religada em 10/12/2026 à noite a pedido do usuário; à tarde ficou no checkout simples (sem bônus nem garantia).
+const CHECKOUT = "https://pay.hotmart.com/I108799445G?off=rn2ssrgj&checkoutMode=10";
 const PRECO = "19,90";
 
 // Contador do funil: +1 por etapa, uma vez por visita (aba), separado em "ad" (anúncio Meta, utm_source=meta), "g" (Google Ads, utm_source=google) e "org".
