@@ -81,7 +81,7 @@ function resultado() {
     </div>
     <div class="mini-oferta">
       <p class="mo-tit">Treine até passar</p>
-      <ul class="ico"><li>✅ <b>225</b> questões comentadas</li><li>📝 <b>3</b> simulados de 30</li><li>🚦 <b>120</b> placas com imagem</li></ul>
+      <ul class="ico"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.700 2.700L16 9.500"/></svg><span><b>225</b> questões comentadas</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.500 10h7M8.500 14h7M8.500 18h4"/></svg><span><b>3</b> simulados de 30</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 6-6 6-6-6z"/><path d="M12 15v6"/></svg><span><b>120</b> placas com imagem</span></li></ul>
       <p class="mo-preco">R$ ${PRECO} <small>PDF na hora · garantia de 7 dias</small></p>
       <a class="btn grande compra" href="${linkCompra("site-nota")}" onclick="registra('compra-nota')">Quero o manual por R$ ${PRECO} →</a>
       <a class="mo-ver" href="#guia">Ver as páginas do manual antes ↓</a>

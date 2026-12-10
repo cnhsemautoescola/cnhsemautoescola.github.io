@@ -16,6 +16,7 @@ function origem() {
 }
 function registra(etapa) {
   try {
+    if (/^(localhost|127\.)/.test(location.hostname)) return;   // prévia local não conta visita
     const s = sessionStorage;
     const k = origem() + "-" + etapa;
     if (s["c-" + k]) return;

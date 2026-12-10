@@ -525,3 +525,17 @@ body::before{display:none}
 .bonus{margin:8px auto 4px;font:500 15px/1.35 var(--sans);color:var(--gold2);text-align:center;max-width:440px}
 .bonus b{color:var(--gold)}
 .oferta .ico li.bonus{text-align:left;margin:6px 0 0;max-width:none;font-size:inherit}
+
+/* 10/12/2026: ícones de traço no lugar dos emojis (pedido do usuário: padrão profissional) */
+.i{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.24em;margin-right:.4em}
+.oferta .ico li,.mini-oferta .ico li{display:flex;align-items:flex-start;gap:11px}
+.ico .i{width:22px;height:22px;margin:1px 0 0;color:var(--gold)}
+.vsl-som{display:inline-flex;align-items:center;white-space:nowrap}
+.vsl-som .i{margin-right:8px}
+.nota-pag .i{color:var(--ok)}
+/* 10/12/2026: sem preço debaixo do vídeo (o vídeo mostra o valor antes); entra um gancho */
+.vsl-gancho{margin:16px auto 10px;max-width:470px;font:500 17px/1.45 var(--sans);color:var(--txt);text-align:center}
+.vsl-gancho b{color:var(--gold)}
+/* 10/12/2026: selo verde parado para a pessoa entender que ali é o simulado (pedido do usuário) */
+.selo-sim{display:inline-flex;align-items:center;margin:0 0 16px;padding:11px 20px;border-radius:999px;background:#16A34A;color:#fff;font:800 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 0 5px rgba(22,163,74,.20),0 12px 28px -8px rgba(22,163,74,.65)}
+.selo-sim .i{margin-right:8px}
