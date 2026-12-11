@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#38512F">
+<title>Área do leitor | Prato Pequeno, Proteína Primeiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--v:#38512F;--v2:#607254;--vc:#E8EEDF;--cr:#FEF5E7;--bg:#F6EBD8;--tx:#3A3630;--mu:#756E62;--li:#E6D9C2;--t:#B5532F}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--tx);background:var(--bg);padding-bottom:86px}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--v);line-height:1.2;margin:0 0 .4em}
+h1{font-size:22px}h2{font-size:26px}h3{font-size:19px}
+p{margin:0 0 .8em}.mu{color:var(--mu);font-size:15px}
+.topo{background:var(--v);color:#fff;padding:18px 20px}.topo h1{color:#fff;margin:0}.topo small{opacity:.8;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+main{max-width:680px;margin:0 auto;padding:20px 16px}
+section{display:none}section.on{display:block}
+.card{background:var(--cr);border:1px solid var(--li);border-radius:16px;padding:20px;margin-bottom:16px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input[type=number],input[type=text],input[type=search],select{width:100%;font:inherit;padding:13px 14px;border:1px solid #CFC2AA;border-radius:10px;background:#fff;color:var(--tx)}
+input:focus,select:focus,button:focus-visible{outline:3px solid #9DB08A;outline-offset:1px}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;background:var(--v);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:17px}
+.btn.sec{background:transparent;color:var(--v);border:1.5px solid var(--v)}
+.linha{display:flex;gap:10px;align-items:end}.linha>*{flex:1}
+.faixa{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 2px}
+.num{font:600 44px/1 Lora,serif;color:var(--v)}.un{color:var(--mu)}
+.aviso{background:var(--vc);border-radius:12px;padding:14px 16px;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid var(--v2);background:transparent;color:var(--v);border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px}
+.chip.on{background:var(--v);color:#fff;border-color:var(--v)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--li)}
+.lista li:last-child{border:0}.lista .nome{flex:1;min-width:0}.lista .p{font-weight:700;color:var(--v);white-space:nowrap}
+.mais,.menos,.x{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--v);background:#fff;color:var(--v);font-size:22px;line-height:1;display:grid;place-items:center}
+.x{border-color:#CFC2AA;color:var(--mu);font-size:18px}
+.g{width:64px;text-align:center;font-weight:600}
+.total{position:sticky;bottom:92px;background:var(--v);color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 10px 26px rgba(56,81,47,.3)}
+.total .num{color:#fff;font-size:38px}.total .mu{color:#DCE5D2}
+.anel{display:grid;place-items:center;margin:4px auto 10px;width:190px;height:190px;border-radius:50%;background:conic-gradient(var(--v) calc(var(--pc)*1%),#E3D7C0 0)}
+.anel div{width:150px;height:150px;border-radius:50%;background:var(--cr);display:grid;place-items:center;text-align:center}
+.barras{display:flex;gap:8px;align-items:end;height:90px;margin-top:8px}
+.barras div{flex:1;text-align:center;font-size:12px;color:var(--mu)}
+.barras i{display:block;background:var(--v2);border-radius:6px 6px 0 0;min-height:3px}
+.ck{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--li);cursor:pointer;font-weight:400;margin:0}
+.ck input{width:22px;height:22px;accent-color:var(--v);flex:none}.ck input:checked+span{text-decoration:line-through;color:var(--mu)}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--li);display:flex;justify-content:center;z-index:5}
+nav a{flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 12px;color:var(--mu);text-decoration:none;font-size:13px;font-weight:600}
+nav a.on{color:var(--v)}nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+details{margin-top:6px}summary{cursor:pointer;font-weight:600;color:var(--v);padding:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 4px;border-bottom:1px solid var(--li);vertical-align:top}
+.rod{font-size:13px;color:var(--mu);text-align:center;padding:8px 16px 0}
+</style>
+</head>
+<body>
+<header class="topo"><small>Área do leitor</small><h1>Prato Pequeno, Proteína Primeiro</h1></header>
+<main>
+
+<section id="t-faixa">
+  <h2>Minha faixa de proteína</h2>
+  <p class="mu">Uma conta simples para você levar à consulta. Quem define a sua meta é o seu médico ou nutricionista.</p>
+  <div class="card">
+    <label for="peso">Seu peso hoje (kg)</label>
+    <input id="peso" type="number" inputmode="decimal" min="35" max="250" step="0.1" placeholder="ex.: 82">
+    <div id="res" hidden>
+      <p class="mu" style="margin:16px 0 0">Faixa citada para a fase de perda de peso (1,2 a 1,6 g por kg):</p>
+      <div class="faixa"><span class="num" id="fx"></span><span class="un">g de proteína por dia</span></div>
+      <p class="mu">Referência prática das mesmas recomendações: 80 a 120 g por dia. Em pesos mais altos, o profissional costuma ajustar a conta.</p>
+    </div>
+  </div>
+  <div class="card">
+    <label for="meta">Minha meta do dia (g)</label>
+    <input id="meta" type="number" inputmode="numeric" min="30" max="250" placeholder="combine com o profissional">
+    <p class="mu" id="porcoes" style="margin:10px 0 0"></p>
+  </div>
+  <p class="aviso">Isto não é prescrição. As faixas vêm de recomendações internacionais de nutrição publicadas em 2025 para quem usa esse tipo de remédio. Doença nos rins, gravidez e outras condições mudam a conta: confirme a sua meta com quem acompanha você.</p>
+</section>
+
+<section id="t-prato">
+  <h2>Montador de prato</h2>
+  <p class="mu">Toque no + para pôr o alimento no prato e ajuste as gramas. Carnes, grãos e legumes em peso já cozido.</p>
+  <div class="card" id="noprato" hidden><h3>No prato</h3><ul class="lista" id="sel"></ul></div>
+  <div class="card">
+    <input id="busca" type="search" placeholder="Buscar alimento" aria-label="Buscar alimento">
+    <div class="chips" id="grupos" style="margin-top:12px"></div>
+    <ul class="lista" id="alim"></ul>
+  </div>
+  <div class="total" aria-live="polite">
+    <div class="faixa"><span class="num" id="tp">0</span><span class="mu">g de proteína · <span id="tk">0</span> kcal · <span id="tf">0</span> g de fibra · <span id="tg">0</span> g</span></div>
+    <div class="mu" id="tmsg">Monte o prato começando pela proteína.</div>
+    <div class="linha" style="margin-top:12px"><button class="btn" id="lancar" style="background:#fff;color:var(--v)">Lançar no diário</button><button class="btn sec" id="limpar" style="border-color:#fff;color:#fff;flex:.5">Limpar</button></div>
+  </div>
+</section>
+
+<section id="t-diario">
+  <h2>Diário de proteína</h2>
+  <div class="card" style="text-align:center">
+    <div class="anel" id="anel" style="--pc:0"><div><span><span class="num" id="dsoma">0</span><br><span class="mu" id="dmeta"></span></span></div></div>
+    <p id="dmsg" class="mu" style="margin:0"></p>
+  </div>
+  <div class="card">
+    <label for="drec">Comi uma receita do livro</label>
+    <div class="linha"><select id="drec"></select><button class="btn" id="addrec" style="flex:.35">Somar</button></div>
+    <label for="dnome" style="margin-top:16px">Outra coisa</label>
+    <div class="linha"><input id="dnome" type="text" placeholder="o que foi" style="flex:1.6"><input id="dp" type="number" inputmode="decimal" min="0" max="150" placeholder="g prot." aria-label="Gramas de proteína"><button class="btn" id="addman" style="flex:.8">Somar</button></div>
+  </div>
+  <div class="card"><h3>Hoje</h3><ul class="lista" id="hoje"></ul><p class="mu" id="vazio">Nada lançado ainda.</p></div>
+  <div class="card"><h3>Últimos 7 dias</h3><div class="barras" id="sem"></div></div>
+</section>
+
+<section id="t-compras">
+  <h2>Lista de compras</h2>
+  <p class="mu">Para uma pessoa, na semana do cardápio. Pesos já prontos (cozidos): cru, compre um pouco mais.</p>
+  <div class="chips" id="semanas"></div>
+  <div class="card"><div id="itens"></div><button class="btn sec" id="desmarcar" style="margin-top:16px">Desmarcar tudo</button></div>
+  <div class="card"><details><summary>Ver o cardápio desta semana</summary><table id="card"></table></details></div>
+</section>
+
+<p class="rod">Os dados ficam só neste aparelho. Números pela Tabela TACO (NEPA/Unicamp). Edições Liberna.</p>
+</main>
+
+<nav>
+  <a href="#faixa"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M6 21h12"/><path d="M5 8l-2 6a3 3 0 0 0 4 0zM19 8l-2 6a3 3 0 0 0 4 0z"/></svg>Faixa</a>
+  <a href="#prato"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg>Prato</a>
+  <a href="#diario"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg>Diário</a>
+  <a href="#compras"><svg viewBox="0 0 24 24"><path d="M4 5h2l2 11h10l2-8H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>Compras</a>
+</nav>
+
+<script src="dados.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const LS = (k, v) => v === undefined ? JSON.parse(localStorage.getItem('pp_' + k) || 'null') : localStorage.setItem('pp_' + k, JSON.stringify(v));
+const n1 = x => (Math.round(x * 10) / 10).toLocaleString('pt-BR');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const hojeISO = (d = new Date()) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+
+// ?demo: dados de exemplo para as imagens da página de vendas
+if (location.search === '?demo' && !LS('peso')) { LS('peso', 82); LS('meta', 98); LS('prato', [{i: 0, g: 100}, {i: 21, g: 100}, {i: 53, g: 50}]); LS('diario', {[hojeISO()]: [{nome: 'Crepioca de frango', p: 22}, {nome: 'Prato montado: frango, feijão e brócolis', p: 37.8}, {nome: 'Iogurte gelado de morango', p: 17}]}); }
+// abas (id das seções com prefixo t-: assim o navegador não rola até a âncora e esconde o topo)
+function aba() {
+  const id = ['faixa', 'prato', 'diario', 'compras'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'faixa';
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 't-' + id));
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + id));
+  if (id === 'diario') diario();
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', aba);
+
+// faixa
+const mediaLivro = DADOS.receitas.reduce((s, r) => s + r.p, 0) / DADOS.receitas.length;
+function faixa() {
+  const p = parseFloat($('#peso').value);
+  const ok = p >= 35 && p <= 250;
+  $('#res').hidden = !ok;
+  if (ok) {
+    LS('peso', p);
+    $('#fx').textContent = Math.round(p * 1.2) + ' a ' + Math.round(p * 1.6);
+    if (!$('#meta').value) { $('#meta').value = Math.round(Math.min(Math.max(p * 1.2, 80), 120)); meta(); }
+  }
+}
+function meta() {
+  const m = parseInt($('#meta').value);
+  if (m >= 30 && m <= 250) {
+    LS('meta', m);
+    $('#porcoes').textContent = 'Dá cerca de ' + Math.ceil(m / mediaLivro) + ' momentos pequenos do livro ao longo do dia (as receitas têm em média ' + Math.round(mediaLivro) + ' g de proteína).';
+  } else $('#porcoes').textContent = '';
+}
+$('#peso').oninput = faixa; $('#meta').oninput = meta;
+$('#peso').value = LS('peso') || ''; $('#meta').value = LS('meta') || ''; faixa(); meta();
+
+// montador
+let prato = LS('prato') || [], grupo = '';
+const grupos = [...new Set(DADOS.alimentos.map(a => a.grupo))];
+$('#grupos').innerHTML = ['Todos', ...grupos].map((g, i) => `<button class="chip${i ? '' : ' on'}" data-g="${i ? g : ''}">${g}</button>`).join('');
+$('#grupos').onclick = e => { if (e.target.dataset.g === undefined) return; grupo = e.target.dataset.g; $('#grupos').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); alim(); };
+$('#busca').oninput = alim;
+const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function alim() {
+  const q = semAcento($('#busca').value.trim());
+  $('#alim').innerHTML = DADOS.alimentos.map((a, i) => (!grupo || a.grupo === grupo) && (!q || semAcento(a.nome).includes(q)) ?
+    `<li><span class="nome">${a.nome}<br><span class="mu">${a.g} g</span></span><span class="p">${n1(a.p * a.g / 100)} g</span><button class="mais" data-i="${i}" aria-label="Pôr no prato: ${a.nome}">+</button></li>` : '').join('') || '<li class="mu">Nada encontrado.</li>';
+}
+$('#alim').onclick = e => { const i = e.target.dataset.i; if (i === undefined) return; const it = prato.find(x => x.i == i); it ? it.g += DADOS.alimentos[i].g : prato.push({i: +i, g: DADOS.alimentos[i].g}); pratoR(); };
+$('#sel').onclick = e => { const k = e.target.dataset.k; if (k === undefined) return; prato[k].g += e.target.classList.contains('mais') ? 10 : -10; if (prato[k].g <= 0) prato.splice(k, 1); pratoR(); };
+function somaPrato() { return prato.reduce((t, x) => { const a = DADOS.alimentos[x.i]; t.p += a.p * x.g / 100; t.k += a.k * x.g / 100; t.f += a.f * x.g / 100; t.g += x.g; return t; }, {p: 0, k: 0, f: 0, g: 0}); }
+function pratoR() {
+  LS('prato', prato);
+  $('#noprato').hidden = !prato.length;
+  $('#sel').innerHTML = prato.map((x, k) => { const a = DADOS.alimentos[x.i]; return `<li><span class="nome">${a.nome.replace(/ \(.*\)$/, '')}<br><span class="mu">${n1(a.p * x.g / 100)} g de proteína</span></span><button class="menos" data-k="${k}" aria-label="Menos 10 gramas">−</button><span class="g">${x.g} g</span><button class="mais" data-k="${k}" aria-label="Mais 10 gramas">+</button></li>`; }).join('');
+  const t = somaPrato();
+  $('#tp').textContent = n1(t.p); $('#tk').textContent = Math.round(t.k); $('#tf').textContent = n1(t.f); $('#tg').textContent = t.g;
+  $('#tmsg').textContent = !prato.length ? 'Monte o prato começando pela proteína.' : t.p < 20 ? 'Faltam ' + n1(20 - t.p) + ' g para os 20 g que o livro usa como critério de refeição.' : t.g > 330 ? 'Proteína no ponto, mas o prato passou de 330 g: pode ficar grande para quem está sem fome.' : 'Prato no critério do livro: 20 g ou mais de proteína em porção pequena.';
+}
+$('#limpar').onclick = () => { prato = []; pratoR(); };
+$('#lancar').onclick = () => { const t = somaPrato(); if (!prato.length) return; lancar('Prato montado: ' + prato.map(x => DADOS.alimentos[x.i].nome.replace(/ \(.*\)$/, '').toLowerCase()).join(', '), t.p); prato = []; pratoR(); location.hash = '#diario'; };
+alim(); pratoR();
+
+// diário
+function lancar(nome, p) { const d = LS('diario') || {}, h = hojeISO(); (d[h] = d[h] || []).push({nome, p: Math.round(p * 10) / 10}); Object.keys(d).sort().slice(0, -60).forEach(k => delete d[k]); LS('diario', d); diario(); }
+$('#drec').innerHTML = DADOS.receitas.map(r => `<option value="${r.n}">${String(r.n).padStart(2, '0')} · ${r.nome} (${r.p} g)</option>`).join('');
+$('#addrec').onclick = () => { const r = DADOS.receitas[$('#drec').value - 1]; lancar(r.nome, r.p); };
+$('#addman').onclick = () => { const p = parseFloat($('#dp').value.replace(',', '.')), nome = $('#dnome').value.trim(); if (!(p > 0 && p <= 150)) return $('#dp').focus(); lancar(nome || 'Outro', p); $('#dp').value = $('#dnome').value = ''; };
+$('#hoje').onclick = e => { const k = e.target.dataset.k; if (k === undefined) return; const d = LS('diario'); d[hojeISO()].splice(k, 1); LS('diario', d); diario(); };
+function diario() {
+  const d = LS('diario') || {}, h = d[hojeISO()] || [], m = LS('meta'), s = h.reduce((t, x) => t + x.p, 0);
+  $('#dsoma').textContent = n1(s);
+  $('#dmeta').textContent = m ? 'de ' + m + ' g' : 'g hoje';
+  $('#anel').style.setProperty('--pc', m ? Math.min(100, s / m * 100) : 0);
+  $('#dmsg').innerHTML = !m ? 'Defina a sua meta na aba <a href="#faixa">Faixa</a> para ver quanto falta.' : s >= m ? 'Meta do dia alcançada.' : 'Faltam ' + n1(m - s) + ' g para a meta de hoje.';
+  $('#vazio').hidden = h.length > 0;
+  $('#hoje').innerHTML = h.map((x, k) => `<li><span class="nome">${esc(x.nome)}</span><span class="p">${n1(x.p)} g</span><button class="x" data-k="${k}" aria-label="Remover">×</button></li>`).join('');
+  const dias = [...Array(7)].map((_, i) => { const dt = new Date(); dt.setDate(dt.getDate() - 6 + i); return dt; });
+  const somas = dias.map(dt => (d[hojeISO(dt)] || []).reduce((t, x) => t + x.p, 0)), mx = Math.max(m || 0, ...somas, 1);
+  $('#sem').innerHTML = dias.map((dt, i) => `<div>${Math.round(somas[i]) || ''}<i style="height:${somas[i] / mx * 60}px"></i>${'DSTQQSS'[dt.getDay()]}</div>`).join('');
+}
+
+// compras
+let sem = LS('sem') || 0;
+$('#semanas').innerHTML = DADOS.compras.map((_, i) => `<button class="chip" data-s="${i}">Semana ${i + 1}</button>`).join('');
+$('#semanas').onclick = e => { if (e.target.dataset.s === undefined) return; sem = +e.target.dataset.s; LS('sem', sem); compras(); };
+function compras() {
+  const ck = (LS('compras') || {})[sem] || [];
+  $('#semanas').querySelectorAll('.chip').forEach((c, i) => c.classList.toggle('on', i === sem));
+  $('#itens').innerHTML = DADOS.compras[sem].map((t, i) => `<label class="ck"><input type="checkbox" data-i="${i}"${ck.includes(i) ? ' checked' : ''}><span>${t}</span></label>`).join('');
+  const nome = n => String(n).padStart(2, '0') + ' · ' + DADOS.receitas[n - 1].nome;
+  $('#card').innerHTML = DADOS.semanas[sem].map((d, i) => `<tr><td><b>Dia ${i + 1}</b></td><td>${d.map(nome).join('<br>')}</td></tr>`).join('');
+}
+$('#itens').onchange = () => { const c = LS('compras') || {}; c[sem] = [...$('#itens').querySelectorAll('input:checked')].map(x => +x.dataset.i); LS('compras', c); };
+$('#desmarcar').onclick = () => { const c = LS('compras') || {}; c[sem] = []; LS('compras', c); compras(); };
+compras(); aba();
+</script>
+</body>
+</html>
