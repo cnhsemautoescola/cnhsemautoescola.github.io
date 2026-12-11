@@ -167,8 +167,30 @@ dialog{border:0;padding:0;background:transparent;max-width:min(92vw,620px)}dialo
 
 /* oferta */
 .oferta{display:grid;grid-template-columns:1fr 1fr;border-radius:36px;overflow:hidden;background:var(--papel);box-shadow:var(--sombra);margin-top:54px;border:1px solid var(--li)}
-.oferta .lado{background:linear-gradient(160deg,#EDE2C8,#E4EBDA);padding:clamp(28px,4vw,56px);display:grid;place-items:center;perspective:1200px}
-.oferta .lado img{width:min(300px,80%);border-radius:3px 8px 8px 3px;box-shadow:-18px 26px 50px rgba(30,42,34,.4);transform:rotateY(calc(-14deg + var(--ry,0deg))) rotateX(var(--rx,0deg));transition:transform .5s}
+.oferta .lado{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 44%,#47775A 0,#24452F 48%,#152C1F 100%);padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;perspective:1400px}
+.oferta .lado::before{content:"";position:absolute;left:50%;top:48%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(rgba(255,226,160,.16) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 60%);mask:radial-gradient(circle,#000 8%,transparent 60%);animation:raios 70s linear infinite}
+.oferta .lado::after{content:"";position:absolute;left:50%;top:44%;width:74%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,216,140,.62) 0,rgba(255,216,140,0) 68%)}
+@keyframes raios{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.leva3{position:relative;z-index:2;background:linear-gradient(135deg,#F3D58C,#D9A94E);color:#3A2A08;font:700 12.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:9px 20px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.palco{position:relative;z-index:1;width:min(100%,500px);aspect-ratio:1/1.02;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .5s}
+.palco img{display:block;width:100%;border-radius:4px;box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.palco>*{position:absolute;margin:0}
+.palco .pg1{width:40%;left:5%;top:11%;transform:rotate(-13deg)}
+.palco .pg2{width:40%;right:5%;top:11%;transform:rotate(13deg)}
+.palco .cap{width:47%;left:26.5%;top:3%}.palco .cap img{border-radius:3px 9px 9px 3px;box-shadow:-14px 28px 54px rgba(0,0,0,.6)}
+.palco .cap::before{content:"";position:absolute;inset:0;z-index:1;border-radius:3px 9px 9px 3px;background:linear-gradient(90deg,rgba(0,0,0,.26),transparent 7%,rgba(255,255,255,.14) 10%,transparent 16%)}
+.palco .bn{width:31%;bottom:0;z-index:2}.palco .bn1{left:3%;transform:rotate(-7deg)}.palco .bn2{right:3%;transform:rotate(7deg)}
+.palco figcaption{position:absolute;left:-10px;top:-14px;z-index:3;background:var(--t);color:#fff;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.palco .luz{width:14px;height:14px;background:#FFE9B0;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:pisca 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes pisca{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.25)}}
+.oferta .pilha{margin:6px 0 16px}.oferta .pilha li{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:13px 0}
+.pilha img{width:52px;border-radius:3px;box-shadow:0 6px 14px rgba(30,42,34,.28)}
+.pilha .bola{width:52px;height:52px;border-radius:14px;background:var(--salvia);display:grid;place-items:center;color:var(--v)}.pilha .bola .i{margin:0;color:var(--v)}
+.pilha b{display:block;font:600 16px/1.25 var(--sans)}.pilha span{display:block;font-size:13.5px;line-height:1.35;color:var(--mu)}
+.pilha em{display:block;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--t);font-style:normal;margin-bottom:2px}
+.pilha i{font:600 15px var(--sans);font-style:normal;color:var(--v);text-align:right;white-space:nowrap}.pilha i s{display:block;font-weight:400;font-size:13px;color:var(--mu)}
+.soma{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 18px;background:var(--bg);border:1px solid var(--li);border-radius:14px;font-size:15px;color:var(--mu);margin-bottom:18px}.soma s{font:500 21px var(--sans);color:var(--tinta);white-space:nowrap}
+.hoje{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--t);margin:0 0 6px}
 .oferta .cx{padding:clamp(28px,4vw,56px)}
 .oferta ul{list-style:none;padding:0;margin:0 0 26px}.oferta li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--li);font-size:16px}.oferta li .i{color:var(--v2);margin-top:3px}
 .preco{display:flex;align-items:baseline;gap:8px;font:400 76px/1 var(--serif);color:var(--v);margin:0}.preco small{font:500 22px var(--sans);color:var(--mu)}
@@ -211,7 +233,7 @@ details p{margin:14px 0 0;color:var(--mu);max-width:660px}
   .leque button{flex:0 0 62%;margin:0;transform:none;scroll-snap-align:center}.leque button:hover{transform:none}
   .fer{display:flex;overflow-x:auto;gap:22px;margin:44px -24px 0;padding:0 24px 20px;scroll-snap-type:x mandatory}.fer figure{flex:0 0 64%;scroll-snap-align:center}
   .teste{flex-direction:column;align-items:flex-start}.teste::after{right:-10px;font-size:220px}
-  .oferta .lado img{width:200px}.preco{font-size:64px}.oferta .btn{padding:18px 16px;font-size:16px;white-space:nowrap}
+  .preco{font-size:64px}.oferta .pilha li{grid-template-columns:44px 1fr auto;gap:11px}.pilha img,.pilha .bola{width:44px}.pilha .bola{height:44px}.oferta .btn{padding:18px 16px;font-size:16px;white-space:nowrap}
   .garantia{flex-direction:column;text-align:center}
   .fixa{display:block}
 }
@@ -363,18 +385,30 @@ details p{margin:14px 0 0;color:var(--mu);max-width:660px}
 <section class="sec tom" id="comprar"><div class="wrap">
   <div class="centro"><p class="eyebrow rev">Comece hoje</p><h2 class="rev">Comece hoje <em>pelo prato pequeno.</em></h2></div>
   <div class="oferta rev">
-    <div class="lado" data-tilt="14"><img src="img/capa.jpg" alt="Livro Prato Pequeno, Proteína Primeiro" loading="lazy"></div>
+    <div class="lado">
+      <span class="leva3">1 livro + 2 bônus + 4 ferramentas</span>
+      <div class="palco" data-tilt="10">
+        <img class="pg1" src="img/p-receita.jpg" alt="Página de receita do livro" loading="lazy">
+        <img class="pg2" src="img/p-cardapio.jpg" alt="Página do cardápio de 4 semanas" loading="lazy">
+        <div class="cap"><img src="img/capa.jpg" alt="Livro Prato Pequeno, Proteína Primeiro" loading="lazy"></div>
+        <figure class="bn bn1"><img src="img/marmitas.jpg" alt="Bônus: 30 Marmitas Proteicas" loading="lazy"><figcaption>Bônus</figcaption></figure>
+        <figure class="bn bn2"><img src="img/comer-fora.jpg" alt="Bônus: Comer Fora com Prato Pequeno" loading="lazy"><figcaption>Bônus</figcaption></figure>
+        <span class="luz" style="left:20%;top:3%"></span><span class="luz" style="right:17%;top:6%;--d:.9s"></span><span class="luz" style="left:47%;bottom:9%;--d:1.6s"></span><span class="luz" style="right:2%;top:46%;--d:.4s"></span><span class="luz" style="left:1%;top:50%;--d:2s"></span>
+      </div>
+    </div>
     <div class="cx">
-      <ul>
-        <li><svg class="i"><use href="#ok"/></svg>Livro em PDF, 58 páginas, com 40 receitas fotografadas e proteína, calorias e fibra por porção</li>
-        <li><svg class="i"><use href="#ok"/></svg>Receitas separadas para enjoo, sem fome e intestino preso</li>
-        <li><svg class="i"><use href="#ok"/></svg>Cardápio de 4 semanas</li>
-        <li><svg class="i"><use href="#ok"/></svg>Lista de compras da semana</li>
-        <li><svg class="i"><use href="#ok"/></svg>Área do leitor: faixa de proteína, montador de prato, diário e listas marcáveis</li>
+      <p class="eyebrow" style="margin:0">Tudo o que você recebe</p>
+      <ul class="pilha">
+        <li><img src="img/capa.jpg" alt="" loading="lazy"><div><b>Prato Pequeno, Proteína Primeiro</b><span>40 receitas com foto, cardápio de 4 semanas e lista de compras</span></div><i>R$ 19,90</i></li>
+        <li><img src="img/marmitas.jpg" alt="" loading="lazy"><div><em>Bônus 1</em><b>30 Marmitas Proteicas</b><span>3 sessões de cozinha e 30 potes prontos no congelador</span></div><i><s>R$ 17,00</s>Grátis</i></li>
+        <li><img src="img/comer-fora.jpg" alt="" loading="lazy"><div><em>Bônus 2</em><b>Comer Fora com Prato Pequeno</b><span>O que pedir em 12 lugares, da padaria ao rodízio</span></div><i><s>R$ 4,90</s>Grátis</i></li>
+        <li><span class="bola"><svg class="i"><use href="#tabela"/></svg></span><div><b>Área do leitor</b><span>Faixa de proteína, montador de prato, diário e listas marcáveis</span></div><i>Incluída</i></li>
       </ul>
+      <div class="soma"><span>Os 3 e-books comprados separados</span><s>R$ 41,80</s></div>
+      <p class="hoje">Hoje você leva tudo por</p>
       <p class="preco"><small>R$</small>19,90</p>
-      <p class="pg">Pagamento único. PDF enviado no seu e-mail logo após a compra.</p>
-      <a class="btn" href="https://pay.hotmart.com/W108910520I">Quero o livro de receitas <svg class="i"><use href="#seta"/></svg></a>
+      <p class="pg">Pagamento único. Tudo enviado no seu e-mail logo após a compra.</p>
+      <a class="btn" href="https://pay.hotmart.com/W108910520I">Quero o livro com os 2 bônus <svg class="i"><use href="#seta"/></svg></a>
       <ul class="selos"><li><svg class="i"><use href="#cadeado"/></svg>Compra segura pela Hotmart</li><li><svg class="i"><use href="#raio"/></svg>Pix ou cartão</li></ul>
     </div>
   </div>
@@ -388,7 +422,8 @@ details p{margin:14px 0 0;color:var(--mu);max-width:660px}
   <details><summary>Vou emagrecer mais com as receitas?</summary><p>O livro não promete quilos nem prazo. O objetivo é outro: fazer cada garfada pequena valer em proteína, como pedem as recomendações de 2025.</p></details>
   <details><summary>Preciso de whey ou suplemento?</summary><p>Não. As receitas usam frango, ovo, peixe, carne, feijões, queijo, iogurte e leite em pó desnatado.</p></details>
   <details><summary>Quanto de proteína eu preciso por dia?</summary><p>É individual e depende do seu peso e da sua saúde. Confirme com o seu médico ou nutricionista. O livro mostra quanto cada porção entrega, para você chegar na meta que ele passar.</p></details>
-  <details><summary>Como recebo?</summary><p>Logo depois do pagamento, a Hotmart manda o acesso ao PDF no seu e-mail. Dá para ler no celular e imprimir. O endereço das ferramentas online está dentro do livro.</p></details>
+  <details><summary>Os bônus vêm junto?</summary><p>Sim. Os dois guias em PDF, 30 Marmitas Proteicas e Comer Fora com Prato Pequeno, chegam junto com o livro, sem custo a mais.</p></details>
+  <details><summary>Como recebo?</summary><p>Logo depois do pagamento, a Hotmart manda o acesso aos PDFs no seu e-mail. Dá para ler no celular e imprimir. O endereço das ferramentas online está dentro do livro.</p></details>
   </div>
 </div></section>
 
