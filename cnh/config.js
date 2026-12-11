@@ -9,7 +9,7 @@ const PRECO = "19,90";
 function origem() {
   try {
     const s = sessionStorage;
-    if (/utm_source=meta/.test(location.search)) s.origem = "ad";
+    if (/utm_source=meta|src=ad-meta/.test(location.search)) s.origem = "ad";   // os anúncios de 11/12 usam ?src=ad-meta-*
     if (/utm_source=google/.test(location.search)) s.origem = "g";
     return s.origem || "org";
   } catch (e) { return "org"; }
