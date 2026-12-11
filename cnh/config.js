@@ -3,7 +3,7 @@
 const CHECKOUT = "https://pay.hotmart.com/I108799445G?off=rn2ssrgj&checkoutMode=10";
 const PRECO = "19,90";
 
-// Contador do funil: +1 por etapa, uma vez por visita (aba), separado em "ad" (anúncio Meta, utm_source=meta), "g" (Google Ads, utm_source=google) e "org".
+// Contador do funil: +1 por etapa, uma vez por visita (aba), separado em "ad" (anúncio Meta, utm_source=meta), "g" (Google Ads, utm_source=google), "ig" (links do ManyChat, ?src=ig-*) e "org".
 // Sem cookie e sem dado pessoal: só soma números. Ler os totais com `python funil.py`.
 // De onde veio a visita (fica guardado na aba): também vai no src do checkout, para a venda aparecer marcada na Hotmart.
 function origem() {
@@ -11,6 +11,7 @@ function origem() {
     const s = sessionStorage;
     if (/utm_source=meta|src=ad-meta/.test(location.search)) s.origem = "ad";   // os anúncios de 11/12 usam ?src=ad-meta-*
     if (/utm_source=google/.test(location.search)) s.origem = "g";
+    if (/src=ig-/.test(location.search)) s.origem = "ig";   // links do ManyChat no Direct (desde 11/12)
     return s.origem || "org";
   } catch (e) { return "org"; }
 }
