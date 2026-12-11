@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#38512F">
+<title>Teste: seu prato de ontem tinha proteína? | Prato Pequeno, Proteína Primeiro</title>
+<meta name="description" content="Teste grátis de 1 minuto para quem usa caneta emagrecedora e perdeu a fome: marque o que comeu ontem e veja quanto de proteína entrou.">
+<meta property="og:title" content="Seu prato de ontem tinha proteína?">
+<meta property="og:description" content="Teste grátis de 1 minuto: marque o que comeu ontem e veja a conta.">
+<meta property="og:image" content="https://edicoesliberna.com.br/receitas/img/capa.jpg">
+<link rel="canonical" href="https://edicoesliberna.com.br/receitas/teste/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Valores das respostas: Tabela TACO (taco.py), porções médias estimadas. Sem coleta de dados: a conta roda no navegador. -->
+<style>
+:root{--v:#38512F;--v2:#607254;--vc:#E8EEDF;--cr:#FEF5E7;--bg:#F6EBD8;--tx:#3A3630;--mu:#6B645A;--li:#E6D9C2;--t:#B5532F}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--tx);background:var(--bg);min-height:100vh}
+h1,h2{font-family:Lora,Georgia,serif;font-weight:500;color:var(--v);line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(28px,6vw,38px)}h2{font-size:clamp(23px,5vw,28px)}
+p{margin:0 0 1em}.mu{color:var(--mu);font-size:16px}
+.topo{background:var(--v);color:#fff;padding:14px 20px;font:500 17px Lora,serif}
+main{max-width:620px;margin:0 auto;padding:26px 18px 60px}
+.card{background:var(--cr);border:1px solid var(--li);border-radius:18px;padding:26px 22px}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--t);margin-bottom:10px}
+.barra{height:6px;background:#E3D7C0;border-radius:99px;margin-bottom:22px;overflow:hidden}.barra i{display:block;height:100%;background:var(--v);border-radius:99px;transition:width .3s}
+button{font:inherit;cursor:pointer}
+.op{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #D8CBB2;border-radius:14px;padding:15px 16px;margin-bottom:10px;color:var(--tx);line-height:1.35}
+.op:hover,.op:focus-visible{border-color:var(--v);outline:none;box-shadow:0 0 0 3px #C9D6BA}
+.btn{display:block;width:100%;text-align:center;background:#1F8A4C;color:#fff;border:0;border-radius:12px;padding:17px;font-weight:700;font-size:19px;text-decoration:none;box-shadow:0 8px 22px rgba(31,138,76,.25)}
+.btn.sec{background:transparent;color:var(--v);border:1.5px solid var(--v);box-shadow:none;font-size:17px;padding:13px;margin-top:12px}
+.voltar{background:none;border:0;color:var(--mu);padding:8px 0;margin-top:6px;text-decoration:underline}
+input{width:100%;font:inherit;padding:14px;border:1.5px solid #D8CBB2;border-radius:12px;background:#fff;margin-bottom:12px}
+input:focus{outline:3px solid #C9D6BA;border-color:var(--v)}
+.num{font:600 64px/1 Lora,serif;color:var(--v)}
+.ref{position:relative;height:14px;background:#E3D7C0;border-radius:99px;margin:22px 0 8px}
+.ref i{position:absolute;left:0;top:0;bottom:0;background:var(--t);border-radius:99px}
+.ref b{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--v)}
+.linhas{list-style:none;padding:0;margin:18px 0}.linhas li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--li)}.linhas li b{color:var(--v)}
+.dica{background:var(--vc);border-radius:14px;padding:16px 18px;margin:18px 0}
+.rod{font-size:14px;color:var(--mu);margin-top:22px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="topo">Prato Pequeno, Proteína Primeiro</div>
+<main>
+  <div class="card" id="inicio">
+    <p class="eyebrow">Teste grátis · 1 minuto</p>
+    <h1>Seu prato de ontem tinha proteína?</h1>
+    <p>Com a caneta, a fome some e a comida fica pouca. Marque o que mais se parece com o que você comeu ontem e veja quanto de proteína entrou.</p>
+    <button class="btn" id="comecar">Começar o teste</button>
+    <p class="rod">Nada é enviado nem guardado: a conta roda no seu celular.</p>
+  </div>
+
+  <div class="card" id="pergunta" hidden>
+    <div class="barra"><i id="prog"></i></div>
+    <p class="eyebrow" id="etapa"></p>
+    <h2 id="titulo"></h2>
+    <div id="opcoes"></div>
+    <div id="peso" hidden>
+      <label for="kg" class="mu">Seu peso em kg (opcional, só para comparar com a faixa citada nas recomendações)</label>
+      <input id="kg" type="number" inputmode="decimal" min="35" max="250" placeholder="ex.: 82">
+      <button class="btn" id="ver">Ver meu resultado</button>
+    </div>
+    <button class="voltar" id="voltar">Voltar</button>
+  </div>
+
+  <div class="card" id="resultado" hidden>
+    <p class="eyebrow">Seu dia de ontem</p>
+    <div><span class="num" id="total"></span> <span class="mu">g de proteína, mais ou menos</span></div>
+    <div class="ref"><i id="fill"></i><b id="marca"></b></div>
+    <p class="mu" id="comp"></p>
+    <h2 id="veredito" style="margin-top:18px"></h2>
+    <ul class="linhas" id="linhas"></ul>
+    <div class="dica" id="dica"></div>
+    <a class="btn" href="../#comprar">Ver o livro de receitas</a>
+    <button class="btn sec" id="refazer">Refazer o teste</button>
+    <p class="rod">É uma estimativa pela Tabela TACO para porções médias; a sua porção pode ser diferente. Este teste não é avaliação nutricional e não substitui médico nem nutricionista. A sua meta de proteína é individual: confirme com quem acompanha você.</p>
+  </div>
+</main>
+<script>
+// [refeição, pergunta, [[resposta, g de proteína]], receita do livro sugerida, g]
+const Q = [
+  ['Café da manhã', 'Ontem de manhã, o que mais se parece com o seu café?', [['Só café, ou nada', 0], ['Pão com manteiga e café com leite', 7], ['Pão com 1 ovo ou com queijo', 10], ['2 ovos mexidos com meio pão', 15], ['Iogurte com aveia ou fruta', 9]], 'Crepioca de frango', 22],
+  ['Almoço', 'E no almoço?', [['Pulei, ou só belisquei', 3], ['Arroz e feijão, sem carne', 4], ['Arroz, feijão e duas garfadas de carne', 16], ['Meio bife ou meio filé com salada', 17], ['Prato com um filé de frango ou bife inteiro', 39], ['Macarrão com molho', 7]], 'Escondidinho de frango com mandioca', 33],
+  ['Lanche', 'No meio da tarde?', [['Nada', 0], ['Fruta, bolacha ou pão de queijo', 2], ['Um iogurte', 7], ['2 ovos cozidos', 13], ['Iogurte batido com leite em pó', 17]], 'Iogurte gelado de morango', 17],
+  ['Jantar', 'E à noite?', [['Pulei', 0], ['Sopa de legumes', 2], ['Pão com queijo', 7], ['Omelete de 2 ovos com queijo', 18], ['Sopa ou caldo com frango', 20], ['Prato com arroz, feijão e um bife', 38]], 'Caldo cremoso de frango com abóbora', 27],
+];
+const $ = s => document.querySelector(s);
+let r = [], i = 0;
+function tela(id) { ['inicio', 'pergunta', 'resultado'].forEach(x => $('#' + x).hidden = x !== id); scrollTo(0, 0); }
+function pergunta() {
+  tela('pergunta');
+  $('#prog').style.width = (i / (Q.length + 1) * 100) + '%';
+  const fim = i === Q.length;
+  $('#opcoes').hidden = fim; $('#peso').hidden = !fim; $('#voltar').hidden = false;
+  if (fim) { $('#etapa').textContent = 'Última'; $('#titulo').textContent = 'Quer comparar com o seu peso?'; return; }
+  $('#etapa').textContent = Q[i][0] + ' · ' + (i + 1) + ' de ' + Q.length;
+  $('#titulo').textContent = Q[i][1];
+  $('#opcoes').innerHTML = Q[i][2].map((o, k) => `<button class="op" data-k="${k}">${o[0]}</button>`).join('');
+}
+$('#opcoes').onclick = e => { const k = e.target.dataset.k; if (k === undefined) return; r[i] = Q[i][2][k][1]; i++; pergunta(); };
+$('#voltar').onclick = () => { if (i === 0) return tela('inicio'); i--; pergunta(); };
+$('#comecar').onclick = () => { r = []; i = 0; pergunta(); };
+$('#refazer').onclick = () => { r = []; i = 0; $('#kg').value = ''; tela('inicio'); };
+$('#ver').onclick = () => {
+  const total = r.reduce((a, b) => a + b, 0), kg = parseFloat($('#kg').value), temPeso = kg >= 35 && kg <= 250;
+  const alvo = temPeso ? Math.round(kg * 1.2) : 80, pct = total / alvo;
+  $('#total').textContent = total;
+  $('#fill').style.width = Math.min(100, pct * 100 / 1.25) + '%'; $('#marca').style.left = (100 / 1.25) + '%';
+  $('#comp').textContent = temPeso ? `A faixa citada nas recomendações internacionais de 2025 para ${String(kg).replace('.', ',')} kg começa em ${alvo} g por dia (o traço verde).` : 'A referência prática citada nas recomendações internacionais de 2025 começa em 80 g por dia (o traço verde).';
+  $('#veredito').textContent = pct < .5 ? 'Entrou menos da metade do ponto de partida.' : pct < .9 ? 'Ficou abaixo do ponto de partida.' : 'Você chegou perto ou passou do ponto de partida.';
+  $('#linhas').innerHTML = Q.map((q, k) => `<li><span>${q[0]}</span><b>${r[k]} g</b></li>`).join('');
+  const f = r.indexOf(Math.min(...r)), q = Q[f];
+  $('#dica').innerHTML = `<b>Seu momento mais fraco: ${q[0].toLowerCase()} (${r[f]} g).</b><br>No livro, uma opção pequena para essa hora é ${q[3]}, com ${q[4]} g de proteína na porção. São 40 receitas assim, com a conta feita.`;
+  tela('resultado');
+};
+// conferência: toda resposta tem número e toda pergunta tem receita
+console.assert(Q.every(q => q[2].every(o => Number.isInteger(o[1])) && q[3] && q[4] > 0), 'dados do teste');
+</script>
+</body>
+</html>
