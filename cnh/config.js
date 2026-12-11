@@ -2,6 +2,8 @@
 // checkoutMode=10 = página personalizada (capa do Manual + bônus R$ 0,00 + formulário; garantia embaixo). Religada em 10/12/2026 à noite a pedido do usuário; à tarde ficou no checkout simples (sem bônus nem garantia).
 const CHECKOUT = "https://pay.hotmart.com/I108799445G?off=rn2ssrgj&checkoutMode=10";
 const PRECO = "19,90";
+// Pop-up de saída (11/12/2026, pedido do usuário): cupom da Hotmart que leva os R$ 19,90 a R$ 9,99. Só aparece no pop-up.
+const CUPOM_SAIDA = "MANUAL999";
 
 // Contador do funil: +1 por etapa, uma vez por visita (aba), separado em "ad" (anúncio Meta, utm_source=meta), "g" (Google Ads, utm_source=google), "ig" (links do ManyChat, ?src=ig-*) e "org".
 // Sem cookie e sem dado pessoal: só soma números. Ler os totais com `python funil.py`.

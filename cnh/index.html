@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261210b">
+<link rel="stylesheet" href="style.css?v=20261211a">
 <!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2790073064724013');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Manual da Primeira Habilitação',value:19.90,currency:'BRL'});</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2790073064724013&ev=PageView&noscript=1"></noscript>
@@ -210,6 +210,19 @@
   <p class="zl" aria-live="polite"></p>
 </dialog>
 
+<!-- Pop-up de saída (11/12/2026, pedido do usuário): uma vez por visita, com o cupom já no link. -->
+<dialog class="saida" id="saida" tabindex="-1" aria-labelledby="saida-t">
+  <button class="sx" aria-label="Fechar" data-fecha>×</button>
+  <img src="capa-manual.jpg" alt="Capa do Manual da Primeira Habilitação, Edição 2027" loading="lazy">
+  <p class="eyebrow centro">Antes de você sair</p>
+  <h2 id="saida-t">Leve o Manual com <em>desconto</em></h2>
+  <p class="saida-preco"><s>R$ 19,90</s> <b>R$ 9,99</b></p>
+  <p class="saida-txt">Manual completo + Simulador online de bônus. Garantia de 7 dias.</p>
+  <a class="btn grande compra" href="#" data-o="site-saida" data-e="compra-saida">Quero por R$ 9,99 →</a>
+  <p class="saida-txt">O desconto já vai aplicado no pagamento.</p>
+  <button class="saida-nao" data-fecha>Não, obrigado</button>
+</dialog>
+
 <!-- WhatsApp de suporte da editora (trocado em 10/12/2026): (67) 98101-6297. -->
 <a class="zap" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Manual%20da%20Primeira%20Habilita%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Tirar dúvidas pelo WhatsApp" onclick="registra('whatsapp')"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.3z"/></svg><span>Dúvidas? Chame no WhatsApp</span></a>
 
@@ -221,7 +234,7 @@
   <p>Responsável: Ricardo de Freitas, advogado (OAB/MS 31.927) · Venda e entrega pela Hotmart · Contato: WhatsApp (67) 98101-6297</p>
   <p>Site particular de material de estudo. Não é o DETRAN nem um site do governo. Este site não pede senha, CPF nem dados de cartão: o pagamento (e o CPF, exigido para gerar o Pix) fica no checkout seguro da Hotmart.</p>
 </div></footer>
-<script src="config.js?v=20261211b"></script><script src="dados.js"></script><script src="fx.js"></script><script src="app.js?v=20261210b"></script>
+<script src="config.js?v=20261211c"></script><script src="dados.js"></script><script src="fx.js"></script><script src="app.js?v=20261210b"></script>
 <script>
 document.querySelectorAll("a.compra").forEach(a => {
   a.addEventListener("click", () => registra(a.dataset.e || "compra-oferta"));
@@ -263,6 +276,27 @@ fita.onscroll = legenda;
 zoom.onclick = e => { const d = e.target.dataset.d; d ? vai(atual() + +d, true) : e.target.tagName !== "IMG" && zoom.close(); };
 // no documento, não no pop-up: a seta que some na ponta perde o foco e a tecla deixaria de chegar
 addEventListener("keydown", e => { const d = zoom.open && { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); vai(atual() + d, true); } });
+// Pop-up de saída. Abre uma vez por visita quando a pessoa: leva o mouse para fechar a aba (computador),
+// aperta voltar (celular) ou volta do checkout sem comprar. Depois de aberto, todo botão de compra leva o cupom.
+const saida = document.getElementById("saida"), chegou = Date.now();
+const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage[k]; } catch (e) {} };
+let ofertou = memo("saida");
+const abreSaida = () => { if (ofertou || !CHECKOUT) return; ofertou = memo("saida", 1) || 1; saida.showModal(); saida.focus(); registra("saida-viu"); };
+saida.onclick = e => { if (e.target === saida || "fecha" in e.target.dataset) saida.close(); };
+document.addEventListener("click", e => {
+  const a = e.target.closest("a.compra");
+  if (a && CHECKOUT) {
+    memo("foi-comprar", 1);
+    if (ofertou && !a.href.includes("offDiscount=")) a.href += "&offDiscount=" + CUPOM_SAIDA;
+  }
+  // O "voltar" só pode ser percebido depois de um toque na página. Quem veio de anúncio fica de fora:
+  // a Meta proíbe página de anúncio que atrapalha o botão voltar.
+  if (!ofertou && !history.state && origem() !== "ad") { history.replaceState("base", ""); history.pushState("dentro", ""); }
+}, true);
+addEventListener("popstate", e => { if (e.state === "base") abreSaida(); });
+addEventListener("pageshow", () => { if (memo("foi-comprar")) abreSaida(); });
+document.documentElement.addEventListener("mouseleave", e => { if (e.clientY <= 0 && Date.now() - chegou > 5000) abreSaida(); });
+
 // Vídeo de venda: o navegador só deixa tocar sozinho sem som; ao tocar no aviso, volta do início com som e sem repetir.
 const vv = document.getElementById("vsl-video"), vs = document.getElementById("vsl-som");
 let somLigado = false;
