@@ -277,8 +277,9 @@ zoom.onclick = e => { const d = e.target.dataset.d; d ? vai(atual() + +d, true) 
 // no documento, não no pop-up: a seta que some na ponta perde o foco e a tecla deixaria de chegar
 addEventListener("keydown", e => { const d = zoom.open && { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); vai(atual() + d, true); } });
 // Pop-up de saída. Abre uma vez por visita quando a pessoa: leva o mouse para fechar a aba (computador),
-// aperta voltar (celular) ou volta do checkout sem comprar. Depois de aberto, todo botão de compra leva o cupom.
-const saida = document.getElementById("saida"), chegou = Date.now();
+// aperta voltar ou rola rápido para cima (celular), volta do checkout sem comprar ou sai do site e volta.
+// Depois de aberto, todo botão de compra leva o cupom. Fechar no X do celular não dá para perceber antes.
+const saida = document.getElementById("saida");
 const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage[k]; } catch (e) {} };
 let ofertou = memo("saida");
 const abreSaida = () => { if (ofertou || !CHECKOUT) return; ofertou = memo("saida", 1) || 1; saida.showModal(); saida.focus(); registra("saida-viu"); };
@@ -295,7 +296,18 @@ document.addEventListener("click", e => {
 }, true);
 addEventListener("popstate", e => { if (e.state === "base") abreSaida(); });
 addEventListener("pageshow", () => { if (memo("foi-comprar")) abreSaida(); });
-document.documentElement.addEventListener("mouseleave", e => { if (e.clientY <= 0 && Date.now() - chegou > 5000) abreSaida(); });
+document.documentElement.addEventListener("mouseleave", e => { if (e.clientY <= 0) abreSaida(); });
+let saiu = 0, dedo = 0, marcaY = 0, marcaT = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) saiu = Date.now();
+  else if (saiu && Date.now() - saiu > 2000) abreSaida();
+});
+addEventListener("touchmove", () => dedo = Date.now(), { passive: true });  // sem dedo = rolagem de link interno, não conta
+addEventListener("scroll", () => {
+  const t = Date.now();
+  if (t - marcaT > 400) { marcaT = t; marcaY = scrollY; }
+  else if (marcaY - scrollY > 500 && t - dedo < 1000) abreSaida();
+}, { passive: true });
 
 // Vídeo de venda: o navegador só deixa tocar sozinho sem som; ao tocar no aviso, volta do início com som e sem repetir.
 const vv = document.getElementById("vsl-video"), vs = document.getElementById("vsl-som");
