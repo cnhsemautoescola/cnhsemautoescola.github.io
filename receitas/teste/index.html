@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#38512F">
+<meta name="theme-color" content="#FAF5EA">
 <title>Teste: seu prato de ontem tinha proteína? | Prato Pequeno, Proteína Primeiro</title>
 <meta name="description" content="Teste grátis de 1 minuto para quem usa caneta emagrecedora e perdeu a fome: marque o que comeu ontem e veja quanto de proteína entrou.">
 <meta property="og:title" content="Seu prato de ontem tinha proteína?">
@@ -11,50 +11,98 @@
 <meta property="og:image" content="https://edicoesliberna.com.br/receitas/img/capa.jpg">
 <link rel="canonical" href="https://edicoesliberna.com.br/receitas/teste/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<!-- Valores das respostas: Tabela TACO (taco.py), porções médias estimadas. Sem coleta de dados: a conta roda no navegador. -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Versão 2 (11/12/2026): mesmo visual da página de venda v3 (v1 guardada em caneta/pagina/teste-v1-...).
+     Valores das respostas: Tabela TACO (taco.py), porções médias estimadas. Sem coleta de dados: a conta roda no navegador. Sem emoji. -->
 <style>
-:root{--v:#38512F;--v2:#607254;--vc:#E8EEDF;--cr:#FEF5E7;--bg:#F6EBD8;--tx:#3A3630;--mu:#6B645A;--li:#E6D9C2;--t:#B5532F}
+:root{--bg:#FAF5EA;--papel:#FFFDF8;--tinta:#1E2A22;--v:#24452F;--v2:#3B6548;--salvia:#E4EBDA;--t:#B94E24;--ouro:#B8935A;--li:#E7DCC6;--mu:#676256;
+  --serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,sans-serif;--sombra:0 30px 60px -20px rgba(36,45,30,.35)}
 *{box-sizing:border-box}
-body{margin:0;font:18px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--tx);background:var(--bg);min-height:100vh}
-h1,h2{font-family:Lora,Georgia,serif;font-weight:500;color:var(--v);line-height:1.2;margin:0 0 .5em}
-h1{font-size:clamp(28px,6vw,38px)}h2{font-size:clamp(23px,5vw,28px)}
-p{margin:0 0 1em}.mu{color:var(--mu);font-size:16px}
-.topo{background:var(--v);color:#fff;padding:14px 20px;font:500 17px Lora,serif}
-main{max-width:620px;margin:0 auto;padding:26px 18px 60px}
-.card{background:var(--cr);border:1px solid var(--li);border-radius:18px;padding:26px 22px}
-.eyebrow{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--t);margin-bottom:10px}
-.barra{height:6px;background:#E3D7C0;border-radius:99px;margin-bottom:22px;overflow:hidden}.barra i{display:block;height:100%;background:var(--v);border-radius:99px;transition:width .3s}
+body{margin:0;font:17px/1.6 var(--sans);color:var(--tinta);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+body::before{content:"";position:fixed;right:-25vw;top:-30vw;width:80vw;height:80vw;border-radius:50%;background:radial-gradient(circle,#EFE3C8 0,#F5ECD9 45%,transparent 70%);z-index:-1}
+img{max-width:100%;display:block}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.015em;color:var(--v);margin:0 0 .45em}
+h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(26px,3.4vw,38px)}
+h1 em,h2 em{font-style:italic;color:var(--t)}
+p{margin:0 0 1em}.mu{color:var(--mu);font-size:15.5px}
+.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:600 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--t);margin:0 0 18px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--ouro)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1080px;margin:0 auto;padding:0 24px;height:72px}
+.marca{font:500 19px var(--serif);color:var(--v);text-decoration:none;line-height:1.1}.marca i{font-style:italic;color:var(--t)}
+.topo a.tx{font:500 15px var(--sans);color:var(--v)}
+main{max-width:1080px;margin:0 auto;padding:20px 24px 70px}
+.card{background:var(--papel);border:1px solid var(--li);border-radius:34px;box-shadow:var(--sombra);overflow:hidden}
+.inicio{display:grid;grid-template-columns:1.1fr .9fr}
+.inicio .txt{padding:clamp(28px,5vw,64px)}
+.inicio .foto{position:relative;min-height:420px}.inicio .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ficha{position:absolute;left:22px;bottom:22px;display:flex;align-items:center;gap:12px;background:rgba(255,253,248,.92);backdrop-filter:blur(10px);border-radius:18px;padding:12px 18px 12px 12px;box-shadow:0 18px 40px -16px rgba(30,42,34,.4);font:500 13px/1.3 var(--sans);color:var(--mu)}
+.ficha b{display:block;font:500 22px/1 var(--serif);color:var(--v)}
+.ficha .bola{width:44px;height:44px;border-radius:50%;background:var(--salvia);display:grid;place-items:center;color:var(--v)}
+.passos{display:flex;flex-wrap:wrap;gap:10px 24px;margin:22px 0 0;padding:0;list-style:none;font:500 14px var(--sans);color:var(--mu)}
+.passos li{display:flex;align-items:center;gap:8px}.passos .i{width:18px;height:18px;color:var(--v2)}
+.miolo{max-width:720px;margin:0 auto;padding:clamp(26px,5vw,56px)}
 button{font:inherit;cursor:pointer}
-.op{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #D8CBB2;border-radius:14px;padding:15px 16px;margin-bottom:10px;color:var(--tx);line-height:1.35}
-.op:hover,.op:focus-visible{border-color:var(--v);outline:none;box-shadow:0 0 0 3px #C9D6BA}
-.btn{display:block;width:100%;text-align:center;background:#1F8A4C;color:#fff;border:0;border-radius:12px;padding:17px;font-weight:700;font-size:19px;text-decoration:none;box-shadow:0 8px 22px rgba(31,138,76,.25)}
-.btn.sec{background:transparent;color:var(--v);border:1.5px solid var(--v);box-shadow:none;font-size:17px;padding:13px;margin-top:12px}
-.voltar{background:none;border:0;color:var(--mu);padding:8px 0;margin-top:6px;text-decoration:underline}
-input{width:100%;font:inherit;padding:14px;border:1.5px solid #D8CBB2;border-radius:12px;background:#fff;margin-bottom:12px}
-input:focus{outline:3px solid #C9D6BA;border-color:var(--v)}
-.num{font:600 64px/1 Lora,serif;color:var(--v)}
-.ref{position:relative;height:14px;background:#E3D7C0;border-radius:99px;margin:22px 0 8px}
-.ref i{position:absolute;left:0;top:0;bottom:0;background:var(--t);border-radius:99px}
-.ref b{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--v)}
-.linhas{list-style:none;padding:0;margin:18px 0}.linhas li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--li)}.linhas li b{color:var(--v)}
-.dica{background:var(--vc);border-radius:14px;padding:16px 18px;margin:18px 0}
-.rod{font-size:14px;color:var(--mu);margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--t);color:#fff;font:600 17px var(--sans);padding:19px 34px;border-radius:999px;text-decoration:none;border:0;
+  box-shadow:0 14px 30px -10px rgba(185,78,36,.6);transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-3px);background:#A44218}
+.btn.linha{background:transparent;color:var(--v);box-shadow:inset 0 0 0 1.5px var(--v)}.btn.linha:hover{background:var(--v);color:#fff}
+.botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.barra{height:6px;background:var(--salvia);border-radius:99px;margin-bottom:26px;overflow:hidden}.barra i{display:block;height:100%;width:0;background:var(--v2);border-radius:99px;transition:width .4s}
+.op{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--li);border-radius:18px;padding:16px 20px;margin-bottom:10px;color:var(--tinta);line-height:1.35;font-size:16.5px;transition:border-color .2s,transform .2s,background .2s}
+.op::after{content:"";width:9px;height:9px;flex:none;border-right:1.6px solid var(--mu);border-top:1.6px solid var(--mu);transform:rotate(45deg)}
+.op:hover,.op:focus-visible{border-color:var(--v2);background:#fff;transform:translateX(3px);outline:none}
+.voltar{background:none;border:0;color:var(--mu);padding:8px 0;margin-top:8px;text-decoration:underline;font-size:15px}
+label{display:block;margin-bottom:10px}
+input{width:100%;font:inherit;padding:15px 18px;border:1.5px solid var(--li);border-radius:16px;background:var(--bg);margin-bottom:16px}
+input:focus{outline:3px solid var(--salvia);border-color:var(--v2)}
+.num{font:400 clamp(72px,10vw,96px)/1 var(--serif);color:var(--v)}
+.ref{position:relative;height:12px;background:var(--salvia);border-radius:99px;margin:24px 0 10px}
+.ref i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--t);border-radius:99px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.ref b{position:absolute;top:-7px;bottom:-7px;width:3px;border-radius:2px;background:var(--v)}
+.linhas{list-style:none;padding:0;margin:20px 0}.linhas li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--li)}.linhas li b{font:500 19px var(--serif);color:var(--v)}
+.dica{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;background:var(--salvia);border-radius:22px;padding:16px;margin:22px 0 26px}
+.dica img{width:110px;height:110px;object-fit:cover;border-radius:16px}
+.dica.sem{grid-template-columns:1fr;padding:20px 22px}
+.rod{font-size:13.5px;color:var(--mu);margin:22px 0 0}
 [hidden]{display:none!important}
+@media(max-width:860px){
+  .topo{height:62px}.marca{font-size:15px}.marca i{display:block}
+  main{padding:8px 16px 50px}
+  .inicio{grid-template-columns:1fr}.inicio .foto{min-height:240px;order:-1}
+  .card{border-radius:26px}
+  .btn{width:100%;padding:18px 20px}
+  .dica{grid-template-columns:1fr}.dica img{width:100%;height:170px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="topo">Prato Pequeno, Proteína Primeiro</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="seta" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="tabela" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 5v14"/></symbol>
+  <symbol id="folha" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14zM5 19 13 11"/></symbol>
+</svg>
+<header class="topo"><a class="marca" href="../">Prato Pequeno, <i>Proteína Primeiro</i></a><a class="tx" href="../">Conhecer o livro</a></header>
 <main>
-  <div class="card" id="inicio">
-    <p class="eyebrow">Teste grátis · 1 minuto</p>
-    <h1>Seu prato de ontem tinha proteína?</h1>
-    <p>Com a caneta, a fome some e a comida fica pouca. Marque o que mais se parece com o que você comeu ontem e veja quanto de proteína entrou.</p>
-    <button class="btn" id="comecar">Começar o teste</button>
-    <p class="rod">Nada é enviado nem guardado: a conta roda no seu celular.</p>
+  <div class="card inicio" id="inicio">
+    <div class="txt">
+      <p class="eyebrow">Teste grátis · 1 minuto</p>
+      <h1>Seu prato de ontem <em>tinha proteína?</em></h1>
+      <p class="mu" style="font-size:18px">Com a caneta, a fome some e a comida fica pouca. Marque o que mais se parece com o que você comeu ontem e veja quanto de proteína entrou.</p>
+      <button class="btn" id="comecar">Começar o teste <svg class="i"><use href="#seta"/></svg></button>
+      <ul class="passos">
+        <li><svg class="i"><use href="#relogio"/></svg>4 perguntas</li>
+        <li><svg class="i"><use href="#cadeado"/></svg>Sem cadastro: nada é enviado</li>
+        <li><svg class="i"><use href="#tabela"/></svg>Conta pela Tabela TACO</li>
+      </ul>
+    </div>
+    <div class="foto"><img src="../img/h24.jpg" alt="Prato pequeno de comida caseira com proteína"><div class="ficha"><span class="bola"><svg class="i"><use href="#folha"/></svg></span><span><b>20 g ou mais</b>de proteína por refeição no livro</span></div></div>
   </div>
 
-  <div class="card" id="pergunta" hidden>
+  <div class="card" id="pergunta" hidden><div class="miolo">
     <div class="barra"><i id="prog"></i></div>
     <p class="eyebrow" id="etapa"></p>
     <h2 id="titulo"></h2>
@@ -62,24 +110,27 @@ input:focus{outline:3px solid #C9D6BA;border-color:var(--v)}
     <div id="peso" hidden>
       <label for="kg" class="mu">Seu peso em kg (opcional, só para comparar com a faixa citada nas recomendações)</label>
       <input id="kg" type="number" inputmode="decimal" min="35" max="250" placeholder="ex.: 82">
-      <button class="btn" id="ver">Ver meu resultado</button>
+      <button class="btn" id="ver">Ver meu resultado <svg class="i"><use href="#seta"/></svg></button>
     </div>
     <button class="voltar" id="voltar">Voltar</button>
-  </div>
+  </div></div>
 
-  <div class="card" id="resultado" hidden>
+  <div class="card" id="resultado" hidden><div class="miolo">
     <p class="eyebrow">Seu dia de ontem</p>
     <div><span class="num" id="total"></span> <span class="mu">g de proteína, mais ou menos</span></div>
     <div class="ref"><i id="fill"></i><b id="marca"></b></div>
     <p class="mu" id="comp"></p>
-    <h2 id="veredito" style="margin-top:18px"></h2>
+    <h2 id="veredito" style="margin-top:22px"></h2>
     <ul class="linhas" id="linhas"></ul>
     <div class="dica" id="dica"></div>
-    <a class="btn" href="../#comprar">Ver o livro de receitas</a>
-    <button class="btn sec" id="refazer">Refazer o teste</button>
+    <div class="botoes">
+      <a class="btn" href="../#comprar">Ver o livro de receitas <svg class="i"><use href="#seta"/></svg></a>
+      <button class="btn linha" id="refazer">Refazer o teste</button>
+    </div>
     <p class="rod">É uma estimativa pela Tabela TACO para porções médias; a sua porção pode ser diferente. Este teste não é avaliação nutricional e não substitui médico nem nutricionista. A sua meta de proteína é individual: confirme com quem acompanha você.</p>
-  </div>
+  </div></div>
 </main>
+<script src="../leitor/dados.js"></script>
 <script>
 // [refeição, pergunta, [[resposta, g de proteína]], receita do livro sugerida, g]
 const Q = [
@@ -89,6 +140,8 @@ const Q = [
   ['Jantar', 'E à noite?', [['Pulei', 0], ['Sopa de legumes', 2], ['Pão com queijo', 7], ['Omelete de 2 ovos com queijo', 18], ['Sopa ou caldo com frango', 20], ['Prato com arroz, feijão e um bife', 38]], 'Caldo cremoso de frango com abóbora', 27],
 ];
 const $ = s => document.querySelector(s);
+// foto da receita sugerida, achada pelo nome nos dados do livro (sem foto, a dica aparece só em texto)
+const foto = nome => { const x = (typeof DADOS === 'undefined' ? [] : DADOS.receitas).find(r => r.nome.toLowerCase() === nome.toLowerCase()); return x && `../img/r${String(x.n).padStart(2, '0')}.jpg`; };
 let r = [], i = 0;
 function tela(id) { ['inicio', 'pergunta', 'resultado'].forEach(x => $('#' + x).hidden = x !== id); scrollTo(0, 0); }
 function pergunta() {
@@ -101,7 +154,7 @@ function pergunta() {
   $('#titulo').textContent = Q[i][1];
   $('#opcoes').innerHTML = Q[i][2].map((o, k) => `<button class="op" data-k="${k}">${o[0]}</button>`).join('');
 }
-$('#opcoes').onclick = e => { const k = e.target.dataset.k; if (k === undefined) return; r[i] = Q[i][2][k][1]; i++; pergunta(); };
+$('#opcoes').onclick = e => { const b = e.target.closest('.op'); if (!b) return; r[i] = Q[i][2][b.dataset.k][1]; i++; pergunta(); };
 $('#voltar').onclick = () => { if (i === 0) return tela('inicio'); i--; pergunta(); };
 $('#comecar').onclick = () => { r = []; i = 0; pergunta(); };
 $('#refazer').onclick = () => { r = []; i = 0; $('#kg').value = ''; tela('inicio'); };
@@ -109,13 +162,15 @@ $('#ver').onclick = () => {
   const total = r.reduce((a, b) => a + b, 0), kg = parseFloat($('#kg').value), temPeso = kg >= 35 && kg <= 250;
   const alvo = temPeso ? Math.round(kg * 1.2) : 80, pct = total / alvo;
   $('#total').textContent = total;
-  $('#fill').style.width = Math.min(100, pct * 100 / 1.25) + '%'; $('#marca').style.left = (100 / 1.25) + '%';
+  $('#fill').style.width = '0'; $('#marca').style.left = (100 / 1.25) + '%';
   $('#comp').textContent = temPeso ? `A faixa citada nas recomendações internacionais de 2025 para ${String(kg).replace('.', ',')} kg começa em ${alvo} g por dia (o traço verde).` : 'A referência prática citada nas recomendações internacionais de 2025 começa em 80 g por dia (o traço verde).';
   $('#veredito').textContent = pct < .5 ? 'Entrou menos da metade do ponto de partida.' : pct < .9 ? 'Ficou abaixo do ponto de partida.' : 'Você chegou perto ou passou do ponto de partida.';
   $('#linhas').innerHTML = Q.map((q, k) => `<li><span>${q[0]}</span><b>${r[k]} g</b></li>`).join('');
-  const f = r.indexOf(Math.min(...r)), q = Q[f];
-  $('#dica').innerHTML = `<b>Seu momento mais fraco: ${q[0].toLowerCase()} (${r[f]} g).</b><br>No livro, uma opção pequena para essa hora é ${q[3]}, com ${q[4]} g de proteína na porção. São 40 receitas assim, com a conta feita.`;
+  const f = r.indexOf(Math.min(...r)), q = Q[f], src = foto(q[3]);
+  $('#dica').className = 'dica' + (src ? '' : ' sem');
+  $('#dica').innerHTML = (src ? `<img src="${src}" alt="${q[3]}">` : '') + `<div><b>Seu momento mais fraco: ${q[0].toLowerCase()} (${r[f]} g).</b><br>No livro, uma opção pequena para essa hora é ${q[3]}, com ${q[4]} g de proteína na porção. São 40 receitas assim, com a conta feita.</div>`;
   tela('resultado');
+  requestAnimationFrame(() => requestAnimationFrame(() => $('#fill').style.width = Math.min(100, pct * 100 / 1.25) + '%'));
 };
 // conferência: toda resposta tem número e toda pergunta tem receita
 console.assert(Q.every(q => q[2].every(o => Number.isInteger(o[1])) && q[3] && q[4] > 0), 'dados do teste');
