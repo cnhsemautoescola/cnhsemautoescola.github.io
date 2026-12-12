@@ -74,6 +74,20 @@ p{margin:0 0 1em}a{color:inherit}
 .gira text{font:600 10px var(--sans);fill:var(--v);text-transform:uppercase}
 @keyframes gira{to{transform:rotate(360deg)}}@keyframes flutua{50%{transform:translateY(-10px)}}
 
+/* vídeo de venda no topo (computador = deitado, celular = em pé; começa mudo, som no 1º toque) */
+.vsl{position:relative;padding:104px 0 56px;text-align:center;overflow:hidden}
+.vsl::before{content:"";position:absolute;right:-18vw;top:-22vw;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(circle,#EFE3C8 0,#F5ECD9 45%,transparent 70%)}
+.vsl .wrap{position:relative}
+.vsl h1{font-size:clamp(32px,4.6vw,58px);max-width:900px;margin:0 auto 26px}
+.vsl-box{position:relative;margin:0 auto;border-radius:24px;overflow:hidden;border:5px solid var(--papel);box-shadow:var(--sombra),0 0 0 1px var(--li);background:var(--salvia);aspect-ratio:9/16;width:min(100%,360px,calc(52vh * 9 / 16))}
+.vsl-box.h{aspect-ratio:16/9;width:min(100%,960px,max(560px,calc((100vh - 360px) * 16 / 9)))}
+.vsl-box video{display:block;width:100%;height:100%;object-fit:cover}
+.vsl-som{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:0;border-radius:999px;padding:12px 20px;font:600 15px/1 var(--sans);color:#fff;background:var(--t);box-shadow:0 10px 24px -8px rgba(30,42,34,.6);cursor:pointer}
+.vsl-gancho{max-width:560px;margin:24px auto 12px;font-size:clamp(17px,1.8vw,19px);color:var(--tinta)}.vsl-gancho b{color:var(--v)}
+.vsl-bonus{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;font:500 15px var(--sans);color:var(--mu)}.vsl-bonus .i{color:var(--t)}
+.vsl .confia{justify-content:center}
+.abre.dois{padding-top:40px}.abre.dois::before{display:none}
+
 /* faixa de fotos */
 .faixa{overflow:hidden;padding:8px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .trilho{display:flex;gap:18px;width:max-content;animation:rola 70s linear infinite}
@@ -223,6 +237,7 @@ details p{margin:14px 0 0;color:var(--mu);max-width:660px}
   .topo-in{height:62px}.topo nav a.tx{display:none}.marca{font-size:15px}.marca i{display:block}.btn.mini{font-size:13px;padding:10px 16px}
   .abre{padding:96px 0 50px}.abre-grid,.duas,.calc,.painel,.oferta,.para,.dia{grid-template-columns:1fr}
   .duas h2{position:static}
+  .vsl{padding:82px 0 44px}.vsl .eyebrow{letter-spacing:.12em;margin-bottom:12px}.vsl .eyebrow::before{display:none}.vsl h1{margin-bottom:18px}
   .cena{height:430px;max-width:420px;margin:10px auto 0;width:100%}.gira{width:96px;height:96px;left:0}
   .ficha.a{right:-6px}.ficha b{font-size:19px}
   .prato{width:240px}
@@ -258,20 +273,36 @@ details p{margin:14px 0 0;color:var(--mu);max-width:660px}
   <nav><a class="tx" href="#dentro">O livro</a><a class="tx" href="#ferramentas">Ferramentas</a><a class="tx" href="teste/">Teste grátis</a><a class="btn mini" href="#comprar">Quero as receitas</a></nav>
 </div></header>
 
-<section class="abre"><div class="wrap abre-grid">
+<section class="vsl" id="vsl"><div class="wrap">
+  <p class="eyebrow ent">Para quem usa caneta emagrecedora</p>
+  <h1 class="ent" style="--d:.08s">A caneta tira a fome. <em>Não tira a sua necessidade de proteína.</em></h1>
+  <div class="vsl-box ent" style="--d:.16s">
+    <video id="vsl-video" autoplay muted playsinline loop preload="auto"></video>
+    <button class="vsl-som" id="vsl-som" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span id="vsl-som-t">Toque para ouvir</span></button>
+  </div>
+  <script>// tela larga = vídeo deitado e grande; celular = em pé. Escolhido antes de baixar qualquer um.
+  (() => { const h = matchMedia('(min-width: 900px)').matches, v = document.getElementById('vsl-video');
+    if (h) { v.parentElement.classList.add('h'); document.getElementById('vsl-som-t').textContent = 'Clique para ouvir'; }
+    v.poster = h ? 'video/vsl-h-capa.jpg' : 'video/vsl-capa.jpg'; v.src = h ? 'video/vsl-h.mp4' : 'video/vsl.mp4'; })();</script>
+  <p class="vsl-gancho">Assista e veja por que, quando se come pouco, <b>a proteína vem primeiro</b>, e como fazer isso com comida de casa.</p>
+  <p class="vsl-bonus"><svg class="i"><use href="#folha"/></svg>40 receitas com a proteína calculada + 2 guias de bônus</p><br>
+  <a class="btn" href="https://pay.hotmart.com/W108910520I">Quero as receitas <svg class="i"><use href="#seta"/></svg></a>
+  <ul class="confia">
+    <li><svg class="i"><use href="#escudo"/></svg>7 dias de garantia</li>
+    <li><svg class="i"><use href="#cadeado"/></svg>Compra segura pela Hotmart</li>
+    <li><svg class="i"><use href="#raio"/></svg>PDF no e-mail na hora</li>
+  </ul>
+</div></section>
+
+<section class="abre dois"><div class="wrap abre-grid">
   <div>
-    <p class="eyebrow ent">Para quem usa caneta emagrecedora</p>
-    <h1 class="ent" style="--d:.08s">A caneta tira a fome. <em>Não tira a sua necessidade de proteína.</em></h1>
+    <p class="eyebrow rev">O livro</p>
+    <h2 class="rev" style="font-size:clamp(36px,5.4vw,66px)">Prato pequeno, <em>proteína primeiro.</em></h2>
     <p class="lead ent" style="--d:.16s">40 receitas pequenas, com a proteína de cada porção calculada, para você comer pouco sem comer mal.</p>
     <div class="acoes ent" style="--d:.24s">
       <a class="btn" href="#comprar">Quero o livro de receitas <svg class="i"><use href="#seta"/></svg></a>
       <a class="btn linha" href="teste/">Fazer o teste grátis</a>
     </div>
-    <ul class="confia ent" style="--d:.32s">
-      <li><svg class="i"><use href="#escudo"/></svg>7 dias de garantia</li>
-      <li><svg class="i"><use href="#cadeado"/></svg>Compra segura pela Hotmart</li>
-      <li><svg class="i"><use href="#raio"/></svg>PDF no e-mail na hora</li>
-    </ul>
   </div>
   <div class="cena ent" style="--d:.2s" data-tilt="10">
     <div class="arco"><img src="img/h34.jpg" alt="Prato pequeno com frango grelhado, batata-doce e brócolis" fetchpriority="high"></div>
@@ -439,6 +470,20 @@ details p{margin:14px 0 0;color:var(--mu);max-width:660px}
 <script src="leitor/dados.js"></script>
 <script>
 const $ = (s, r = document) => r.querySelector(s), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Vídeo: toca mudo; o 1º toque em qualquer lugar liga o som e volta ao começo (o navegador do celular só deixa assim).
+const vv = $('#vsl-video'), vs = $('#vsl-som');
+let somLigado = false;
+const mudo = () => { vv.muted = true; vv.play().catch(() => {}); };
+const comSom = () => { if (somLigado) return; somLigado = true;
+  vv.muted = false; vv.loop = false; vv.currentTime = 0;
+  vv.play().then(() => { vv.controls = true; vs.remove(); }).catch(() => { somLigado = false; mudo(); }); };
+vs.onclick = comSom;
+['pointerup', 'touchend', 'click', 'keydown'].forEach(t => addEventListener(t, comSom));
+mudo();
+// Som sem toque só no computador (quando o navegador deixa); no celular a tentativa pausaria o vídeo.
+if (matchMedia('(min-width: 900px)').matches) { vv.muted = false;
+  vv.play().then(() => { somLigado = true; vv.loop = false; vv.controls = true; vs.remove(); }).catch(mudo); }
+
 const R = n => DADOS.receitas.find(r => r.n === n), img = n => `img/r${String(n).padStart(2, '0')}.jpg`;
 
 // Faixa de fotos: nome e proteína vêm dos dados do livro; a lista é duplicada para a esteira não ter emenda.
