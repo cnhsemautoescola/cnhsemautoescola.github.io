@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Resumão em Áudio · Manual da Primeira Habilitação</title>
+<style>
+:root{--navy:#0B1F3A;--azul:#1457D6;--verde:#15803D;--fundo:#F6F8FC;--linha:#DCE3EE;--mut:#55657E}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--navy);padding-bottom:210px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:#fff;border-bottom:1px solid var(--linha);padding:12px 0}
+header b{font-size:18px;display:block;line-height:1.25}header small{color:var(--mut)}
+h1{font-size:28px;line-height:1.2;margin:24px 0 8px}h2{font-size:19px;margin:28px 0 8px}
+p.sub{color:var(--mut);margin:0 0 16px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #8DB4FF;outline-offset:2px}
+.btn{background:var(--azul);color:#fff;border:0;border-radius:12px;font-weight:600;width:100%;padding:15px}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 0;color:var(--mut);font-size:15px}
+.prog i{flex:1;height:8px;border-radius:4px;background:var(--linha);overflow:hidden}.prog i b{display:block;height:100%;width:0;background:var(--verde)}
+ol{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+li+li{border-top:1px solid var(--linha)}
+li button{display:flex;gap:14px;align-items:center;width:100%;min-height:64px;padding:10px 14px;background:none;border:0;text-align:left}
+li .n{flex:none;width:40px;height:40px;border-radius:50%;background:#EAF0FE;color:var(--azul);font-weight:700;display:grid;place-items:center}
+li .tx{flex:1;min-width:0;font-weight:600;line-height:1.3}li .tx small{display:block;font-weight:400;color:var(--mut);font-size:14px;margin-top:2px}
+li .d{color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+li.ok .n{background:#E4F5EA;color:var(--verde)}
+li.on{background:#F2F6FF}li.on .n{background:var(--azul);color:#fff}
+.aviso{font-size:15px;color:var(--mut);margin:24px 0}
+#tocador{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linha);box-shadow:0 -6px 24px rgba(11,31,58,.1);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+#tocador[hidden]{display:none}
+#tt{font-weight:700;line-height:1.3}#tb{font-size:13px;color:var(--mut);display:block;line-height:1.35}
+#tocador input{width:100%;margin:10px 0 0;accent-color:var(--azul);height:22px}
+.tempo{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ctl button{background:none;border:0;min-width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:14px;font-weight:600}
+.ctl .play{background:var(--azul);color:#fff;width:60px;height:60px;border-radius:50%}
+.ctl svg{width:26px;height:26px;fill:currentColor}
+.ctl select{border:1px solid var(--linha);background:#fff;border-radius:10px;height:44px;padding:0 6px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>Resumão em Áudio</b><small>Manual da Primeira Habilitação · Edição 2027</small></div></header>
+<main class="wrap">
+<h1>Revise a matéria só ouvindo</h1>
+<p class="sub" id="resumo"></p>
+<button class="btn" id="tudo">Ouvir tudo em sequência</button>
+<div class="prog"><i><b id="barra"></b></i><span id="ouvidos"></span></div>
+<div id="lista"></div>
+<p class="aviso">O áudio serve para revisar. As placas você precisa ver: use a Parte 4 do Manual e o Simulador. Narração feita com voz de inteligência artificial, com texto conferido na lei.</p>
+<p class="aviso">Material de estudo independente, sem vínculo com o DETRAN, a Senatran ou o Contran. Uso pessoal do comprador. O que você já ouviu fica salvo só neste aparelho.</p>
+</main>
+<section id="tocador" aria-label="Tocador" hidden><div class="wrap">
+<div id="tt" aria-live="polite"></div><small id="tb"></small>
+<input type="range" id="pos" min="0" max="100" value="0" step="1" aria-label="Posição do áudio">
+<div class="tempo"><span id="t0">0:00</span><span id="t1"></span></div>
+<div class="ctl">
+<button id="ant" aria-label="Áudio anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+<button id="volta" aria-label="Voltar 10 segundos">−10 s</button>
+<button id="play" class="play" aria-label="Tocar"><svg viewBox="0 0 24 24"><path id="ic" d="M7 4v16l13-8z"/></svg></button>
+<button id="prox" aria-label="Próximo áudio"><svg viewBox="0 0 24 24"><path d="M15.500 5H18v14h-2.500zM4 5v14l10.500-7z"/></svg></button>
+<select id="vel" aria-label="Velocidade"><option value="1">1x</option><option value="1.25">1,25x</option><option value="1.5">1,5x</option></select>
+</div></div></section>
+<audio id="a" preload="none"></audio>
+<script src="dados.js"></script>
+<script>
+const $ = i => document.getElementById(i), a = $("a");
+const mmss = s => (s = Math.max(0, Math.round(s || 0)), `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`);
+const le = (k, d) => { try { return JSON.parse(localStorage.getItem("aud-" + k)) ?? d; } catch { return d; } };
+const grava = (k, v) => { try { localStorage.setItem("aud-" + k, JSON.stringify(v)); } catch {} };
+let ok = new Set(le("ok", [])), atual = -1, arrasta = false;
+const total = AUDIOS.reduce((s, x) => s + x.d, 0);
+$("resumo").textContent = `${AUDIOS.length} áudios curtos, ${Math.round(total / 60)} minutos no total. Ouça no ônibus, no trabalho ou na véspera da prova.`;
+$("lista").innerHTML = [...new Set(AUDIOS.map(x => x.m))].map(m => `<h2>${m}</h2><ol>${AUDIOS.map((x, i) => x.m !== m ? "" :
+  `<li data-i="${i}"><button><span class="n">${x.n}</span><span class="tx">${x.t}<small>${x.b}</small></span><span class="d">${mmss(x.d)}</span></button></li>`).join("")}</ol>`).join("");
+const lis = [...document.querySelectorAll("li")];
+function pinta() {
+  lis.forEach(l => { const i = +l.dataset.i; l.classList.toggle("ok", ok.has(AUDIOS[i].n)); l.classList.toggle("on", i === atual);
+    i === atual ? l.firstChild.setAttribute("aria-current", "true") : l.firstChild.removeAttribute("aria-current"); });
+  $("barra").style.width = 100 * ok.size / AUDIOS.length + "%"; $("ouvidos").textContent = `${ok.size} de ${AUDIOS.length} ouvidos`;
+}
+function toca(i) {
+  if (i < 0 || i >= AUDIOS.length) return;
+  const x = AUDIOS[atual = i];
+  a.src = String(x.n).padStart(2, "0") + ".mp3"; a.defaultPlaybackRate = a.playbackRate = +$("vel").value;
+  $("tocador").hidden = false; $("tt").textContent = `${x.n}. ${x.t}`; $("tb").textContent = "Base: " + x.b;
+  $("pos").max = x.d; $("pos").value = 0; $("t0").textContent = "0:00"; $("t1").textContent = mmss(x.d); grava("ultimo", i); pinta();
+  a.play().catch(() => {});
+  if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: `${x.n}. ${x.t}`, artist: x.m, album: "Resumão em Áudio" });
+}
+const alterna = () => atual < 0 ? toca(0) : a.paused ? a.play() : a.pause();
+lis.forEach(l => l.firstChild.onclick = () => +l.dataset.i === atual ? alterna() : toca(+l.dataset.i));
+$("tudo").onclick = () => { const f = AUDIOS.findIndex(x => !ok.has(x.n)); toca(f < 0 ? 0 : f); };
+$("play").onclick = alterna; $("ant").onclick = () => a.currentTime > 4 ? a.currentTime = 0 : toca(atual - 1); $("prox").onclick = () => toca(atual + 1);
+$("volta").onclick = () => a.currentTime = Math.max(0, a.currentTime - 10);
+$("vel").value = le("vel", "1"); $("vel").onchange = e => { a.defaultPlaybackRate = a.playbackRate = +e.target.value; grava("vel", e.target.value); };
+$("pos").oninput = e => { arrasta = true; $("t0").textContent = mmss(e.target.value); }; $("pos").onchange = e => { a.currentTime = +e.target.value; arrasta = false; };
+a.ontimeupdate = () => { if (!arrasta) { $("pos").value = a.currentTime; $("t0").textContent = mmss(a.currentTime); } };
+a.onplay = a.onpause = () => { $("ic").setAttribute("d", a.paused ? "M7 4v16l13-8z" : "M6 4h4v16H6zM14 4h4v16h-4z"); $("play").setAttribute("aria-label", a.paused ? "Tocar" : "Pausar"); };
+a.onended = () => { ok.add(AUDIOS[atual].n); grava("ok", [...ok]); pinta(); toca(atual + 1); };
+a.onerror = () => { $("tb").textContent = "Não carregou. Confira a internet e toque de novo."; };
+if ("mediaSession" in navigator) for (const [k, f] of [["play", alterna], ["pause", alterna], ["previoustrack", () => toca(atual - 1)], ["nexttrack", () => toca(atual + 1)]])
+  navigator.mediaSession.setActionHandler(k, f);
+pinta();
+</script>
+</body>
+</html>
