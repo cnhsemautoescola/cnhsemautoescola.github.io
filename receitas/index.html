@@ -159,6 +159,16 @@ p{margin:0 0 1em}a{color:inherit}
 .leque img{border-radius:6px;box-shadow:0 26px 50px -18px rgba(30,42,34,.5);border:1px solid var(--li)}
 .leque span{display:block;margin-top:14px;font:500 13px var(--sans);color:var(--mu)}
 dialog{border:0;padding:0;background:transparent;max-width:min(92vw,620px)}dialog::backdrop{background:rgba(20,28,22,.8);backdrop-filter:blur(4px)}dialog img{border-radius:8px;max-height:90vh;width:auto;cursor:zoom-out}
+.saida{width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto;padding:28px 24px 18px;border-radius:24px;background:var(--papel);color:var(--tinta);text-align:center;box-shadow:0 40px 90px -30px rgba(20,28,22,.8)}
+.saida:focus{outline:0}.saida[open]{animation:sobe .3s ease}
+.saida img{width:104px;max-height:none;margin:0 auto 16px;border-radius:6px;cursor:auto;box-shadow:0 18px 36px -18px rgba(30,42,34,.7)}
+.saida .eyebrow{margin-bottom:10px}.saida h2{font-size:28px;margin:0}
+.saida-preco{margin:12px 0 8px}.saida-preco s{color:var(--mu);font-size:18px;margin-right:8px}.saida-preco b{font:500 46px/1 var(--serif);color:var(--v)}
+.saida-txt{margin:0 0 12px;font-size:14.5px;line-height:1.4;color:var(--mu)}
+.saida .btn{width:100%}.saida .btn+.saida-txt{margin:10px 0 2px;font-size:13px}
+.saida button{border:0;background:none;color:var(--mu);cursor:pointer}
+.saida .sx{position:absolute;right:8px;top:6px;padding:6px 12px;font-size:28px;line-height:1}
+.saida-nao{padding:12px 20px;font:500 14px/1 var(--sans);text-decoration:underline}
 
 /* ferramentas */
 .escuro{background:var(--v);color:#DDE6D4;position:relative;overflow:hidden}
@@ -384,6 +394,18 @@ details p{margin:14px 0 0;color:var(--mu);max-width:660px}
   </div>
 </div></section>
 <dialog id="zoom"><img alt=""></dialog>
+<!-- Pop-up de saída (12/12/2026, pedido do dono): uma vez por visita, só quando a pessoa vai sair; o cupom já vai no link. -->
+<dialog class="saida" id="saida" tabindex="-1" aria-labelledby="saida-t">
+  <button class="sx" aria-label="Fechar" data-fecha>&times;</button>
+  <img src="img/capa.jpg" alt="Capa do livro Prato Pequeno, Proteína Primeiro" loading="lazy">
+  <p class="eyebrow">Antes de você sair</p>
+  <h2 id="saida-t">Leve o livro com <em>desconto</em></h2>
+  <p class="saida-preco"><s>R$ 19,90</s> <b>R$ 14,99</b></p>
+  <p class="saida-txt">40 receitas com a proteína calculada + 2 guias de bônus. Garantia de 7 dias.</p>
+  <a class="btn" href="https://pay.hotmart.com/W108910520I?offDiscount=PRATO1499">Quero por R$ 14,99 <svg class="i"><use href="#seta"/></svg></a>
+  <p class="saida-txt">O desconto já vai aplicado no pagamento.</p>
+  <button class="saida-nao" data-fecha>Não, obrigado</button>
+</dialog>
 
 <section class="sec escuro" id="ferramentas"><div class="wrap">
   <div class="centro"><p class="eyebrow rev">Incluído na compra</p><h2 class="rev">Área do leitor: 4 ferramentas no seu celular.</h2>
@@ -528,6 +550,40 @@ abre(0);
 // Páginas ampliadas
 document.querySelectorAll('.leque button').forEach(b => b.onclick = () => { $('#zoom img').src = b.firstElementChild.src; $('#zoom').showModal(); });
 $('#zoom').onclick = () => $('#zoom').close();
+
+// Pop-up de saída: abre uma vez por visita e SÓ quando a pessoa vai sair (sem relógio, pedido do dono em 12/12/2026):
+// mouse saindo por cima (computador), botão voltar ou rolagem rápida para cima com o dedo (celular),
+// volta ao site depois de 2 s fora e volta do checkout sem comprar. Depois de aberto, todo botão de compra leva o cupom.
+// Fechar o navegador ou o X do Instagram não dá para perceber antes.
+const CUPOM_SAIDA = 'PRATO1499', saida = $('#saida'), PAGAR = 'a[href*="pay.hotmart.com"]';
+const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage[k]; } catch (e) {} };
+const comCupom = () => document.querySelectorAll(PAGAR).forEach(a => {
+  if (!a.href.includes('offDiscount=')) a.href += (a.href.includes('?') ? '&' : '?') + 'offDiscount=' + CUPOM_SAIDA; });
+let ofertou = memo('saida');
+if (ofertou) comCupom();
+const abreSaida = () => { if (ofertou) return; ofertou = memo('saida', 1) || 1; comCupom(); saida.showModal(); saida.focus(); };
+saida.onclick = e => { if (e.target === saida || 'fecha' in e.target.dataset) saida.close(); };
+// O "voltar" só pode ser percebido depois de um toque na página. Quem veio de anúncio fica de fora:
+// a Meta proíbe página de anúncio que atrapalha o botão voltar.
+const anuncio = /utm_source=meta|src=ad-|fbclid=/.test(location.search);
+document.addEventListener('click', e => {
+  if (e.target.closest(PAGAR)) memo('foi-comprar', 1);
+  if (!ofertou && !history.state && !anuncio) { history.replaceState('base', ''); history.pushState('dentro', ''); }
+}, true);
+addEventListener('popstate', e => { if (e.state === 'base') abreSaida(); });
+addEventListener('pageshow', () => { if (memo('foi-comprar')) abreSaida(); });
+document.documentElement.addEventListener('mouseleave', e => { if (e.clientY <= 0) abreSaida(); });
+let saiu = 0, dedo = 0, marcaY = 0, marcaT = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) saiu = Date.now();
+  else if (saiu && Date.now() - saiu > 2000) abreSaida();
+});
+addEventListener('touchmove', () => dedo = Date.now(), { passive: true });  // sem dedo = rolagem de link interno, não conta
+addEventListener('scroll', () => {
+  const t = Date.now();
+  if (t - marcaT > 400) { marcaT = t; marcaY = scrollY; }
+  else if (marcaY - scrollY > 500 && t - dedo < 1000) abreSaida();
+}, { passive: true });
 
 // Inclinação que segue o mouse ou o dedo
 if (!calmo) document.querySelectorAll('[data-tilt]').forEach(el => {
