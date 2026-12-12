@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261212a">
+<link rel="stylesheet" href="style.css?v=20261212b">
 <!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2790073064724013');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Manual da Primeira Habilitação',value:19.90,currency:'BRL'});</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2790073064724013&ev=PageView&noscript=1"></noscript>
@@ -60,6 +60,22 @@
   </ul>
 </div></section>
 
+<!-- 12/12/2026 (pedido do usuário, "modo premium"): as páginas do Manual passam numa esteira, como as fotos do site das receitas,
+     e o toque amplia (mesmo pop-up de antes). O script do fim duplica os itens de cada .trilho para a esteira não ter emenda. -->
+<section class="sec passa" id="folhear">
+  <div class="wrap"><div class="sec-h centro rev"><p class="eyebrow centro">Por dentro do Manual</p><h2>Folheie <em>antes de comprar</em></h2><p>Páginas reais do Manual. <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500M11 8.500v5M8.500 11h5"/></svg>Toque em uma página para ampliar</p></div></div>
+  <div class="esteira rev" aria-label="Páginas do Manual"><div class="trilho pgs">
+    <a data-z="pag" href="man-1.jpg"><img src="man-1.jpg" alt="Abertura da matéria de legislação de trânsito" loading="lazy"><span>Matérias em capítulos curtos</span></a>
+    <a data-z="pag" href="man-2.jpg"><img src="man-2.jpg" alt="Matéria de sinalização explicada do zero" loading="lazy"><span>Explicação em linguagem simples</span></a>
+    <a data-z="pag" href="man-3.jpg"><img src="man-3.jpg" alt="Placas de regulamentação, com imagem" loading="lazy"><span>120 placas com imagem</span></a>
+    <a data-z="pag" href="man-4.jpg"><img src="man-4.jpg" alt="Questões comentadas de legislação, com o artigo da lei" loading="lazy"><span>225 questões comentadas</span></a>
+    <a data-z="pag" href="man-5.jpg"><img src="man-5.jpg" alt="Simulado no formato da prova, com 30 questões" loading="lazy"><span>3 simulados de 30 questões</span></a>
+    <a data-z="pag" href="man-6.jpg"><img src="man-6.jpg" alt="Como o exame de direção é avaliado, falta por falta" loading="lazy"><span>Prova prática, falta por falta</span></a>
+    <a data-z="pag" href="man-7.jpg"><img src="man-7.jpg" alt="Resumão de véspera: infrações, pontos e penalidades" loading="lazy"><span>Resumão de véspera</span></a>
+    <a data-z="pag" href="man-8.jpg"><img src="man-8.jpg" alt="Plano de estudo de 14 dias" loading="lazy"><span>Plano de estudo de 14 dias</span></a>
+  </div></div>
+</section>
+
 <!-- Lead + história (modelo "Página Apollo" do curso Nômade Milionário, 07/12/2026). -->
 <section class="sec" id="lead"><div class="wrap estreito rev">
   <h2>Você quer tirar a primeira habilitação, mas <em>não sabe por onde começar</em>?</h2>
@@ -100,19 +116,11 @@
   </div>
 </div></section>
 
-<section class="sec tom" id="folhear"><div class="wrap">
-  <div class="sec-h rev"><p class="eyebrow">Feito para quem nunca fez a prova</p><h2>Folheie <em>antes de comprar</em></h2><p>Páginas reais do manual. <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500M11 8.500v5M8.500 11h5"/></svg>Toque para ampliar</p></div>
-  <div class="miolo quatro rev">
-    <a href="man-1.jpg"><img src="man-1.jpg" alt="Abertura da matéria de legislação de trânsito" loading="lazy"><span>Matérias em capítulos curtos</span></a>
-    <a href="man-2.jpg"><img src="man-2.jpg" alt="Matéria de sinalização explicada do zero" loading="lazy"><span>Explicação em linguagem simples</span></a>
-    <a href="man-3.jpg"><img src="man-3.jpg" alt="Placas de regulamentação, com imagem" loading="lazy"><span>120 placas com imagem</span></a>
-    <a href="man-4.jpg"><img src="man-4.jpg" alt="Questões comentadas de legislação, com o artigo da lei" loading="lazy"><span>225 questões comentadas</span></a>
-    <a href="man-5.jpg"><img src="man-5.jpg" alt="Simulado no formato da prova, com 30 questões" loading="lazy"><span>3 simulados de 30 questões</span></a>
-    <a href="man-6.jpg"><img src="man-6.jpg" alt="Como o exame de direção é avaliado, falta por falta" loading="lazy"><span>Prova prática, falta por falta</span></a>
-    <a href="man-7.jpg"><img src="man-7.jpg" alt="Resumão de véspera: infrações, pontos e penalidades" loading="lazy"><span>Resumão de véspera</span></a>
-    <a href="man-8.jpg"><img src="man-8.jpg" alt="Plano de estudo de 14 dias" loading="lazy"><span>Plano de estudo de 14 dias</span></a>
-  </div>
-</div></section>
+<!-- 12/12/2026: placas oficiais passando em duas esteiras (nomes vêm do dados.js); o toque mostra a placa grande com o nome. -->
+<section class="sec tom passa" id="placas">
+  <div class="wrap"><div class="sec-h centro rev"><p class="eyebrow centro">Parte 4 do Manual</p><h2>As 120 placas, <em>com imagem e significado</em></h2><p>Regulamentação e advertência, mais as 12 pegadinhas e 40 questões para treinar. <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500M11 8.500v5M8.500 11h5"/></svg>Toque em uma placa para ver de perto</p></div></div>
+  <div class="esteira rev" aria-label="Algumas das placas do Manual"><div class="trilho pls" data-placas="R-1,R-2,R-3,R-4a,R-6a,R-6c,R-7,R-19,R-24a,R-28,R-29,R-33,A-1a"></div><div class="trilho pls volta" data-placas="A-2b,A-6,A-10a,A-12,A-14,A-18,A-20a,A-24,A-30a,A-32a,A-33a,A-42a,A-45"></div></div>
+</section>
 
 <section class="sec" id="fontes"><div class="wrap">
   <div class="sec-h rev"><p class="eyebrow">Conteúdo conferido na fonte</p><h2>Baseado na <em>lei e nos manuais oficiais</em></h2><p>Cada resposta traz o artigo da lei, para você conferir.</p></div>
@@ -124,7 +132,7 @@
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap">
+<section class="sec tom"><div class="wrap">
   <div class="sec-h centro rev"><p class="eyebrow centro">Como funciona</p><h2>Do pagamento ao <em>primeiro capítulo</em> em minutos</h2></div>
   <div class="tres rev">
     <div class="cartao passo"><i>1</i><b>Compre com segurança</b><span>O pagamento é feito no checkout da Hotmart, por Pix, cartão ou boleto.</span></div>
@@ -133,21 +141,32 @@
   </div>
 </div></section>
 
-<!-- 12/12/2026 (pedido do usuário): os 3 bônus à mostra antes da oferta: tela real do Simulador e um áudio de amostra do Resumão.
-     O mp3 fica em  só porque o empacotar.py já copia essa pasta inteira para o dist. -->
+<!-- 12/12/2026 (pedido do usuário): vitrine dos 3 bônus, cada um com imagem real (tela do Simulador, tela dos áudios, páginas do guia),
+     que amplia no toque, e um áudio de amostra do Resumão. O mp3 fica em  só porque o empacotar.py já copia essa pasta inteira. -->
 <section class="sec" id="bonus"><div class="wrap">
   <div class="sec-h centro rev"><p class="eyebrow centro">Grátis na compra do Manual</p><h2>Os 3 bônus que <em>vêm junto</em></h2><p>Você recebe os três no mesmo e-mail do Manual, sem pagar nada a mais.</p></div>
-  <div class="tres bonus3 rev">
-    <div class="cartao"><div class="vis"><img class="tela" src="sim-tela.jpg" alt="Tela do Simulador da Prova do DETRAN no celular" loading="lazy"></div><em>Bônus 1</em><b>Simulador online da prova</b><span>190 questões comentadas, prova completa de 30 questões com cronômetro e treino por matéria. Abre no navegador do celular.</span></div>
-    <div class="cartao"><div class="vis"><img src="capa-resumao-audio.jpg" alt="Capa do Resumão em Áudio" loading="lazy"></div><em>Bônus 2</em><b>Resumão em Áudio</b><span>20 áudios curtos, 30 minutos no total, para revisar a matéria só ouvindo: no ônibus, no trabalho ou na véspera.</span><small>Ouça uma amostra: Infrações e pontos</small><audio id="amostra" controls preload="none" src="amostra-resumao.mp3"></audio></div>
-    <div class="cartao"><div class="vis"><img src="capa-guia-instrutor.jpg" alt="Capa do guia Como Escolher Seu Instrutor" loading="lazy"></div><em>Bônus 3</em><b>Como Escolher Seu Instrutor</b><span>Guia de 13 páginas para as aulas práticas: como conferir a autorização, mensagem pronta, comparação de 3 orçamentos e os 7 sinais de golpe.</span></div>
+  <div class="vit rev">
+    <div class="vit-img"><div class="fone"><img data-z="bonus" src="sim-tela.jpg" alt="Simulador: prova completa de 30 questões, com cronômetro" loading="lazy"></div><img class="vit-capa" src="capa-simulador.jpg" alt="" loading="lazy"></div>
+    <div class="vit-tx"><p class="vit-n"><b>Bônus 1</b><s>R$ 4,97</s><i>Grátis</i></p><h3>Simulador online da prova</h3><p>Treine no formato da prova, quantas vezes quiser, antes de encarar a de verdade.</p>
+      <ul class="tiques"><li>190 questões comentadas</li><li>Prova completa de 30 questões, com cronômetro</li><li>Treino por matéria</li><li>Abre no navegador do celular, sem instalar nada</li></ul></div>
+  </div>
+  <div class="vit inv rev">
+    <div class="vit-img"><div class="fone"><img data-z="bonus" src="aud-tela.jpg" alt="Resumão em Áudio: os 20 áudios, separados por matéria" loading="lazy"></div><img class="vit-capa" src="capa-resumao-audio.jpg" alt="" loading="lazy"></div>
+    <div class="vit-tx"><p class="vit-n"><b>Bônus 2</b><i>Grátis</i></p><h3>Resumão em Áudio</h3><p>A matéria da prova para revisar só ouvindo: no ônibus, no trabalho ou na véspera.</p>
+      <ul class="tiques"><li>20 áudios curtos, 30 minutos no total</li><li>Separados por matéria, com os artigos da lei na tela</li><li>Um botão para ouvir tudo em sequência</li></ul>
+      <div class="amostra"><small>Ouça uma amostra: Infrações e pontos</small><audio id="amostra" controls preload="none" src="amostra-resumao.mp3"></audio></div></div>
+  </div>
+  <div class="vit rev">
+    <div class="vit-img leq"><img data-z="bonus" class="l1" src="guia-2.jpg" alt="Guia do Instrutor: mensagem pronta para mandar no WhatsApp" loading="lazy"><img data-z="bonus" class="l3" src="guia-3.jpg" alt="Guia do Instrutor: compare três orçamentos" loading="lazy"><img data-z="bonus" class="l2" src="guia-1.jpg" alt="Guia do Instrutor: 7 sinais de golpe" loading="lazy"><img class="vit-capa" src="capa-guia-instrutor.jpg" alt="" loading="lazy"></div>
+    <div class="vit-tx"><p class="vit-n"><b>Bônus 3</b><i>Grátis</i></p><h3>Como Escolher Seu Instrutor</h3><p>Para a etapa das aulas práticas: contrate com segurança e compare o preço de verdade.</p>
+      <ul class="tiques"><li>Como conferir a autorização do instrutor em 4 passos</li><li>Mensagem pronta para pedir orçamento no WhatsApp</li><li>Tabela para comparar 3 orçamentos pelo preço por hora</li><li>Os 7 sinais de golpe e o acordo por escrito</li></ul></div>
   </div>
 </div></section>
 
 <!-- 12/12/2026 (pedido do usuário): oferta no padrão do site das receitas: painel com capa, páginas e bônus + tudo o que a pessoa leva,
      cada item com o preço, a soma riscada e o preço de hoje. A soma (R$ 24,87) = Manual R$ 19,90 + Simulador R$ 4,97 (produto 9179743 na Hotmart):
      se um dos dois preços mudar, refazer a conta.
-     Bônus 2 e 3 (Resumão em Áudio e Guia do Instrutor) ainda em produção em 12/12: NÃO publicar antes de os arquivos estarem no Conteúdo do Produto na Hotmart. Versão anterior: antigo-2026-12-12-oferta-simples/. -->
+     Bônus 2 e 3 (Resumão em Áudio e Guia do Instrutor) estão no Conteúdo do Produto 9152592 desde 12/12/2026. Versão anterior: antigo-2026-12-12-oferta-simples/. -->
 <section class="sec tom" id="comprar"><div class="wrap">
   <div class="sec-h centro rev"><p class="eyebrow centro">Edição 2027 · regra nova</p><h2>Comece hoje a estudar <em>do jeito certo</em></h2><p>Tudo o que você precisa para estudar sozinho e chegar preparado na prova teórica.</p></div>
   <div class="of2 rev">
@@ -162,6 +181,7 @@
         <figure class="bn bn3"><img src="capa-guia-instrutor.jpg" alt="Bônus: Como Escolher Seu Instrutor" loading="lazy"><figcaption>Bônus</figcaption></figure>
         <span class="luz" style="left:20%;top:3%"></span><span class="luz" style="right:17%;top:6%;--d:.9s"></span><span class="luz" style="left:49%;top:-3%;--d:1.6s"></span><span class="luz" style="right:2%;top:46%;--d:.4s"></span><span class="luz" style="left:1%;top:50%;--d:2s"></span>
       </div>
+      <ul class="nums"><li><b>119</b>páginas</li><li><b>225</b>questões no Manual</li><li><b>190</b>questões no Simulador</li><li><b>20</b>áudios de revisão</li></ul>
     </div>
     <div class="of2-cx">
       <p class="eyebrow">Tudo o que você recebe</p>
@@ -170,7 +190,7 @@
         <li><img src="capa-simulador.jpg" alt="" loading="lazy"><div><em>Bônus 1</em><b>Simulador online da prova</b><span>190 questões comentadas, no navegador do celular</span></div><i class="gratis"><s>R$ 4,97</s>Grátis</i></li>
         <li><img src="capa-resumao-audio.jpg" alt="" loading="lazy"><div><em>Bônus 2</em><b>Resumão em Áudio</b><span>20 áudios curtos: revise a matéria em 30 minutos, só ouvindo</span></div><i class="gratis">Grátis</i></li>
         <li><img src="capa-guia-instrutor.jpg" alt="" loading="lazy"><div><em>Bônus 3</em><b>Como Escolher Seu Instrutor</b><span>Guia de 13 páginas para comparar preços e não cair em golpe</span></div><i class="gratis">Grátis</i></li>
-        <li><span class="bola"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><div><b>Plano de estudo de 14 dias</b><span>1 hora por dia: o que ler e o que treinar</span></div><i>Incluído</i></li>
+        <li><img src="man-8.jpg" alt="" loading="lazy"><div><b>Plano de estudo de 14 dias</b><span>1 hora por dia: o que ler e o que treinar</span></div><i>Incluído</i></li>
       </ul>
       <div class="soma"><span>Manual e Simulador comprados separados</span><s>R$ 24,87</s></div>
       <p class="hoje">Hoje você leva tudo por</p>
@@ -209,7 +229,7 @@
   </ol>
 </div></section>
 
-<section class="sec tom" id="duvidas"><div class="wrap estreito">
+<section class="sec" id="duvidas"><div class="wrap estreito">
   <div class="sec-h rev"><h2>Dúvidas</h2></div>
   <details><summary>Ainda preciso ir na autoescola e no DETRAN?</summary><p>Sim. Documentos, exames, aulas práticas e as provas continuam, no DETRAN e com autoescola ou instrutor credenciado. A diferença é que a teoria você pode estudar sozinho, e o manual é para isso. <a href="https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao10202025.pdf" target="_blank" rel="noopener">Veja a regra</a>.</p></details>
   <details><summary>Nunca estudei trânsito. Serve para mim?</summary><p>Sim, o manual foi feito para a primeira habilitação. Ele começa do zero, com um plano de estudo de 14 dias.</p></details>
@@ -232,7 +252,19 @@
   <ul class="conf" aria-label="Segurança da compra"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 0 1 12 0v3"/><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M12 14v3"/></svg><b>Site seguro</b><span>Conexão criptografada (HTTPS)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 8-8 9-4.800-1-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><b>Compra 100% segura</b><span>Seus dados protegidos no checkout</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><b>Pagamento pela Hotmart</b><span>Pix, cartão ou boleto</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.500 14l-1.500 7 5-2.500 5 2.500-1.500-7"/></svg><b>Garantia de 7 dias</b><span>Não gostou, devolvemos</span></li></ul>
 </div></section>
 
-<dialog class="zoom" id="zoom" aria-label="Páginas do manual em tamanho grande">
+<!-- 12/12/2026 (pedido do usuário: selos de segurança "com link real"). Só selos que a pessoa consegue conferir sozinha no site de quem verifica.
+     O selo da empresa Site Blindado NÃO entra: é serviço pago de terceiro, e usar a marca sem contrato seria selo falso. -->
+<section class="sec selos-sec" id="seguranca"><div class="wrap">
+  <div class="sec-h centro rev"><p class="eyebrow centro">Segurança</p><h2>Site verificado, <em>compra protegida</em></h2><p>Não precisa acreditar só na nossa palavra: cada selo abre a consulta no site de quem verifica.</p></div>
+  <ul class="verif rev">
+    <li><a href="https://transparencyreport.google.com/safe-browsing/search?url=edicoesliberna.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 8-8 9-4.800-1-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><b>Google Navegação Segura</b><span>Sem alerta de vírus ou de golpe para este site na verificação do Google.</span><i>Conferir no Google →</i></a></li>
+    <li><a href="https://www.ssllabs.com/ssltest/analyze.html?d=edicoesliberna.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 0 1 12 0v3"/><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M12 14v3"/></svg><b>Conexão criptografada</b><span>Certificado SSL ativo: é o cadeado ao lado do endereço, no seu navegador.</span><i>Testar o certificado →</i></a></li>
+    <li><a href="https://hotmart.com/pt-br" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><b>Pagamento pela Hotmart</b><span>Pix, cartão ou boleto no checkout da Hotmart. Este site não recebe os dados do seu cartão.</span><i>Conhecer a Hotmart →</i></a></li>
+    <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.500 14l-1.500 7 5-2.500 5 2.500-1.500-7"/></svg><b>Garantia de 7 dias</b><span>Reembolso de 100% pela Hotmart, como prevê o art. 49 do Código de Defesa do Consumidor.</span><i>Ler a lei →</i></a></li>
+  </ul>
+</div></section>
+
+<dialog class="zoom" id="zoom" aria-label="Imagem em tamanho grande">
   <button class="zx" aria-label="Fechar">×</button>
   <div class="zf"></div>
   <button class="zs" data-d="-1" aria-label="Página anterior">‹</button>
@@ -286,21 +318,30 @@ addEventListener("scroll", barras, { passive: true });
 new MutationObserver(barras).observe(demo, { childList: true });  // resultado troca o conteúdo sem rolar a página
 barras();
 
-// Pop-up das páginas: fita horizontal com uma página por tela. O dedo desliza; setas e ← → trocam; ×, Esc ou clique fora fecham.
-const zoom = document.getElementById("zoom"), fita = zoom.querySelector(".zf"), pags = [...document.querySelectorAll(".miolo a")];
+// Esteiras. As placas vêm do dados.js; depois cada item é duplicado para a fita não ter emenda (a cópia fica fora do teclado e do leitor de tela).
+document.querySelectorAll(".trilho[data-placas]").forEach(t => t.innerHTML = t.dataset.placas.split(",").map(c =>
+  `<button type="button" class="pl" data-z="placa"><img src="pl-${c}.png" alt="${c} · ${PLACAS[c]}" loading="lazy"><b>${c}</b><span>${PLACAS[c]}</span></button>`).join(""));
+document.querySelectorAll(".trilho").forEach(t => [...t.children].forEach(el => { const c = el.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; c.dataset.copia = 1; t.append(c); }));
+// Pop-up de ampliar: fita horizontal com uma imagem por tela, para cada grupo [data-z] (páginas, placas, bônus).
+// O dedo desliza; setas e ← → trocam; ×, Esc ou clique fora fecham.
+const zoom = document.getElementById("zoom"), fita = zoom.querySelector(".zf"), fig = el => el.matches("img") ? el : el.querySelector("img");
+let pags = [];
 const atual = () => Math.round(fita.scrollLeft / fita.clientWidth);
 const vai = (k, suave) => fita.scrollTo({ left: Math.max(0, Math.min(pags.length - 1, k)) * fita.clientWidth, behavior: suave && !calmo ? "smooth" : "instant" });
 const legenda = () => {
   if (!zoom.open) return;  // a rolagem ainda avisa depois de fechar, e fechado não há largura para calcular a página
   const k = atual();
-  zoom.querySelector(".zl").textContent = `${pags[k].firstElementChild.alt} · ${k + 1} de ${pags.length}`;
+  zoom.querySelector(".zl").textContent = `${fig(pags[k]).alt} · ${k + 1} de ${pags.length}`;
   zoom.querySelectorAll(".zs").forEach(b => b.style.visibility = (k + +b.dataset.d) in pags ? "" : "hidden");  // sem seta na ponta
 };
-pags.forEach((a, k) => a.onclick = e => {
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-z]"); if (!a) return;
   e.preventDefault();
-  // as páginas grandes só entram na primeira abertura, para não pesar o carregamento da página
-  if (!fita.firstChild) fita.append(...pags.map(p => { const d = document.createElement("div"), im = p.firstElementChild.cloneNode(); im.loading = "eager"; d.append(im); return d; }));
-  zoom.showModal(); vai(k); legenda();
+  const g = a.dataset.z;
+  pags = [...document.querySelectorAll(`[data-z="${g}"]:not([data-copia])`)];
+  // as imagens grandes só entram quando o grupo é aberto, para não pesar o carregamento da página
+  if (fita.dataset.g !== g) { fita.dataset.g = g; fita.replaceChildren(...pags.map(p => { const d = document.createElement("div"), im = fig(p).cloneNode(); im.loading = "eager"; im.removeAttribute("data-z"); im.removeAttribute("class"); d.append(im); return d; })); }
+  zoom.showModal(); vai(pags.findIndex(p => fig(p).src === fig(a).src)); legenda();
 });
 fita.onscroll = legenda;
 zoom.onclick = e => { const d = e.target.dataset.d; d ? vai(atual() + +d, true) : e.target.tagName !== "IMG" && zoom.close(); };
