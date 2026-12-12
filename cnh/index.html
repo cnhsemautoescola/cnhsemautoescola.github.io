@@ -327,13 +327,13 @@ if (matchMedia("(min-width: 900px)").matches) {
   vv.play().then(() => { somLigado = true; vv.loop = false; vv.controls = true; vs.remove(); registra("vsl-som-auto"); }).catch(mudo);
 }
 // Tempo na página (só com a aba à vista): o contador mostra quantos chegam a 10, 20, 40 e 90 s.
-// No celular, depois de 20 s o pop-up abre sozinho, menos para quem está vendo o vídeo com som ou as páginas ampliadas.
+// No celular, depois de 10 s (era 20 s até 11/12 à noite: 14 de 19 visitas saíam antes) o pop-up abre sozinho, menos para quem está vendo o vídeo com som ou as páginas ampliadas.
 let seg = 0;
 setInterval(() => {
   if (document.hidden) return;
   seg++;
   if ([10, 20, 40, 90].includes(seg)) registra("t" + seg);
-  if (seg >= 20 && !ofertou && !zoom.open && (vv.muted || vv.paused) && matchMedia("(max-width: 899px)").matches) { registra("saida-auto"); abreSaida(); }
+  if (seg >= 10 && !ofertou && !zoom.open && (vv.muted || vv.paused) && matchMedia("(max-width: 899px)").matches) { registra("saida-auto"); abreSaida(); }
 }, 1000);
 </script>
 </body>
