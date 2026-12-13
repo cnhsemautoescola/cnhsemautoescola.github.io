@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Teste grátis de 10 questões (13/12/2026). Mesma estrutura do teste das receitas (caneta/site/teste). Sem emoji, sem cadastro.
-     Cores (pedido do dono, 13/12): azul = confiança/saúde, sem copiar o azul oficial do SUS; laranja SÓ nos botões de ação; verde e vermelho só para acertou/errou.
+     Cores (pedido do dono, 13/12): azul = confiança/saúde, sem copiar o azul oficial do SUS; laranja SÓ nos botões de ação; verde e vermelho só para acertou/errou, e o verde do WhatsApp só no que leva ao canal.
      Cada questão foi conferida no texto oficial do Planalto em 13/12/2026 (artigo anotado em Q). Questões próprias, não copiadas de banca.
      Link do canal do WhatsApp: só em CANAL. Cliques: contador "canal" (barra fixa) e "aviso" (tela do resultado). -->
 <style>
@@ -74,9 +74,10 @@ button{font:inherit;cursor:pointer}
 .aviso h2{color:#fff;font-size:clamp(22px,2.8vw,28px)}.aviso p{color:#D6E4F7;font-size:16px}
 .rod{font-size:13.5px;color:var(--mu);margin:22px 0 0}
 footer{max-width:1080px;margin:0 auto;padding:0 24px 120px;font-size:13px;color:var(--mu);text-align:center}
-.canal{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:12px 24px;background:var(--v);color:#F2F6FC;padding:12px 20px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -14px 30px -16px rgba(15,61,122,.55);font:500 15.5px/1.35 var(--sans)}
+.canal{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:12px 24px;background:#075E54;color:#F2FBF7;padding:12px 20px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -14px 30px -16px rgba(7,94,84,.55);font:500 15.5px/1.35 var(--sans)}
 .canal b{display:block;font:500 19px/1.2 var(--serif)}
 .canal .btn{flex:none;padding:13px 24px;font-size:16px;box-shadow:none}
+.btn[data-canal]{background:#25D366;color:#06302A;box-shadow:none}.btn[data-canal]:hover{background:#5BE38D}
 .canal .btn:focus-visible,.aviso .btn:focus-visible{outline-color:#fff}
 [hidden]{display:none!important}
 @media(max-width:860px){
