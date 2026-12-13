@@ -14,12 +14,13 @@
 <!-- Teste grátis de 10 questões (13/12/2026). Mesma estrutura do teste das receitas (caneta/site/teste). Sem emoji, sem cadastro.
      Cores (pedido do dono, 13/12): azul = confiança/saúde, sem copiar o azul oficial do SUS; laranja SÓ nos botões de ação; verde e vermelho só para acertou/errou.
      Cada questão foi conferida no texto oficial do Planalto em 13/12/2026 (artigo anotado em Q). Questões próprias, não copiadas de banca.
-     Nome da conta/marca: trocar em IG e MARCA quando o dono criar o Instagram. -->
+     Link do canal do WhatsApp: só em CANAL. Cliques: contador "canal" (barra fixa) e "aviso" (tela do resultado). -->
 <style>
 :root{--bg:#F3F7FC;--papel:#FFFFFF;--tinta:#14233B;--v:#0F3D7A;--v2:#1D62B5;--salvia:#E1ECF9;--t:#C2410C;--ouro:#9DB7DA;--li:#D9E3F0;--mu:#56627A;
   --ok:#1F7A4D;--okbg:#E3F3EA;--no:#B3261E;--nobg:#FBE9E7;
   --serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,sans-serif;--sombra:0 30px 60px -20px rgba(15,61,122,.30)}
 *{box-sizing:border-box}
+html{scroll-padding-bottom:96px}
 body{margin:0;font:17px/1.6 var(--sans);color:var(--tinta);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
 body::before{content:"";position:fixed;right:-25vw;top:-30vw;width:80vw;height:80vw;border-radius:50%;background:radial-gradient(circle,#DCE9FA 0,#EAF1FB 45%,transparent 70%);z-index:-1}
 img{max-width:100%;display:block}
@@ -72,7 +73,11 @@ button{font:inherit;cursor:pointer}
 .aviso{background:var(--v);color:#F2F6FC;border-radius:26px;padding:26px 26px 28px;margin:0 0 22px}
 .aviso h2{color:#fff;font-size:clamp(22px,2.8vw,28px)}.aviso p{color:#D6E4F7;font-size:16px}
 .rod{font-size:13.5px;color:var(--mu);margin:22px 0 0}
-footer{max-width:1080px;margin:0 auto;padding:0 24px 40px;font-size:13px;color:var(--mu);text-align:center}
+footer{max-width:1080px;margin:0 auto;padding:0 24px 120px;font-size:13px;color:var(--mu);text-align:center}
+.canal{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:12px 24px;background:var(--v);color:#F2F6FC;padding:12px 20px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -14px 30px -16px rgba(15,61,122,.55);font:500 15.5px/1.35 var(--sans)}
+.canal b{display:block;font:500 19px/1.2 var(--serif)}
+.canal .btn{flex:none;padding:13px 24px;font-size:16px;box-shadow:none}
+.canal .btn:focus-visible,.aviso .btn:focus-visible{outline-color:#fff}
 [hidden]{display:none!important}
 @media(max-width:860px){
   .topo{height:62px;padding:0 18px}.marca{font-size:18px}.topo .tx{font-size:12.5px}
@@ -81,6 +86,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 24px 40px;font-size:13px;color:v
   .ficha{left:14px;right:14px;bottom:14px}.ficha b{font-size:19px}
   .card{border-radius:26px}
   .btn{width:100%;padding:18px 20px}
+  .canal{justify-content:space-between;padding-left:16px;padding-right:16px;font-size:13.5px}.canal b{font-size:16.5px}.canal .sub{display:none}.canal .btn{width:auto;padding:13px 18px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -110,7 +116,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 24px 40px;font-size:13px;color:v
       </ul>
     </div>
     <div class="foto"><img src="img/hero.jpg" alt="Profissional de enfermagem ao lado de um paciente no leito do hospital">
-      <div class="ficha"><span class="bola"><svg class="i"><use href="#alvo"/></svg></span><span><b>20 dos 60 pontos</b>foram de legislação e políticas de saúde no último edital nacional da Ebserh (nº 03/2024)</span></div></div>
+      <div class="ficha"><span class="bola"><svg class="i"><use href="#alvo"/></svg></span><span><b>20 dos 60 pontos</b>foram de legislação e políticas de saúde na última prova nacional da Ebserh para técnico (edital nº 03/2024)</span></div></div>
   </div>
 
   <div class="card" id="pergunta" hidden><div class="miolo">
@@ -129,16 +135,17 @@ footer{max-width:1080px;margin:0 auto;padding:0 24px 40px;font-size:13px;color:v
     <ul class="linhas" id="linhas"></ul>
     <div class="aviso">
       <h2>O treino completo está chegando</h2>
-      <p>Estamos preparando o treino de SUS e legislação para concurso de técnico de enfermagem, com questões comentadas como estas. Siga <b class="arroba"></b> no Instagram para saber quando sair.</p>
-      <a class="btn" id="seguir" target="_blank" rel="noopener">Quero ser avisado <svg class="i"><use href="#seta"/></svg></a>
+      <p>Estamos preparando o treino de SUS e legislação para concurso de técnico de enfermagem, com questões comentadas como estas. Entre no nosso canal do WhatsApp para saber quando sair. Lá também tem concurso aberto e questão comentada.</p>
+      <a class="btn" data-canal="aviso" target="_blank" rel="noopener">Quero ser avisado <svg class="i"><use href="#seta"/></svg></a>
     </div>
     <button class="btn linha" id="refazer">Refazer o teste</button>
     <p class="rod">Este teste é um treino. Acertar aqui não garante resultado em prova, e cada edital define o que cobra: confira sempre o edital do seu concurso.</p>
   </div></div>
 </main>
 <footer>Material de estudo independente, sem vínculo com a Ebserh, a FGV ou qualquer banca. Questões próprias, conferidas no texto oficial das leis em 13/12/2026. Edições Liberna.</footer>
+<aside class="canal" aria-label="Canal no WhatsApp"><span><b>Concursos de enfermagem no WhatsApp</b><span class="sub">Vagas, prazos e novidades. Grátis.</span></span><a class="btn" data-canal="canal" target="_blank" rel="noopener">Entrar no canal</a></aside>
 <script>
-const IG = 'enfermagem.full';
+const CANAL = 'https://whatsapp.com/channel/0029VbEgQSm42Dcb52er452S';
 const P = 'https://www.planalto.gov.br/ccivil_03/';
 const F = { cf: ['Constituição Federal', P + 'constituicao/constituicao.htm'], l8080: ['Lei 8.080/1990', P + 'leis/l8080.htm'],
   l8142: ['Lei 8.142/1990', P + 'leis/l8142.htm'], l7498: ['Lei 7.498/1986', P + 'leis/l7498.htm'] };
@@ -176,8 +183,8 @@ const Q = [
     'A lei diz que essas atividades, em instituições de saúde e em programas de saúde, "somente podem ser desempenhadas sob orientação e supervisão de Enfermeiro".'],
 ];
 const $ = s => document.querySelector(s);
-// contador anônimo de etapas (só no site publicado): quem veio do Instagram x o resto
-const origem = /instagram/i.test(document.referrer) || /[?&]o=ig/.test(location.search) ? 'ig' : 'org';
+// contador anônimo de etapas (só no site publicado): quem veio do Instagram, do canal do WhatsApp e o resto
+const origem = /instagram/i.test(document.referrer) || /[?&]o=ig/.test(location.search) ? 'ig' : /[?&]o=zap/.test(location.search) ? 'zap' : 'org';
 const conta = k => location.hostname.endsWith('edicoesliberna.com.br') && fetch(`https://abacus.jasoncameron.dev/hit/plantao-de-estudo/${origem}-${k}`, { keepalive: true, mode: 'no-cors' }).catch(() => {});
 let r = [], i = 0;
 function tela(id) { ['inicio', 'pergunta', 'resultado'].forEach(x => $('#' + x).hidden = x !== id); scrollTo(0, 0); }
@@ -213,8 +220,7 @@ function resultado() {
 }
 $('#comecar').onclick = () => { r = []; i = 0; pergunta(); conta('inicio'); };
 $('#refazer').onclick = () => { r = []; i = 0; pergunta(); };
-$('#seguir').href = 'https://www.instagram.com/' + IG + '/'; $('#seguir').onclick = () => conta('aviso');
-document.querySelector('.arroba').textContent = '@' + IG;
+document.querySelectorAll('[data-canal]').forEach(a => { a.href = CANAL; a.onclick = () => conta(a.dataset.canal); });
 conta('pagina');
 // conferência: 10 questões, 4 respostas diferentes cada, fonte conhecida e comentário
 console.assert(Q.length === 10 && Q.every(q => F[q[0]] && q[1] && q[4].length === 4 && new Set(q[4]).size === 4 && q[5]), 'dados do teste');
