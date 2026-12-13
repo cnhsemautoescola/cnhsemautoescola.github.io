@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F3F7FC">
+<meta name="robots" content="noindex,nofollow">
+<title>Simulador de SUS e legislação | Enfermagem Full</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Simulador do produto pago (13/12/2026). Lógica do simulador da CNH (cnh/simulador), visual do teste grátis (enfermagem/site).
+     Regras do dono: fundo claro e azul; laranja SÓ em botão de ação; verde e vermelho só para acertou/errou; sem emoji; sem promessa de aprovação
+     (por isso não existe "aprovado/reprovado" nem nota de corte); nunca a palavra do jogo de perguntas da TV.
+     Questões: questoes.js, gerado por exportar.py a partir do Banco de Questões Comentadas. O número de cada questão é o do PDF. -->
+<style>
+:root{--bg:#F3F7FC;--papel:#FFFFFF;--tinta:#14233B;--v:#0F3D7A;--v2:#1D62B5;--salvia:#E1ECF9;--t:#C2410C;--ouro:#9DB7DA;--li:#D9E3F0;--mu:#56627A;
+  --ok:#1F7A4D;--okbg:#E3F3EA;--no:#B3261E;--nobg:#FBE9E7;--serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 var(--sans);color:var(--tinta);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.015em;color:var(--v);margin:0 0 .45em}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(21px,3vw,26px);margin-top:34px}
+h1 em{font-style:italic;color:var(--v2)}
+h1:focus{outline:none}
+p{margin:0 0 1em}.mu{color:var(--mu);font-size:15.5px}
+a{color:var(--v2)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:760px;margin:0 auto;padding:0 20px;height:64px}
+.marca{font:500 20px var(--serif);color:var(--v);white-space:nowrap}.marca i{font-style:italic;color:var(--v2)}
+.topo .tx{font:500 14px var(--sans);color:var(--mu);letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+.card{background:var(--papel);border:1px solid var(--li);border-radius:24px;padding:22px 20px;margin:14px 0;box-shadow:0 20px 44px -26px rgba(15,61,122,.35)}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--t);color:#fff;font:600 17px var(--sans);padding:17px 22px;border-radius:999px;border:0;
+  box-shadow:0 14px 30px -12px rgba(194,65,12,.55)}
+.btn:hover{background:#9A3412}
+.btn.linha{background:transparent;color:var(--v);box-shadow:inset 0 0 0 1.5px var(--v)}.btn.linha:hover{background:var(--v);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--v2);outline-offset:3px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grade button{text-align:left;background:var(--papel);border:1.5px solid var(--li);border-radius:18px;padding:14px 16px;font-weight:600;line-height:1.3;color:var(--v)}
+.grade button:hover{border-color:var(--v2)}
+.grade small{display:block;font-weight:400;color:var(--mu);font-size:13.5px;margin-top:3px}
+.topo-q{display:flex;justify-content:space-between;gap:12px;color:var(--mu);font-size:14.5px;margin:10px 2px 8px}
+.barra{height:6px;background:var(--salvia);border-radius:99px;overflow:hidden}.barra i{display:block;height:100%;background:var(--v2);border-radius:99px}
+.tema{display:inline-block;font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--v2);background:var(--salvia);border-radius:99px;padding:4px 12px}
+.enun{font:500 clamp(19px,2.6vw,22px)/1.35 var(--serif);color:var(--v);margin:12px 0 16px}
+.op{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--li);border-radius:18px;padding:14px 16px;margin-bottom:10px;line-height:1.35;font-size:16.5px}
+.op .l{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font:600 14px var(--sans);background:var(--papel);border:1.5px solid var(--li);color:var(--v)}
+.op:not(:disabled):hover{border-color:var(--v2);background:#fff}
+.op:disabled{cursor:default;color:var(--mu)}
+.op.marcada{border-color:var(--v2);background:#fff}.op.marcada .l{background:var(--v2);border-color:var(--v2);color:#fff}
+.op.certa{border-color:var(--ok);background:var(--okbg);color:var(--tinta)}.op.certa .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.op.errada{border-color:var(--no);background:var(--nobg);color:var(--tinta)}.op.errada .l{background:var(--no);border-color:var(--no);color:#fff}
+.coment{background:var(--salvia);border-radius:18px;padding:16px 18px;margin-top:14px;font-size:16px}
+.coment b.v{display:block;font:600 15px var(--sans);margin-bottom:6px}.coment b.ok{color:var(--ok)}.coment b.no{color:var(--no)}
+.coment:focus{outline:none}.coment p{margin:0 0 .5em}.coment .fonte{font-size:14px;color:var(--mu);margin:0}
+.nav{display:flex;gap:10px;margin-top:6px}.nav .btn{flex:1}.nav .btn.linha{flex:0 1 38%}
+.num{font:400 clamp(64px,12vw,88px)/1 var(--serif);color:var(--v);text-align:center}.num small{font-size:.4em;color:var(--mu)}
+.mapa{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}.mapa span{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:600 13.5px var(--sans);color:#fff}
+.mapa .v{background:var(--ok)}.mapa .x{background:var(--no)}.mapa .b{background:#8E9BB3}
+table{width:100%;border-collapse:collapse;font-size:15.5px}td{padding:9px 4px;border-bottom:1px solid var(--li)}tr:last-child td{border:0}td:last-child{text-align:right;color:var(--mu)}
+.linhas{list-style:none;padding:0;margin:0}.linhas li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--li);font-size:15.5px}.linhas li:last-child{border:0}.linhas b{flex:none;color:var(--v)}
+footer{max-width:760px;margin:0 auto;padding:0 20px 48px;font-size:13px;color:var(--mu);text-align:center}
+@media(max-width:560px){.grade{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.barra i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header class="topo"><span class="marca">Enfermagem <i>Full</i></span><span class="tx" id="relogio">Simulador</span></header>
+<main id="app"></main>
+<footer><p>Material de estudo independente, sem vínculo com a Ebserh, a FGV ou qualquer banca. Não substitui a leitura da lei nem a orientação do seu professor.</p>
+<p id="rodape"></p></footer>
+<script src="questoes.js"></script>
+<script>
+// Três modos: simulado de 30 questões (sorteadas na proporção de cada parte do banco), treino por parte com resposta na hora, e revisão dos erros.
+// Progresso em localStorage (nada sai do aparelho). Os erros são guardados pelo número da questão no PDF.
+const L = "ABCD", app = document.getElementById("app"), rel = document.getElementById("relogio");
+const TOTAL = PARTES.reduce((s, p) => s + p.m, 0);
+console.assert(TOTAL === 30 && BANCO.every(q => PARTES[q.t] && q.e.length === 3), "questoes.js fora do formato: rodar exportar.py");
+document.getElementById("rodape").textContent = `${BANCO.length} questões do Banco de Questões Comentadas, conferidas nas páginas oficiais em ${CONFERIDO}. Seu progresso fica salvo só neste aparelho.`;
+const guarda = { get: (k, d) => { try { return JSON.parse(localStorage.getItem("enf-sim-" + k)) ?? d; } catch { return d; } },
+                 set: (k, v) => { try { localStorage.setItem("enf-sim-" + k, JSON.stringify(v)); } catch {} } };
+const embaralha = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const daParte = t => BANCO.filter(q => q.t === t);
+const acertou = it => it.r !== null && it.ops[it.r] === it.q.c;
+const fonte = q => `<p class="fonte">Fonte: <a href="${esc(q.l)}" target="_blank" rel="noopener">${esc(q.f)}</a>. Questão ${q.n} do Banco${q.o ? `. Adaptada de ${esc(q.o)}` : ""}.</p>`;
+let S = null, timer = null;
+
+// o foco vai para o título da tela (ou para o comentário, logo depois de responder), para o leitor de tela ler o que mudou
+function pinta(html, foco = "h1") { app.innerHTML = html; if (foco === "h1") scrollTo(0, 0); app.querySelector(foco)?.focus({ preventScroll: foco === "h1" }); }
+
+function inicio() {
+  clearInterval(timer); rel.textContent = "Simulador"; S = null;
+  const hist = guarda.get("hist", []), erros = guarda.get("erros", []).filter(n => BANCO.some(q => q.n === n));
+  pinta(`<h1 tabindex="-1" style="margin-top:14px">Treine SUS e legislação <em>no celular</em></h1>
+  <p class="mu" style="font-size:17px">São as ${BANCO.length} questões do Banco de Questões Comentadas. Cada resposta vem com o comentário e a fonte oficial.</p>
+  <button class="btn" onclick="prova()">Fazer um simulado de ${TOTAL} questões</button>
+  <p class="mu" style="margin-top:10px">Sorteio novo a cada vez, com todas as partes do banco. A correção comentada sai no fim.</p>
+  <h2>Treinar por parte</h2><p class="mu">Você responde e vê na hora se acertou, com o comentário.</p>
+  <div class="grade">${PARTES.map((p, t) => `<button onclick="treino(${t})">${t + 1}. ${esc(p.t)}<small>${daParte(t).length} questões · ${esc(p.b)}</small></button>`).join("")}</div>
+  <h2>Revisar meus erros</h2>
+  ${erros.length ? `<button class="btn linha" onclick="revisaErros()">Refazer ${erros.length === 1 ? "a questão que errei" : `as ${erros.length} questões que errei`}</button>` : `<p class="mu">Quando você errar uma questão, ela fica guardada aqui para refazer.</p>`}
+  ${hist.length ? `<h2>Meus simulados</h2><div class="card"><table>${hist.slice(-8).reverse().map(h => `<tr><td>${esc(h.d)}</td><td><b>${h.n} de ${h.de}</b></td><td>${Math.round(h.n / h.de * 100)}%</td></tr>`).join("")}</table></div>` : ""}`);
+}
+
+const monta = lista => lista.map(q => ({ q, ops: embaralha([q.c, ...q.e]), r: null }));
+
+function prova() {
+  S = { modo: "prova", nome: "Simulado", itens: monta(embaralha(PARTES.flatMap((p, t) => embaralha(daParte(t)).slice(0, p.m)))), k: 0, t0: Date.now() };
+  relogio(); tela();
+}
+function relogio() {
+  clearInterval(timer);
+  timer = setInterval(() => { const s = (Date.now() - S.t0) / 1000 | 0; rel.textContent = `Tempo ${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; }, 1000);
+}
+function treino(t) { S = { modo: "treino", nome: PARTES[t].t, itens: monta(embaralha(daParte(t))), k: 0 }; tela(); }
+function revisaErros() { const e = new Set(guarda.get("erros", [])); S = { modo: "treino", nome: "Meus erros", itens: monta(embaralha(BANCO.filter(q => e.has(q.n)))), k: 0 }; tela(); }
+
+function anotaErro(q, errou) {
+  const e = new Set(guarda.get("erros", []));
+  errou ? e.add(q.n) : e.delete(q.n);
+  guarda.set("erros", [...e]);
+}
+
+function tela(foco) {
+  const it = S.itens[S.k], q = it.q, n = S.itens.length, mostra = S.modo === "treino" && it.r !== null;
+  pinta(`<div class="topo-q"><span>${esc(S.nome)}</span><span>Questão ${S.k + 1} de ${n}</span></div>
+  <div class="barra"><i style="width:${(S.k + 1) / n * 100}%"></i></div>
+  <div class="card"><span class="tema">${esc(PARTES[q.t].t)}</span>
+  <h1 class="enun" tabindex="-1">${esc(q.p)}</h1>
+  ${it.ops.map((o, i) => {
+    let c = it.r === i ? "marcada" : "";
+    if (mostra) c = o === q.c ? "certa" : it.r === i ? "errada" : "";
+    return `<button class="op ${c}" onclick="marca(${i})" ${mostra ? "disabled" : ""} ${it.r === i ? 'aria-pressed="true"' : ""}><span class="l">${L[i]}</span><span>${esc(o)}</span></button>`; }).join("")}
+  ${mostra ? `<div class="coment" id="coment" tabindex="-1"><b class="v ${acertou(it) ? "ok" : "no"}">${acertou(it) ? "Você acertou." : `Resposta certa: ${esc(q.c)}`}</b><p>${esc(q.x)}</p>${fonte(q)}</div>` : ""}
+  </div>
+  <div class="nav">${S.k ? `<button class="btn linha" onclick="vai(-1)">Anterior</button>` : `<button class="btn linha" onclick="sair()">Sair</button>`}
+  ${S.k < n - 1 ? `<button class="btn" onclick="vai(1)">Próxima</button>` : `<button class="btn" onclick="fim()">${S.modo === "prova" ? "Entregar o simulado" : "Terminar"}</button>`}</div>`, foco);
+}
+function marca(i) {
+  const it = S.itens[S.k];
+  if (S.modo === "treino" && it.r !== null) return;
+  it.r = i;
+  if (S.modo === "treino") { anotaErro(it.q, !acertou(it)); tela("#coment"); } else tela(`.op:nth-of-type(${i + 1})`);
+}
+function vai(d) { S.k += d; tela(); }
+function sair() { if (confirm(S.modo === "prova" ? "Sair do simulado? Ele não fica guardado." : "Sair do treino e voltar ao início?")) inicio(); }
+
+function fim() {
+  const it = S.itens, feitas = it.filter(x => x.r !== null), acertos = it.filter(acertou).length, branco = it.length - feitas.length;
+  if (S.modo === "prova") {
+    if (branco && !confirm(`Você deixou ${branco} em branco. Entregar assim mesmo?`)) return;
+    it.forEach(x => anotaErro(x.q, !acertou(x)));
+    guarda.set("hist", [...guarda.get("hist", []), { d: new Date().toLocaleDateString("pt-BR"), n: acertos, de: it.length }].slice(-30));
+  }
+  clearInterval(timer);
+  const porParte = PARTES.map((p, t) => ({ p, de: it.filter(x => x.q.t === t).length, n: it.filter(x => x.q.t === t && acertou(x)).length })).filter(x => x.de);
+  // no treino só entra na correção o que foi respondido; no simulado, tudo (em branco conta como erro)
+  const lista = S.modo === "prova" ? it : feitas;
+  pinta(`<h1 tabindex="-1" style="margin-top:14px">${S.modo === "prova" ? "Resultado do simulado" : "Fim do treino"}</h1>
+  <div class="card"><div class="num">${acertos}<small> de ${lista.length}</small></div>
+  <p class="mu" style="text-align:center;margin:8px 0 0">${lista.length ? `${Math.round(acertos / lista.length * 100)}% de acerto. ` : ""}${acertos < lista.length ? "As questões erradas ficaram guardadas em Revisar meus erros." : lista.length ? "Nenhum erro desta vez." : "Você não respondeu nenhuma questão."}</p>
+  <div class="mapa" aria-hidden="true">${it.map((x, i) => `<span class="${x.r === null ? "b" : acertou(x) ? "v" : "x"}">${i + 1}</span>`).join("")}</div></div>
+  ${S.modo === "prova" ? `<h2>Acertos por parte</h2><div class="card"><ul class="linhas">${porParte.map(x => `<li><span>${esc(x.p.t)}</span><b>${x.n} de ${x.de}</b></li>`).join("")}</ul></div>` : ""}
+  <button class="btn" onclick="inicio()">Voltar ao início</button>
+  ${lista.length ? "<h2>Correção comentada</h2>" : ""}
+  ${lista.map(x => { const i = it.indexOf(x); return `<div class="card"><span class="tema">${i + 1} · ${esc(PARTES[x.q.t].t)}</span>
+    <p class="enun">${esc(x.q.p)}</p><p>Sua resposta: <b style="color:var(--${acertou(x) ? "ok" : "no"})">${x.r === null ? "em branco" : esc(x.ops[x.r])}</b>${acertou(x) ? "" : `<br>Resposta certa: <b>${esc(x.q.c)}</b>`}</p>
+    <div class="coment"><p>${esc(x.q.x)}</p>${fonte(x.q)}</div></div>`; }).join("")}`);
+}
+inicio();
+</script>
+</body>
+</html>
