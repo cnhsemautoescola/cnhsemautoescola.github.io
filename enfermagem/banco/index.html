@@ -88,6 +88,7 @@ section{padding:clamp(72px,9vw,128px) 0}
 .tem{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 28px;margin-top:22px;font-size:17px;font-weight:600;line-height:1.3}
 .tem li{position:relative;padding-left:26px}.tem li::before{content:"";position:absolute;left:2px;top:.3em;width:13px;height:7px;border:solid var(--vi);border-width:0 0 3px 3px;transform:rotate(-45deg)}
 .av{display:block;margin-top:18px;font-size:15px}
+.prova{margin-top:14px;font-size:17px}.prova a{display:block;width:fit-content;padding:8px 0;font-weight:700;color:var(--vi)}
 
 /* oferta */
 .oferta{background:var(--am);background:linear-gradient(#fff,#F8F5EF)}
@@ -217,7 +218,7 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
     <article class="bn" style="--c:#E6DDCB">
       <div class="cp"><img src="img/3d-banco.webp" width="750" height="900" loading="lazy" alt="Capa das 592 Questões Comentadas"></div>
       <div class="tx"><div class="gr"><b>Para treinar</b></div><h3>592 Questões Comentadas</h3><p class="oq">Você lê no Super Manual e treina aqui. Cada resposta vem explicada, com a fonte oficial.</p>
-      <ul class="tem"><li>26 de SUS na Constituição</li><li>48 da Lei 8.080</li><li>20 da Lei 8.142 e dos Conselhos de Saúde</li><li>24 do Decreto 7.508</li><li>22 de Atenção Básica</li><li>14 da Ebserh</li><li>32 da Lei 7.498</li><li>32 do Código de Ética</li><li>44 de segurança do paciente, esterilização, resíduos e Processo de Enfermagem</li><li>64 de termos de enfermagem</li><li>248 de técnicas, clínica e saúde pública</li><li>18 adaptadas da prova da Ebserh de 2024</li><li>Gabarito rápido no fim</li></ul></div>
+      <ul class="tem"><li>26 de SUS na Constituição</li><li>48 da Lei 8.080</li><li>20 da Lei 8.142 e dos Conselhos de Saúde</li><li>24 do Decreto 7.508</li><li>22 de Atenção Básica</li><li>14 da Ebserh</li><li>32 da Lei 7.498</li><li>32 do Código de Ética</li><li>44 de segurança do paciente, esterilização, resíduos e Processo de Enfermagem</li><li>64 de termos de enfermagem</li><li>248 de técnicas, clínica e saúde pública</li><li>18 adaptadas da prova da Ebserh de 2024</li><li>Gabarito rápido no fim</li></ul><p class="prova">Veio pelo teste grátis de 10 questões? <a data-teste href="../teste/">Faça aqui</a></p></div>
     </article>
     <article class="bn" style="--c:#CFDED6">
       <div class="cp"><img src="img/3d-contas.webp" width="750" height="900" loading="lazy" alt="Capa do Contas do Plantão"></div>
@@ -294,7 +295,7 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
 <footer><div class="w">
   <div class="marca">Enfermagem Full</div>
   <p>Material de estudo independente, sem vínculo com a Ebserh, a FGV ou qualquer banca. Não promete aprovação. Não substitui a leitura da lei, prescrição, bula nem protocolo do serviço.</p>
-  <p>Edições Liberna · <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a> · <a href="https://www.instagram.com/enfermagem.full/" target="_blank" rel="noopener">Instagram</a> · <a href="../">Teste grátis</a></p>
+  <p>Edições Liberna · <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a> · <a href="https://www.instagram.com/enfermagem.full/" target="_blank" rel="noopener">Instagram</a> · <a data-teste href="../teste/">Teste grátis</a></p>
 </div></footer>
 
 <!-- Pop-up de saída (14/12/2026, pedido do dono): uma vez por visita, só quando a pessoa vai sair. Os R$ 19,90 só aparecem aqui. Cupom SUPER1990 (33,6%) na Hotmart. -->
@@ -316,6 +317,7 @@ const origem = (location.search.match(/[?&]o=(ig|zap|dest|seg)\b/) || [])[1] || 
 const conta = k => location.hostname.endsWith('edicoesliberna.com.br') && fetch(`https://abacus.jasoncameron.dev/hit/plantao-de-estudo/${origem}-${k}`, { keepalive: true, mode: 'no-cors' }).catch(() => {});
 conta('venda-pagina');
 document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(a => { const u = new URL(a.href); const pop = a.closest('#saida'); u.searchParams.set('src', origem + (pop ? '-saida' : '')); u.searchParams.set('checkoutMode', '10'); a.href = u; a.addEventListener('click', () => conta(pop ? 'saida-compra' : 'venda-compra')); });
+document.querySelectorAll('[data-teste]').forEach(a => { a.href = '../teste/?o=' + origem; a.addEventListener('click', () => conta('venda-teste')); });  // o teste da bio antiga, citado nos 80 Reels
 document.querySelector('#canal').addEventListener('click', () => conta('venda-canal'));
 
 // Pop-up de saída: abre uma vez por visita e SÓ quando a pessoa vai sair (sem relógio):
