@@ -15,7 +15,7 @@
 <!-- Teste grátis de 10 questões (13/12/2026). Mesma estrutura do teste das receitas (caneta/site/teste). Sem emoji, sem cadastro.
      Cores (pedido do dono, 13/12): azul = confiança/saúde, sem copiar o azul oficial do SUS; laranja SÓ nos botões de ação; verde e vermelho só para acertou/errou, e o verde do WhatsApp só no que leva ao canal.
      Cada questão foi conferida no texto oficial do Planalto em 13/12/2026 (artigo anotado em Q). Questões próprias, não copiadas de banca.
-     Link do canal do WhatsApp: só em CANAL. Cliques: contador "canal" (barra fixa). Tela do resultado: botão da página de venda (banco/), contador "oferta". -->
+     Link do canal do WhatsApp: só em CANAL. Cliques: contador "canal" (barra fixa). Página de venda (banco/): botão na tela do resultado (contador "oferta") e botão de contorno na tela inicial (contador "banco", 13/12). -->
 <style>
 :root{--bg:#F3F7FC;--papel:#FFFFFF;--tinta:#14233B;--v:#0F3D7A;--v2:#1D62B5;--salvia:#E1ECF9;--t:#C2410C;--ouro:#9DB7DA;--li:#D9E3F0;--mu:#56627A;
   --ok:#1F7A4D;--okbg:#E3F3EA;--no:#B3261E;--nobg:#FBE9E7;
@@ -110,7 +110,8 @@ footer{max-width:1080px;margin:0 auto;padding:0 24px 120px;font-size:13px;color:
       <p class="eyebrow">Teste grátis · 3 minutos</p>
       <h1>SUS e legislação: <em>quantas você acerta?</em></h1>
       <p class="mu" style="font-size:18px">10 questões para quem vai fazer concurso de técnico de enfermagem. Você responde e, na hora, vê a explicação com o artigo da lei.</p>
-      <button class="btn" id="comecar">Começar o teste <svg class="i"><use href="#seta"/></svg></button>
+      <div class="botoes"><button class="btn" id="comecar">Começar o teste <svg class="i"><use href="#seta"/></svg></button>
+      <a class="btn linha" data-oferta="banco" href="banco/">Ver o banco de 344 questões</a></div>
       <ul class="passos">
         <li><svg class="i"><use href="#lista"/></svg>10 questões</li>
         <li><svg class="i"><use href="#cadeado"/></svg>Sem cadastro</li>
@@ -138,7 +139,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 24px 120px;font-size:13px;color:
     <div class="aviso">
       <h2>O treino completo já saiu</h2>
       <p>O Banco de Questões Comentadas traz 344 questões como estas, cada uma com o gabarito comentado e a fonte oficial da resposta. Junto vêm 5 bônus: simulador no celular, super manual, dicionário de termos, plano de 30 dias e contas para prova.</p>
-      <a class="btn" id="oferta" href="banco/">Ver o banco de questões <svg class="i"><use href="#seta"/></svg></a>
+      <a class="btn" data-oferta="oferta" href="banco/">Ver o banco de questões <svg class="i"><use href="#seta"/></svg></a>
     </div>
     <button class="btn linha" id="refazer">Refazer o teste</button>
     <p class="rod">Este teste é um treino. Acertar aqui não garante resultado em prova, e cada edital define o que cobra: confira sempre o edital do seu concurso.</p>
@@ -223,7 +224,7 @@ function resultado() {
 $('#comecar').onclick = () => { r = []; i = 0; pergunta(); conta('inicio'); };
 $('#refazer').onclick = () => { r = []; i = 0; pergunta(); };
 document.querySelectorAll('[data-canal]').forEach(a => { a.href = CANAL; a.onclick = () => conta(a.dataset.canal); });
-$('#oferta').href = 'banco/?o=' + origem; $('#oferta').onclick = () => conta('oferta');  // a origem segue para a página de venda
+document.querySelectorAll('[data-oferta]').forEach(a => { a.href = 'banco/?o=' + origem; a.onclick = () => conta(a.dataset.oferta); });  // a origem segue para a página de venda
 conta('pagina');
 // conferência: 10 questões, 4 respostas diferentes cada, fonte conhecida e comentário
 console.assert(Q.length === 10 && Q.every(q => F[q[0]] && q[1] && q[4].length === 4 && new Set(q[4]).size === 4 && q[5]), 'dados do teste');
