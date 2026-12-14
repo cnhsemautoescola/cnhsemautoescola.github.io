@@ -400,9 +400,9 @@ details p{margin:14px 0 0;color:var(--mu);max-width:660px}
   <img src="img/capa.jpg" alt="Capa do livro Prato Pequeno, Proteína Primeiro" loading="lazy">
   <p class="eyebrow">Antes de você sair</p>
   <h2 id="saida-t">Leve o livro com <em>desconto</em></h2>
-  <p class="saida-preco"><s>R$ 19,90</s> <b>R$ 14,99</b></p>
+  <p class="saida-preco"><s>R$ 19,90</s> <b>R$ 9,97</b></p>
   <p class="saida-txt">40 receitas com a proteína calculada + 2 guias de bônus. Garantia de 7 dias.</p>
-  <a class="btn" href="https://pay.hotmart.com/W108910520I?offDiscount=PRATO1499">Quero por R$ 14,99 <svg class="i"><use href="#seta"/></svg></a>
+  <a class="btn" href="https://pay.hotmart.com/W108910520I?offDiscount=PRATO997">Quero por R$ 9,97 <svg class="i"><use href="#seta"/></svg></a>
   <p class="saida-txt">O desconto já vai aplicado no pagamento.</p>
   <button class="saida-nao" data-fecha>Não, obrigado</button>
 </dialog>
@@ -555,7 +555,7 @@ $('#zoom').onclick = () => $('#zoom').close();
 // mouse saindo por cima (computador), botão voltar ou rolagem rápida para cima com o dedo (celular),
 // volta ao site depois de 2 s fora e volta do checkout sem comprar. Depois de aberto, todo botão de compra leva o cupom.
 // Fechar o navegador ou o X do Instagram não dá para perceber antes.
-const CUPOM_SAIDA = 'PRATO1499', saida = $('#saida'), PAGAR = 'a[href*="pay.hotmart.com"]';
+const CUPOM_SAIDA = 'PRATO997', saida = $('#saida'), PAGAR = 'a[href*="pay.hotmart.com"]';
 const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage[k]; } catch (e) {} };
 const comCupom = () => document.querySelectorAll(PAGAR).forEach(a => {
   if (!a.href.includes('offDiscount=')) a.href += (a.href.includes('?') ? '&' : '?') + 'offDiscount=' + CUPOM_SAIDA; });
