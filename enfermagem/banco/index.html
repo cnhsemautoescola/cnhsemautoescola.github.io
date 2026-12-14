@@ -171,6 +171,10 @@ dialog img{border-radius:8px;max-height:90vh;width:auto;max-width:92vw;cursor:zo
 .pilha i.gr{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .pilha i.gr b{display:inline-block;font:700 15px var(--sans);color:#fff;background:var(--v2);padding:6px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
 .pilha i.gr small{font-size:12.5px;color:var(--mu)}
+.zero-sub s{color:var(--mu);font-weight:500;margin-right:4px}.pilha i.gr s{font-size:13.5px}
+.soma{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 6px;padding:12px 16px;background:var(--salvia);border-radius:14px;font:600 15px var(--sans);color:var(--v)}
+.soma s{font:600 21px var(--sans);color:var(--mu);white-space:nowrap}
+.soma-nota{font-size:13px;line-height:1.4;color:var(--mu);margin:0 0 20px}
 .hoje{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--v2);margin:0 0 6px}
 .preco{display:flex;align-items:baseline;gap:8px;font:400 76px/1 var(--serif);color:var(--v);margin:0}.preco small{font:500 22px var(--sans);color:var(--mu)}
 .pg{font-size:14px;color:var(--mu);margin:8px 0 22px}
@@ -335,7 +339,7 @@ details p{margin:14px 0 0;color:var(--mu);max-width:660px}
     <article class="bonus larga rev">
       <div class="bimg"><img data-z src="img/simulador-telas.jpg" width="900" height="799" loading="lazy" alt="Telas do Simulador no Celular com o simulado e a correção comentada"></div>
       <div>
-        <div class="bt"><span class="zero">Grátis</span><span class="zero-sub">R$ 0,00 · você não paga nada</span></div>
+        <div class="bt"><span class="zero">Grátis</span><span class="zero-sub"><s>R$ 9,90</s> R$ 0,00 · você não paga nada</span></div>
         <h3>Simulador no Celular</h3>
         <p>As 344 questões numa página que abre no navegador, sem instalar nada. Simulado de 30 questões com cronômetro e correção comentada, treino por parte e “revisar meus erros”.</p>
         <p class="tira">O progresso fica só no seu aparelho.</p>
@@ -343,13 +347,13 @@ details p{margin:14px 0 0;color:var(--mu);max-width:660px}
     </article>
     <article class="bonus rev">
       <div class="bimg"><img data-z src="img/capa-manual.jpg" width="600" height="850" loading="lazy" alt="Capa do Super Manual de Estudos"><img data-z src="img/manual-ponto.jpg" width="900" height="1274" loading="lazy" alt="Página do Super Manual com um ponto explicado"></div>
-      <div class="bt"><span class="zero">Grátis</span><span class="zero-sub">R$ 0,00 · você não paga nada</span></div>
+      <div class="bt"><span class="zero">Grátis</span><span class="zero-sub"><s>R$ 14,90</s> R$ 0,00 · você não paga nada</span></div>
       <h3>Super Manual de Estudos</h3>
       <p>343 páginas em 12 capítulos, com 692 pontos explicados e 39 quadros. Cada ponto traz o texto oficial da norma e o artigo citado.</p>
     </article>
     <article class="bonus rev" style="--d:.08s">
       <div class="bimg"><img data-z src="img/capa-dicionario.jpg" width="600" height="850" loading="lazy" alt="Capa do Dicionário de Termos de Enfermagem"><img data-z src="img/dicionario-termos.jpg" width="900" height="1274" loading="lazy" alt="Página do Dicionário com termos e a fonte do DeCS"></div>
-      <div class="bt"><span class="zero">Grátis</span><span class="zero-sub">R$ 0,00 · você não paga nada</span></div>
+      <div class="bt"><span class="zero">Grátis</span><span class="zero-sub"><s>R$ 9,90</s> R$ 0,00 · você não paga nada</span></div>
       <h3>Dicionário de Termos de Enfermagem</h3>
       <p>410 termos em 106 páginas, cada um com a fonte do DeCS/BVS. Tem também o índice alfabético, com a página de cada termo.</p>
     </article>
@@ -361,7 +365,7 @@ details p{margin:14px 0 0;color:var(--mu);max-width:660px}
     </article>
     <article class="bonus rev" style="--d:.14s">
       <div class="bimg"><img data-z src="img/capa-contas.jpg" width="600" height="850" loading="lazy" alt="Capa das Contas do Plantão"><img data-z src="img/contas-formula.jpg" width="900" height="1274" loading="lazy" alt="Página das Contas do Plantão com a fórmula e a fonte"></div>
-      <div class="bt"><span class="zero">Grátis</span><span class="zero-sub">R$ 0,00 · você não paga nada</span></div>
+      <div class="bt"><span class="zero">Grátis</span><span class="zero-sub"><s>R$ 14,90</s> R$ 0,00 · você não paga nada</span></div>
       <h3>Contas do Plantão</h3>
       <p>Cálculo de medicação e gotejamento para a prova: 226 contas resolvidas passo a passo, com a fórmula, a fonte e o erro mais comum de cada tipo, e um simulado de 30 questões.</p>
       <p class="tira">Treino de prova: não substitui prescrição, bula nem protocolo.</p>
@@ -383,6 +387,10 @@ details p{margin:14px 0 0;color:var(--mu);max-width:660px}
   </div>
 </div></section>
 
+<!-- Preço riscado = preço VERDADEIRO de cada item à venda sozinho na Hotmart (conferido em 13/12/2026).
+     Banco 9250814 R$ 19,90 + Simulador 9251308 R$ 9,90 + Super Manual 9251236 R$ 14,90 + Dicionário 9251336 R$ 9,90
+     + Contas do Plantão 9251281 R$ 14,90 = R$ 69,50. O Plano de 30 Dias não é vendido à parte: fica sem valor riscado.
+     Mudou o preço de um avulso ou ele saiu do ar: refazer a soma aqui, na pilha e na vitrine dos bônus no mesmo dia. -->
 <section class="sec tom" id="comprar"><div class="wrap">
   <div class="centro"><p class="eyebrow rev">Comece hoje</p><h2 class="rev">Comece hoje <em>pelo banco de questões.</em></h2></div>
   <div class="oferta rev">
@@ -401,12 +409,14 @@ details p{margin:14px 0 0;color:var(--mu);max-width:660px}
       <p class="eyebrow" style="margin:0">Tudo o que você recebe</p>
       <ul class="pilha">
         <li><img src="img/capa.jpg" width="900" height="1274" alt="Capa do Banco de Questões Comentadas" loading="lazy" data-z><div><b>Banco de Questões Comentadas</b><span>344 questões comentadas, com a fonte oficial de cada resposta</span></div><i>R$ 19,90</i></li>
-        <li><img src="img/simulador-telas.jpg" width="900" height="799" alt="Telas do Simulador no Celular" loading="lazy" data-z><div><em>Bônus 1</em><b>Simulador no Celular</b><span>As 344 questões numa página do navegador, com simulado de 30 questões</span></div><i class="gr"><b>Grátis</b><small>R$ 0,00</small></i></li>
-        <li><img src="img/capa-manual.jpg" width="600" height="850" alt="Capa do Super Manual de Estudos" loading="lazy" data-z><div><em>Bônus 2</em><b>Super Manual de Estudos</b><span>343 páginas, 12 capítulos, cada ponto com o artigo citado</span></div><i class="gr"><b>Grátis</b><small>R$ 0,00</small></i></li>
-        <li><img src="img/capa-dicionario.jpg" width="600" height="850" alt="Capa do Dicionário de Termos de Enfermagem" loading="lazy" data-z><div><em>Bônus 3</em><b>Dicionário de Termos de Enfermagem</b><span>410 termos, cada um com a fonte do DeCS/BVS</span></div><i class="gr"><b>Grátis</b><small>R$ 0,00</small></i></li>
+        <li><img src="img/simulador-telas.jpg" width="900" height="799" alt="Telas do Simulador no Celular" loading="lazy" data-z><div><em>Bônus 1</em><b>Simulador no Celular</b><span>As 344 questões numa página do navegador, com simulado de 30 questões</span></div><i class="gr"><b>Grátis</b><small><s>R$ 9,90</s></small></i></li>
+        <li><img src="img/capa-manual.jpg" width="600" height="850" alt="Capa do Super Manual de Estudos" loading="lazy" data-z><div><em>Bônus 2</em><b>Super Manual de Estudos</b><span>343 páginas, 12 capítulos, cada ponto com o artigo citado</span></div><i class="gr"><b>Grátis</b><small><s>R$ 14,90</s></small></i></li>
+        <li><img src="img/capa-dicionario.jpg" width="600" height="850" alt="Capa do Dicionário de Termos de Enfermagem" loading="lazy" data-z><div><em>Bônus 3</em><b>Dicionário de Termos de Enfermagem</b><span>410 termos, cada um com a fonte do DeCS/BVS</span></div><i class="gr"><b>Grátis</b><small><s>R$ 9,90</s></small></i></li>
         <li><img src="img/capa-plano.jpg" width="600" height="850" alt="Capa do Plano de Estudo de 30 Dias" loading="lazy" data-z><div><em>Bônus 4</em><b>Plano de Estudo de 30 Dias</b><span>O que ler, quais questões fazer e quais termos revisar, dia a dia</span></div><i class="gr"><b>Grátis</b><small>R$ 0,00</small></i></li>
-        <li><img src="img/capa-contas.jpg" width="600" height="850" alt="Capa das Contas do Plantão" loading="lazy" data-z><div><em>Bônus 5</em><b>Contas do Plantão</b><span>226 contas passo a passo para a prova, com simulado de 30 questões</span></div><i class="gr"><b>Grátis</b><small>R$ 0,00</small></i></li>
+        <li><img src="img/capa-contas.jpg" width="600" height="850" alt="Capa das Contas do Plantão" loading="lazy" data-z><div><em>Bônus 5</em><b>Contas do Plantão</b><span>226 contas passo a passo para a prova, com simulado de 30 questões</span></div><i class="gr"><b>Grátis</b><small><s>R$ 14,90</s></small></i></li>
       </ul>
+      <div class="soma"><span>Tudo comprado separado</span><s>R$ 69,50</s></div>
+      <p class="soma-nota">Soma do banco e dos 4 bônus que também são vendidos à parte. O Plano de 30 Dias só vem aqui.</p>
       <p class="hoje">Você leva tudo por</p>
       <p class="preco"><small>R$</small>19,90</p>
       <p class="pg">Pagamento único. O acesso chega no seu e-mail assim que o pagamento é aprovado.</p>
