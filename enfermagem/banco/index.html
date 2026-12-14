@@ -146,6 +146,18 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
   .qd,.caps,.tem,.conta{grid-template-columns:1fr}.caps li{padding:14px 0}.bn{grid-template-columns:1fr;border-radius:24px}.bn .cp{padding:8px 12%}
   .kit{overflow:hidden;padding:14px 0 0}.kit img{width:120%;max-width:none;margin-left:-8%}.gar>b{width:86px;height:86px;font-size:42px}.gar small{font-size:12px}
 }
+/* pop-up de saída */
+.saida{width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;border:0;padding:26px 24px 14px;border-radius:26px;background:var(--cl);color:var(--ink);text-align:center;box-shadow:0 40px 90px -30px rgba(32,21,25,.8)}
+.saida::backdrop{background:rgba(32,21,25,.72)}
+.saida:focus{outline:0}.saida[open]{animation:sobe .3s ease}
+@keyframes sobe{from{transform:translateY(24px);opacity:0}}
+.saida img{width:150px;margin:-6px auto 4px}
+.saida .antes{font-weight:700;font-size:16px;color:var(--vi)}.saida h2{font-size:29px;margin-top:6px}
+.saida-preco{margin:14px 0 8px;white-space:nowrap}.saida-preco s{color:var(--mu);font-size:19px;margin-right:10px}.saida-preco b{font:800 54px/1 var(--t);letter-spacing:-.05em;color:var(--vi)}
+.saida-txt{text-wrap:balance;font-size:15.5px;line-height:1.4;color:var(--mu);margin-bottom:16px}.saida .btn+.saida-txt{margin:18px 0 0;font-size:14px}
+.saida button{border:0;background:none;color:var(--mu);cursor:pointer}
+.saida .sx{position:absolute;right:6px;top:6px;width:44px;height:44px;font-size:28px;line-height:1}
+.saida-nao{padding:14px 20px;font-size:15px;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -233,7 +245,7 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
 <!-- 14/12/2026: sem bônus "Grátis" nem soma riscada (parecia falso, pedido do dono). Preço explicado em .pq.
      Versão com a pilha de valor: site-antes-de-tirar-o-jogo-2026-12-14/banco-index-no-ar-14-12-tarde.html. Avulsos na Hotmart: 9251236, 9251281, 9251308, 9251336. -->
 <section class="oferta" id="comprar"><div class="w">
-  <h2>As seis partes, em&nbsp;um&nbsp;pagamento&nbsp;só.</h2>
+  <h2>As seis partes, em um pagamento&nbsp;só.</h2>
   <div class="caixa">
     <div class="kit"><img src="img/3d-kit.webp" width="2100" height="720" loading="lazy" alt="As seis partes: Super Manual de Estudos, Dicionário, Questões, Contas, Simulador e Plano de 30 Dias"></div>
     <div class="conta"><div>
@@ -285,14 +297,60 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
   <p>Edições Liberna · <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a> · <a href="https://www.instagram.com/enfermagem.full/" target="_blank" rel="noopener">Instagram</a> · <a href="../">Teste grátis</a></p>
 </div></footer>
 
+<!-- Pop-up de saída (14/12/2026, pedido do dono): uma vez por visita, só quando a pessoa vai sair. Os R$ 19,90 só aparecem aqui. Cupom SUPER1990 (33,6%) na Hotmart. -->
+<dialog class="saida" id="saida" tabindex="-1" aria-labelledby="saida-t">
+  <button class="sx" aria-label="Fechar" data-fecha>&times;</button>
+  <img src="img/3d-manual.webp" alt="Super Manual de Estudos de Enfermagem" loading="lazy">
+  <p class="antes">Antes de você sair</p>
+  <h2 id="saida-t">Leve o Super Manual com desconto</h2>
+  <p class="saida-preco"><s>R$ 29,97</s> <b>R$ 19,90</b></p>
+  <p class="saida-txt">O material completo: 343 páginas, 344 questões comentadas e tudo o que vem junto. Garantia de 7 dias.</p>
+  <a class="btn" href="https://pay.hotmart.com/C108949413W?offDiscount=SUPER1990">Quero por R$ 19,90</a>
+  <p class="saida-txt">O desconto já vai aplicado no pagamento.</p>
+  <button class="saida-nao" data-fecha>Não, obrigado</button>
+</dialog>
+
 <script>
 // Contador anônimo (só conta no site publicado). A origem vai junto para a Hotmart; checkoutMode=10 abre o checkout com os banners (builder 2000692).
-const origem = (location.search.match(/[?&]o=(ig|zap|dest)\b/) || [])[1] || (/instagram/i.test(document.referrer) ? 'ig' : 'org');  // dest = link dos destaques
+const origem = (location.search.match(/[?&]o=(ig|zap|dest|seg)\b/) || [])[1] || (/instagram/i.test(document.referrer) ? 'ig' : 'org');  // dest = link dos destaques, seg = mensagem do ManyChat ao novo seguidor
 const conta = k => location.hostname.endsWith('edicoesliberna.com.br') && fetch(`https://abacus.jasoncameron.dev/hit/plantao-de-estudo/${origem}-${k}`, { keepalive: true, mode: 'no-cors' }).catch(() => {});
 conta('venda-pagina');
-document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(a => { const u = new URL(a.href); u.searchParams.set('src', origem); u.searchParams.set('checkoutMode', '10'); a.href = u; a.addEventListener('click', () => conta('venda-compra')); });
+document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(a => { const u = new URL(a.href); const pop = a.closest('#saida'); u.searchParams.set('src', origem + (pop ? '-saida' : '')); u.searchParams.set('checkoutMode', '10'); a.href = u; a.addEventListener('click', () => conta(pop ? 'saida-compra' : 'venda-compra')); });
 document.querySelector('#canal').addEventListener('click', () => conta('venda-canal'));
 
+// Pop-up de saída: abre uma vez por visita e SÓ quando a pessoa vai sair (sem relógio):
+// mouse saindo por cima (computador), botão voltar ou rolagem rápida para cima com o dedo (celular),
+// volta ao site depois de 2 s fora e volta do checkout sem comprar. Depois de aberto, todo botão de compra leva o cupom.
+// Fechar o navegador ou o X do Instagram não dá para perceber antes.
+const CUPOM_SAIDA = 'SUPER1990', saida = document.querySelector('#saida'), PAGAR = 'a[href*="pay.hotmart.com"]';
+const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage[k]; } catch (e) {} };
+const comCupom = () => document.querySelectorAll(PAGAR).forEach(a => {
+  if (!a.href.includes('offDiscount=')) a.href += (a.href.includes('?') ? '&' : '?') + 'offDiscount=' + CUPOM_SAIDA; });
+let ofertou = memo('saida');
+if (ofertou) comCupom();
+const abreSaida = () => { if (ofertou) return; ofertou = memo('saida', 1) || 1; comCupom(); saida.showModal(); saida.focus(); conta('saida-viu'); };
+saida.onclick = e => { if (e.target === saida || 'fecha' in e.target.dataset) saida.close(); };
+// O "voltar" só pode ser percebido depois de um toque na página. Quem veio de anúncio fica de fora:
+// a Meta proíbe página de anúncio que atrapalha o botão voltar.
+const anuncio = /utm_source=meta|src=ad-|fbclid=/.test(location.search);
+document.addEventListener('click', e => {
+  if (e.target.closest(PAGAR)) memo('foi-comprar', 1);
+  if (!ofertou && !history.state && !anuncio) { history.replaceState('base', ''); history.pushState('dentro', ''); }
+}, true);
+addEventListener('popstate', e => { if (e.state === 'base') abreSaida(); });
+addEventListener('pageshow', () => { if (memo('foi-comprar')) abreSaida(); });
+document.documentElement.addEventListener('mouseleave', e => { if (e.clientY <= 0) abreSaida(); });
+let saiu = 0, dedo = 0, marcaY = 0, marcaT = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) saiu = Date.now();
+  else if (saiu && Date.now() - saiu > 2000) abreSaida();
+});
+addEventListener('touchmove', () => dedo = Date.now(), { passive: true });  // sem dedo = rolagem de link interno, não conta
+addEventListener('scroll', () => {
+  const t = Date.now();
+  if (t - marcaT > 400) { marcaT = t; marcaY = scrollY; }
+  else if (marcaY - scrollY > 500 && t - dedo < 1000) abreSaida();
+}, { passive: true });
 </script>
 </body>
 </html>
