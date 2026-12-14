@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#EFEAE1">
-<title>Super Manual de Estudos: SUS e legislação para enfermagem | Enfermagem Full</title>
+<title>Material para concurso de enfermagem: Super Manual de SUS e legislação | Enfermagem Full</title>
 <meta name="description" content="343 páginas com o SUS e a legislação da enfermagem explicados artigo por artigo, com o texto oficial e a fonte. Para concurso de técnico e de enfermeiro. R$ 29,90, com 5 bônus grátis e 7 dias de garantia.">
-<meta property="og:title" content="A banca troca uma palavra. Você perde a questão.">
-<meta property="og:description" content="Super Manual de Estudos: a lei explicada artigo por artigo, em 343 páginas.">
+<meta property="og:title" content="Seu material para o concurso de enfermagem">
+<meta property="og:description" content="Super Manual de SUS e legislação, 344 questões comentadas, simulador e plano de 30 dias. Para técnico e enfermeiro.">
 <meta property="og:image" content="https://edicoesliberna.com.br/enfermagem/banco/img/super-manual.jpg">
 <meta property="og:url" content="https://edicoesliberna.com.br/enfermagem/banco/">
 <link rel="canonical" href="https://edicoesliberna.com.br/enfermagem/banco/">
@@ -36,29 +36,25 @@ section{padding:clamp(72px,9vw,128px) 0}
 /* topo: manchete + palco (o vídeo entra aqui) */
 .topo{padding:26px 0 0;background:var(--pa)}
 .marca{font:800 21px var(--t);letter-spacing:-.03em}
-.topo h1{font-size:clamp(43px,7.1vw,94px);margin:clamp(22px,3vw,34px) 0 0}
+.topo h1{font-size:clamp(41px,7.1vw,94px);margin:18px 0 0}
 .topo h1 span{display:block}
 .topo .mt{--c:var(--am);display:inline;animation:risca .7s .35s cubic-bezier(.6,0,.2,1) both}
 @keyframes risca{from{background-size:0 .78em}}
-.topo .sub{color:var(--ink);margin-top:16px;max-width:none}
-.palco{position:relative;margin-top:clamp(24px,3vw,34px);height:clamp(380px,42vw,500px);background:radial-gradient(circle at 24% 46%,rgba(255,206,180,.6),transparent 38%),radial-gradient(circle at 62% 30%,#98254C,#6E1030 45%,#460A1F);border-radius:30px 30px 0 0;overflow:hidden}
-.palco .gente{position:absolute;right:1%;bottom:0;height:94%;width:auto;max-width:none;filter:drop-shadow(0 18px 34px rgba(0,0,0,.35))}
-.palco .p3{position:absolute;height:102%;width:auto;max-width:none;bottom:-8%}.palco .p3.f{left:3%}.palco .p3.t{left:25%;height:88%;bottom:0}
+.topo .sub{color:var(--ink);margin-top:20px;max-width:46em;text-wrap:pretty}
+.para{display:inline-block;background:var(--vi);color:#fff;font-weight:700;font-size:17px;line-height:1;padding:11px 18px;border-radius:999px;margin-top:clamp(24px,3vw,36px)}
+.palco{position:relative;margin-top:clamp(24px,3vw,34px);height:clamp(380px,42vw,500px);background:#CFE3EC;border-radius:30px 30px 0 0;overflow:hidden}
+.palco .gente{position:absolute;left:0;bottom:-9%;width:100%;max-width:none}
+.palco .p3{position:absolute;height:106%;width:auto;max-width:none;left:4%;bottom:-8%}
 
-/* jogo: ache a palavra trocada */
-.jogo{background:#fff}
-.folha{background:var(--cl);border:1.5px solid #E4DCCE;border-radius:28px;padding:clamp(26px,5vw,60px);margin-top:clamp(28px,4vw,48px)}
-.frase{font:700 clamp(27px,4.4vw,54px)/1.22 var(--t);letter-spacing:-.025em;min-height:2.44em}
-.pal{background:none;border:0;padding:0 .06em;margin:0 -.06em;cursor:pointer;border-radius:.18em;letter-spacing:inherit;transition:background .15s}
-.pal:not(:disabled):hover{background:var(--am)}
-.pal:disabled{cursor:default}
-.pal.n{color:#978A8D;animation:treme .3s}
-@keyframes treme{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.pal.x{color:var(--no);text-decoration:line-through;text-decoration-thickness:.09em}
-.certa{--c:var(--am);animation:risca .5s cubic-bezier(.6,0,.2,1) both}
-.pe{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;margin-top:28px;min-height:56px}
-.pe p{font-size:18px;color:var(--mu);flex:1 1 300px}.pe b{color:var(--ink)}
-.prox{border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;padding:16px 28px;cursor:pointer}
+/* como estuda: três passos */
+.passos{background:#fff}
+.passos ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:clamp(28px,4vw,48px)}
+.passos li{background:var(--cl);border:1.5px solid #E4DCCE;border-radius:26px;padding:8px 28px 30px}
+.passos li img{width:72%;margin:0 auto}
+.passos h3{font-size:clamp(27px,2.8vw,34px);margin-top:6px}.passos li p{margin-top:10px}
+.peso{display:flex;align-items:center;gap:14px 30px;margin-top:22px;background:var(--am);border-radius:26px;padding:26px 32px}
+.peso b{font:800 clamp(50px,6vw,78px)/.9 var(--t);letter-spacing:-.04em;white-space:nowrap}.peso p{font-size:clamp(18px,1.9vw,21px);line-height:1.4;max-width:34em}
+@media(max-width:860px){.passos ol{grid-template-columns:1fr}.passos li{display:grid;grid-template-columns:34% 1fr;gap:0 16px;align-items:center;padding:14px 20px 18px 8px}.passos li img{width:100%}.passos h3{margin-top:0}.peso{flex-direction:column;align-items:flex-start;padding:24px}}
 
 /* Super Manual */
 .banco{background:radial-gradient(circle at 22% 22%,#8A1C42,#6E1030 42%,#560C25);color:#fff}.banco .sub{color:#F3DDE4}
@@ -107,11 +103,15 @@ section{padding:clamp(72px,9vw,128px) 0}
 .preco small{font-size:.32em;letter-spacing:-.02em;vertical-align:.95em;margin-right:.12em}
 .btn{display:flex;align-items:center;justify-content:center;background:var(--ok);color:#fff;text-decoration:none;font:700 clamp(19px,2vw,22px)/1.15 var(--s);text-align:center;padding:23px 28px;border-radius:20px;box-shadow:0 7px 0 #0B4D24;transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translateY(2px);box-shadow:0 5px 0 #0B4D24}.btn:active{transform:translateY(7px);box-shadow:none}
-.seg{margin-top:24px;font-size:16px;color:var(--mu);line-height:1.4}.seg b{color:var(--ink)}
 
 .gar{display:flex;align-items:center;gap:clamp(20px,3vw,34px);max-width:780px;margin:34px auto 0;background:#fff;border:1.5px solid #E4DCCE;border-radius:24px;padding:26px clamp(20px,3vw,36px)}
 .gar>b{flex:none;width:118px;height:118px;border-radius:50%;background:var(--ok);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 58px/.9 var(--t)}.gar small{font:700 15px/1 var(--s);letter-spacing:.08em;margin-top:6px}
 .gar h3{font-size:clamp(25px,3vw,34px)}.gar p{margin-top:8px}.gar strong{color:var(--ok)}
+
+/* amostra e ficha */
+.ler{display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px;margin-top:40px}.ler p{font-size:17px;color:#F3DDE4}
+.ler a{display:inline-flex;align-items:center;gap:12px;background:var(--am);color:var(--ink);font-weight:700;font-size:19px;text-decoration:none;border-radius:16px;padding:17px 26px}
+.ler svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 
 /* dúvidas */
 .duv{background:var(--pa)}
@@ -123,13 +123,28 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:32px;line-height:.6;font-weight:500}details[open] summary::after{content:"\2013"}
 details p{padding:0 0 24px;max-width:38em}
 .fim{margin:54px auto 0;max-width:460px}
+.zap{background:radial-gradient(circle at 12% 0,#0B8272,#075E54 60%);color:#fff;padding:clamp(48px,6vw,76px) 0}
+.zap .w{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px clamp(24px,4vw,48px)}
+.zap svg{display:block;fill:currentColor}
+.zap .bola{position:relative;width:112px;height:112px;border-radius:50%;background:#25D366;display:grid;place-items:center}.zap .bola svg{width:66px;height:66px}
+.zap .bola::before,.zap .bola::after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid #25D366;animation:onda 2.2s ease-out infinite}.zap .bola::after{animation-delay:1.1s}
+@keyframes onda{from{transform:scale(1);opacity:.85}to{transform:scale(1.55);opacity:0}}
+.zap h2{font-size:clamp(32px,4.2vw,52px)}.zap p{margin-top:12px;font-size:clamp(18px,1.9vw,21px);color:#DDF5EE}
+.zap a{display:flex;align-items:center;justify-content:center;gap:12px;background:#25D366;color:#06302A;border-radius:20px;font-weight:700;font-size:21px;line-height:1.1;text-decoration:none;padding:22px 30px;box-shadow:0 7px 0 #04382F;animation:bate 1.8s ease-in-out infinite}.zap a svg{width:28px;height:28px;flex:none}
+.zap a:focus-visible{outline-color:#fff}
+@keyframes bate{0%,60%,100%{transform:scale(1)}75%{transform:scale(1.05)}}
+@media(max-width:860px){.zap .w{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px}.zap a{width:100%}}
+/* sinais de confiança */
+.conta .selos{list-style:none;padding:0;margin-top:22px;display:grid;gap:11px;font-size:16px;font-weight:600}.conta .selos li{display:flex;gap:11px;align-items:center;justify-content:flex-start;padding:0;border:0}
+.selos svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fala{margin-top:30px;font-size:clamp(18px,1.9vw,20px)}.fala a{font-weight:700}
 footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer p{margin-top:12px;max-width:52em}footer .marca{color:#fff}
 
 @media(max-width:860px){
   .palco{height:clamp(330px,92vw,470px);border-radius:24px 24px 0 0}
-  .palco .gente{height:97%;right:-21%}.palco .p3.f{height:74%;left:-3%;bottom:-6%}.palco .p3.t{display:none}
+  .palco .gente{width:auto;height:116%;left:-50%;bottom:-12%}.palco .p3{height:72%;left:-7%;bottom:-7%}
   .dois{grid-template-columns:1fr}.livro{margin:-6% 0 0}
-  .frase{min-height:3.66em}.qd,.caps,.tem,.conta{grid-template-columns:1fr}.caps li{padding:14px 0}.bn{grid-template-columns:1fr;border-radius:24px}.bn .cp{padding:8px 12%}
+  .qd,.caps,.tem,.conta{grid-template-columns:1fr}.caps li{padding:14px 0}.bn{grid-template-columns:1fr;border-radius:24px}.bn .cp{padding:8px 12%}
   .kit{overflow:hidden;padding:14px 0 0}.kit img{width:120%;max-width:none;margin-left:-8%}.gar>b{width:86px;height:86px;font-size:42px}.gar small{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -139,23 +154,25 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
 
 <header class="topo"><div class="w">
   <div class="marca">Enfermagem Full</div>
-  <h1><span>A banca troca <i class="mt" style="font-style:normal">uma palavra.</i></span><span>Você perde a questão.</span></h1>
-  <p class="sub">O Super Manual mostra a lei artigo por artigo, com a palavra certa.</p>
+  <p class="para">Para técnico e enfermeiro</p>
+  <h1><span>Seu material para o</span><span><i class="mt" style="font-style:normal">concurso de enfermagem</i></span></h1>
+  <p class="sub">O <b>Super Manual de Estudos</b> explica o SUS e a legislação da prova, artigo por artigo. Junto vêm 344 questões comentadas, simulador no celular e plano de 30 dias. Você recebe no e-mail.</p>
   <!-- VÍDEO DE VENDAS: quando ficar pronto, trocar o .palco pelo vídeo (modelo: caneta/site/index.html, .vsl-box). Sem botão e sem preço embaixo. -->
   <div class="palco">
-    <img class="p3 t" src="img/3d-banco.webp" alt="" aria-hidden="true">
-    <img class="gente" src="img/enfermeira.webp" width="592" height="712" alt="Profissional de enfermagem de uniforme azul e estetoscópio, sorrindo" fetchpriority="high">
-    <img class="p3 f" src="img/3d-manual.webp" alt="Super Manual de Estudos">
+    <img class="gente" src="img/topo.webp" width="2320" height="1350" alt="Profissional de enfermagem com estetoscópio no corredor de um hospital" fetchpriority="high">
+    <img class="p3" src="img/3d-manual.webp" alt="Super Manual de Estudos">
   </div>
 </div></header>
 
-<section class="jogo"><div class="w">
-  <h2>Qual palavra foi trocada?</h2>
-  <p class="sub">Toque na palavra que não está na lei.</p>
-  <div class="folha">
-    <div class="frase" id="frase"></div>
-    <div class="pe"><p id="diz" aria-live="polite"></p><button class="prox" id="prox" type="button" hidden>Próxima frase</button></div>
-  </div>
+<section class="passos"><div class="w">
+  <h2>Como você vai estudar</h2>
+  <ol>
+    <li><img src="img/3d-manual.webp" width="750" height="900" loading="lazy" alt=""><div><h3>1. Entenda a lei</h3><p>No Super Manual, cada artigo vem explicado em palavras simples.</p></div></li>
+    <li><img src="img/3d-banco.webp" width="750" height="900" loading="lazy" alt=""><div><h3>2. Treine</h3><p>São 344 questões comentadas, no PDF e no simulador do celular.</p></div></li>
+    <li><img src="img/3d-plano.webp" width="750" height="900" loading="lazy" alt=""><div><h3>3. Siga o plano</h3><p>Em 30 dias, você sabe o que ler, treinar e revisar a cada dia.</p></div></li>
+  </ol>
+  <!-- Contado no caderno da prova (instagram/provas/ebserh-2024-tecnico-enfermagem-tipo1.pdf): questões 11 a 30, de 60 -->
+  <div class="peso"><b>20 de 60</b><p>questões da prova da Ebserh para técnico de enfermagem (edital nº 03/2024) foram de legislação e saúde pública. <strong>É essa parte que você estuda aqui.</strong></p></div>
 </div></section>
 
 <section class="banco"><div class="w">
@@ -179,6 +196,7 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
   </div>
   <h3 class="tc">Os 12 capítulos</h3>
   <ol class="caps"><li><b>1</b><span>O SUS na Constituição<small>Constituição, arts. 194 a 200</small></span></li><li><b>2</b><span>Lei Orgânica da Saúde<small>Lei 8.080/1990</small></span></li><li><b>3</b><span>Participação da comunidade<small>Lei 8.142/1990 e Resolução CNS 453</small></span></li><li><b>4</b><span>Organização do SUS<small>Decreto 7.508/2011</small></span></li><li><b>5</b><span>Atenção Básica<small>Portaria MS 2.436/2017</small></span></li><li><b>6</b><span>Ebserh<small>Lei 12.550/2011</small></span></li><li><b>7</b><span>Exercício profissional<small>Lei 7.498/1986 e Decreto 94.406</small></span></li><li><b>8</b><span>Código de Ética<small>Resolução Cofen 564/2017</small></span></li><li><b>9</b><span>Processo de Enfermagem<small>Resolução Cofen 736/2024</small></span></li><li><b>10</b><span>Segurança do paciente<small>Portaria 529 e RDC 36/2013</small></span></li><li><b>11</b><span>Limpeza e esterilização de materiais<small>RDC Anvisa 15/2012</small></span></li><li><b>12</b><span>Resíduos de saúde<small>RDC Anvisa 222/2018</small></span></li></ol>
+  <div class="ler"><a href="super-manual-algumas-paginas.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.600 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/></svg>Leia algumas páginas</a><p>Livro digital em PDF · 343 páginas · dezembro de 2026 · Edições Liberna</p></div>
 </div></section>
 
 <section class="bonus"><div class="w">
@@ -233,7 +251,11 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
       </div><div>
       <div class="preco"><small>R$</small>29,90</div>
       <a class="btn" href="https://pay.hotmart.com/C108949413W">Quero o Super Manual</a>
-      <p class="seg">Pix ou cartão. Chega no seu e-mail.</p>
+      <ul class="selos">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro pela Hotmart</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pix ou cartão</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Chega no seu e-mail</li>
+      </ul>
     </div></div>
   </div>
   <div class="gar"><b>7<small>DIAS</small></b><div><h3>Garantia de 7 dias</h3><p>Não gostou? Peça o reembolso pela Hotmart em até 7 dias e receba <strong>100% do valor de volta</strong>.</p></div></div>
@@ -248,49 +270,30 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
     <details><summary>De onde vêm as respostas?</summary><p>Das leis no site do Planalto, do Cofen, da Anvisa, do Ministério da Saúde e do DeCS/BVS. Conferidas em dezembro de 2026.</p></details>
     <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso pela própria Hotmart.</p></details>
   </div>
+  <p class="fala">Ficou com dúvida? <a href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Super%20Manual%20de%20Enfermagem." target="_blank" rel="noopener">Pergunte à editora no WhatsApp</a> antes de comprar.</p>
   <div class="fim"><a class="btn" href="https://pay.hotmart.com/C108949413W">Quero o Super Manual</a></div>
+</div></section>
+
+<section class="zap"><div class="w">
+  <div class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42"/></svg></div>
+  <div><h2>Ainda não vai comprar? Entre no canal grátis.</h2><p>Concursos de enfermagem abertos e questões comentadas, direto no seu WhatsApp.</p></div>
+  <a href="https://whatsapp.com/channel/0029VbEgQSm42Dcb52er452S" target="_blank" rel="noopener" id="canal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42"/></svg>Entrar no canal</a>
 </div></section>
 
 <footer><div class="w">
   <div class="marca">Enfermagem Full</div>
   <p>Material de estudo independente, sem vínculo com a Ebserh, a FGV ou qualquer banca. Não promete aprovação. Não substitui a leitura da lei, prescrição, bula nem protocolo do serviço.</p>
-  <p>Edições Liberna · <a href="https://www.instagram.com/enfermagem.full/" target="_blank" rel="noopener">Instagram</a> · <a href="../">Teste grátis</a></p>
+  <p>Edições Liberna · <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a> · <a href="https://www.instagram.com/enfermagem.full/" target="_blank" rel="noopener">Instagram</a> · <a href="../">Teste grátis</a></p>
 </div></footer>
 
 <script>
-const $ = s => document.querySelector(s);
 // Contador anônimo (só conta no site publicado). A origem vai junto para a Hotmart; checkoutMode=10 abre o checkout com os banners (builder 2000692).
-const origem = /instagram/i.test(document.referrer) || /[?&]o=ig/.test(location.search) ? 'ig' : /[?&]o=zap/.test(location.search) ? 'zap' : 'org';
+const origem = (location.search.match(/[?&]o=(ig|zap|dest)\b/) || [])[1] || (/instagram/i.test(document.referrer) ? 'ig' : 'org');  // dest = link dos destaques
 const conta = k => location.hostname.endsWith('edicoesliberna.com.br') && fetch(`https://abacus.jasoncameron.dev/hit/plantao-de-estudo/${origem}-${k}`, { keepalive: true, mode: 'no-cors' }).catch(() => {});
 conta('venda-pagina');
 document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(a => { const u = new URL(a.href); u.searchParams.set('src', origem); u.searchParams.set('checkoutMode', '10'); a.href = u; a.addEventListener('click', () => conta('venda-compra')); });
+document.querySelector('#canal').addEventListener('click', () => conta('venda-canal'));
 
-// Jogo. Trechos copiados do Planalto (13/12/2026); "t" é a palavra trocada por nós, "c" a palavra da lei.
-const L = 'https://www.planalto.gov.br/ccivil_03/';
-const FRASES = [
-  { f: 'A Conferência de Saúde reunir-se-á a cada dois anos', t: 'dois', c: 'quatro', n: 'Lei 8.142/1990, art. 1º, § 1º', l: L + 'leis/l8142.htm' },
-  { f: 'O Conselho de Saúde, em caráter temporário e deliberativo', t: 'temporário', c: 'permanente', n: 'Lei 8.142/1990, art. 1º, § 2º', l: L + 'leis/l8142.htm' },
-  { f: 'A saúde é direito de todos e dever da família', t: 'da família', c: 'do Estado', n: 'Constituição Federal, art. 196', l: L + 'constituicao/constituicao.htm' }
-];
-let k = 0, erros = 0;
-function frase() {
-  const q = FRASES[k], [a, b] = q.f.split(q.t), bt = (w, x) => `<button class="pal" type="button"${x ? ' data-x' : ''}>${w}</button>`;
-  const ps = s => s.trim().split(' ').filter(Boolean).map(w => bt(w)).join(' ');
-  $('#frase').innerHTML = `${ps(a)} ${bt(q.t, 1)} ${ps(b)}`; erros = 0;
-  $('#diz').textContent = `Frase ${k + 1} de ${FRASES.length}`; $('#prox').hidden = true;
-}
-$('#frase').onclick = e => {
-  const b = e.target.closest('.pal'); if (!b || b.disabled) return;
-  const q = FRASES[k], x = 'x' in b.dataset;
-  if (!x && ++erros < 3) { b.classList.add('n'); b.disabled = true; $('#diz').textContent = 'Essa está certa. Tente outra.'; return; }
-  const alvo = $('#frase [data-x]');
-  document.querySelectorAll('.pal').forEach(p => { p.disabled = true; p.classList.remove('n'); });
-  alvo.classList.add('x'); alvo.insertAdjacentHTML('afterend', ` <span class="mt certa">${q.c}</span>`);
-  $('#diz').innerHTML = `<b>${x ? 'Achou!' : 'Era esta.'}</b> <a href="${q.l}" target="_blank" rel="noopener">${q.n}</a>`;
-  $('#prox').hidden = false; $('#prox').textContent = k === FRASES.length - 1 ? 'Jogar de novo' : 'Próxima frase';
-};
-$('#prox').onclick = () => { k = (k + 1) % FRASES.length; frase(); };
-frase();
 </script>
 </body>
 </html>
