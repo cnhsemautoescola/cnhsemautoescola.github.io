@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#F3F7FC">
 <meta name="robots" content="noindex,nofollow">
-<title>Simulador de SUS e legislação | Enfermagem Full</title>
+<title>Simulador de enfermagem para concurso | Enfermagem Full</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Simulador do produto pago (13/12/2026). Lógica do simulador da CNH (cnh/simulador), visual do teste grátis (enfermagem/site).
@@ -70,7 +70,7 @@ footer{max-width:760px;margin:0 auto;padding:0 20px 48px;font-size:13px;color:va
 <p id="rodape"></p></footer>
 <script src="questoes.js"></script>
 <script>
-// Três modos: simulado de 30 questões (sorteadas na proporção de cada parte do banco), treino por parte com resposta na hora, e revisão dos erros.
+// Três modos: simulado de 30 questões (sorteadas de todas as partes do banco), treino por parte com resposta na hora, e revisão dos erros.
 // Progresso em localStorage (nada sai do aparelho). Os erros são guardados pelo número da questão no PDF.
 const L = "ABCD", app = document.getElementById("app"), rel = document.getElementById("relogio");
 const TOTAL = PARTES.reduce((s, p) => s + p.m, 0);
@@ -91,7 +91,7 @@ function pinta(html, foco = "h1") { app.innerHTML = html; if (foco === "h1") scr
 function inicio() {
   clearInterval(timer); rel.textContent = "Simulador"; S = null;
   const hist = guarda.get("hist", []), erros = guarda.get("erros", []).filter(n => BANCO.some(q => q.n === n));
-  pinta(`<h1 tabindex="-1" style="margin-top:14px">Treine SUS e legislação <em>no celular</em></h1>
+  pinta(`<h1 tabindex="-1" style="margin-top:14px">Treine para a prova <em>no celular</em></h1>
   <p class="mu" style="font-size:17px">São as ${BANCO.length} questões do Banco de Questões Comentadas. Cada resposta vem com o comentário e a fonte oficial.</p>
   <button class="btn" onclick="prova()">Fazer um simulado de ${TOTAL} questões</button>
   <p class="mu" style="margin-top:10px">Sorteio novo a cada vez, com todas as partes do banco. A correção comentada sai no fim.</p>
