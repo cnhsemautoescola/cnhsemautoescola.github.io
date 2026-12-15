@@ -66,7 +66,7 @@ section{padding:90px 0}
 .tema{padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px}
 
 /* catálogo */
-.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px}
 .card{border:1px solid var(--borda);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(13,31,79,.10)}
 .capa{height:270px;display:grid;place-items:center;overflow:hidden}
@@ -149,7 +149,7 @@ footer a{margin-left:18px}
     <div class="estante" aria-hidden="true">
       <div class="livro l2" style="padding:0;background:none"><img src="/receitas/img/capa.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
       <div class="livro l1"><img src="/cnh/capa-manual.jpg" alt=""></div>
-      <div class="livro l3"><small>Em preparação</small>Guias práticos</div>
+      <div class="livro l3" style="padding:0;background:none"><img src="/enfermagem/banco/img/super-manual.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
     </div>
   </div>
 </div>
@@ -162,6 +162,15 @@ footer a{margin-left:18px}
       <p>Cada livro resolve uma necessidade concreta, do começo ao fim.</p>
     </div>
     <div class="grade">
+      <article class="card">
+        <div class="capa" style="background:linear-gradient(160deg,#f6e3e8,#ffefc4)"><img src="/enfermagem/banco/img/super-manual.jpg" alt="Capa do Super Manual de Estudos de Enfermagem"></div>
+        <div class="corpo">
+          <span class="tag" style="color:#6d112f">Enfermagem · Lançamento</span>
+          <h3>Super Manual de Estudos de Enfermagem</h3>
+          <p>SUS, legislação, técnicas e clínica para concurso de técnico e de enfermeiro: 703 páginas com a fonte oficial de cada ponto e 592 questões comentadas.</p>
+          <div class="rodape"><a class="bt cheio" href="/enfermagem/banco/">Conhecer o livro</a></div>
+        </div>
+      </article>
       <article class="card">
         <div class="capa" style="background:linear-gradient(160deg,#dfe8ff,#fff1c9)"><img src="/cnh/capa-manual.jpg" alt="Capa do Manual da Primeira Habilitação"></div>
         <div class="corpo">
