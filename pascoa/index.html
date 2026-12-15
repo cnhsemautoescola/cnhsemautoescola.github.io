@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFF4F5">
+<title>Quanto cobrar no ovo de Páscoa? Calculadora grátis | Confeiteira em Dia</title>
+<meta name="description" content="Coloque o preço do chocolate, do recheio, da embalagem e o seu tempo. A calculadora mostra quanto cobrar no ovo de Páscoa e para onde vai cada real. Grátis e sem cadastro.">
+<meta property="og:title" content="Quanto cobrar no seu ovo de Páscoa?">
+<meta property="og:description" content="Faça a conta com os seus números. Grátis e sem cadastro.">
+<link rel="canonical" href="https://edicoesliberna.com.br/pascoa/">
+<meta property="og:image" content="https://edicoesliberna.com.br/pascoa/img/hero.jpg">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Isca grátis do teste do produto 5 (15/12/2026). A conta fica em conta.js; depois de mexer nela, rodar node ../confere.js -->
+<style>
+:root{--bg:#FFF4F5;--papel:#fff;--tinta:#34180F;--choco:#4A2115;--rosa:#C2255C;--mu:#6E534A;--li:#F0D5DA;--claro:#FBE0E6;
+  --p0:#F7DCC4;--p1:#A8683F;--p2:#E0A458;--p3:#C2255C;--p4:#B9A6A0;--p5:#2E8B57}
+*{box-sizing:border-box}
+body{margin:0;font:500 17px/1.6 Montserrat,system-ui,sans-serif;color:var(--tinta);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}h1,h2,h3{line-height:1.14;margin:0;letter-spacing:-.02em}
+h1{font-weight:900;font-size:clamp(33px,5vw,56px)}h1 em{font-style:normal;color:var(--rosa)}
+h2{font-weight:800;font-size:clamp(25px,3.2vw,36px)}h3{font-weight:800;font-size:19px}
+p{margin:0}.w{max-width:1120px;margin:0 auto;padding:0 24px}
+.topo{display:flex;justify-content:space-between;align-items:center;height:72px;font-size:19px;font-weight:600}
+.topo b{font-weight:900;color:var(--rosa)}.topo span+span{font-size:14px;color:var(--mu)}
+.abre{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center;padding:18px 0 44px}
+.abre p{margin-top:18px;font-size:18px;color:var(--mu);max-width:33em}
+.abre img{border-radius:28px;aspect-ratio:3/2;object-fit:cover;width:100%;height:auto}
+.calc{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start;padding-bottom:72px}
+fieldset{border:1px solid var(--li);background:var(--papel);border-radius:22px;padding:22px 24px 24px;margin:0 0 14px;min-width:0}
+legend{float:left;width:100%;font-weight:800;font-size:20px;padding:0;margin-bottom:14px}legend+*{clear:both}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;align-items:end}
+label{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.cx{display:flex;align-items:center;margin-top:7px;background:var(--bg);border:2px solid var(--li);border-radius:14px;padding:0 14px}
+.cx:focus-within{border-color:var(--rosa)}.cx i{font-style:normal;font-weight:700;color:var(--mu);font-size:15px;flex:none}
+.cx input{flex:1;min-width:0;width:100%;border:0;background:none;outline:0;font:700 19px Montserrat,system-ui,sans-serif;color:var(--tinta);padding:13px 8px}
+.cx.ruim{border-color:#B3261E;background:#FDECEA}
+.dica{font-size:14.5px;color:var(--mu);margin-top:12px}
+.nota{position:sticky;top:20px;background:var(--choco);color:#FFEDEF;border-radius:26px;padding:26px 26px 28px}
+.nota .r{font-weight:700;font-size:16px}.nota .preco{font-weight:900;font-size:clamp(54px,7vw,76px);line-height:1.05;letter-spacing:-.04em;color:#fff;margin:4px 0 6px}
+.nota .min{font-size:15px;color:#F3CDD4}
+.barra{display:flex;height:22px;border-radius:99px;overflow:hidden;margin:20px 0 14px;background:#6B3B2C}.barra span{min-width:0;transition:width .25s}
+.lin{list-style:none;margin:0;padding:0;font-size:16px}.lin li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #6B3B2C}
+.lin li:first-child{border:0}.lin li::before{content:"";width:13px;height:13px;border-radius:4px;background:var(--c);flex:none;box-shadow:0 0 0 1px #ffffff40}.lin b{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.hoje{background:#fff;color:var(--tinta);border-radius:18px;padding:18px;margin-top:18px}.hoje .cx{background:var(--bg)}
+.hoje p{font-size:16px;margin-top:12px}.hoje p.mal{color:#A3211A;font-weight:700}.hoje p.bem{color:#1C6B3F;font-weight:700}
+.volta{border:0;background:none;font:700 15px Montserrat,system-ui,sans-serif;color:var(--rosa);text-decoration:underline;cursor:pointer;padding:12px 0;min-height:44px}
+.branco{background:var(--papel);padding:60px 0}.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:26px}.tres p{margin-top:8px;font-size:16px;color:var(--mu)}
+.faixa{background:var(--rosa);color:#fff;padding:56px 0}.faixa .w{display:flex;justify-content:space-between;align-items:center;gap:32px}.faixa p{margin-top:12px;max-width:36em}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--rosa);font-weight:800;border-radius:99px;padding:18px 30px;text-decoration:none;min-height:56px}
+footer{padding:28px 0 44px;font-size:14px;color:var(--mu)}
+.pe{display:none}:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}.cx input:focus-visible{outline:0}[hidden]{display:none!important}
+@media(max-width:820px){
+  .w{padding:0 18px}.topo{height:60px;font-size:17px}.topo span+span{font-size:13px}
+  .abre{grid-template-columns:1fr;gap:22px;padding:8px 0 26px}.abre p{font-size:16.5px;margin-top:12px}.abre img{aspect-ratio:2/1}
+  .calc{grid-template-columns:1fr;padding-bottom:48px}fieldset{padding:18px}.nota{position:static;scroll-margin-top:12px}
+  .tres{grid-template-columns:1fr;gap:22px}.faixa .w{display:block}.faixa .btn{width:100%;margin-top:22px}footer{padding-bottom:110px}
+  .pe{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:5;align-items:center;justify-content:space-between;background:var(--choco);color:#fff;text-decoration:none;border-radius:18px;padding:12px 18px;font-weight:700;box-shadow:0 8px 24px #34180f55}
+  .pe b{font-size:25px;font-weight:900}.pe span+span{font-size:14px;text-decoration:underline}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="topo"><span>Confeiteira <b>em Dia</b></span><span>Calculadora grátis</span></header>
+  <main>
+    <div class="abre">
+      <div><h1>Quanto cobrar no seu <em>ovo de Páscoa</em>?</h1>
+      <p>Troque os números do exemplo pelos seus. O preço muda na hora, e você vê para onde vai cada real.</p></div>
+      <img src="img/hero.jpg" alt="Ovo de colher recheado com creme de chocolate" width="1200" height="800">
+    </div>
+    <div class="calc">
+      <form id="f" onsubmit="return false" autocomplete="off">
+        <fieldset><legend>Chocolate da casca</legend><div class="campos">
+          <label>Preço do pacote<span class="cx"><i>R$</i><input name="chocPreco" inputmode="decimal"></span></label>
+          <label>Peso do pacote<span class="cx"><input name="chocGramas" inputmode="decimal"><i>g</i></span></label>
+          <label>Quanto vai em um ovo<span class="cx"><input name="ovoGramas" inputmode="decimal"><i>g</i></span></label></div></fieldset>
+        <fieldset><legend>Recheio</legend><div class="campos">
+          <label>Custo da receita inteira<span class="cx"><i>R$</i><input name="rechCusto" inputmode="decimal"></span></label>
+          <label>Rende para<span class="cx"><input name="rechRende" inputmode="decimal"><i>ovos</i></span></label></div>
+          <p class="dica">Ovo sem recheio? Coloque custo zero.</p></fieldset>
+        <fieldset><legend>Embalagem e perdas</legend><div class="campos">
+          <label>Caixa, colher, fita e etiqueta<span class="cx"><i>R$</i><input name="emb" inputmode="decimal"></span></label>
+          <label>Gás, luz e o que se perde<span class="cx"><input name="extra" inputmode="decimal"><i>%</i></span></label></div>
+          <p class="dica">A porcentagem é sobre os ingredientes. Dez por cento é só um ponto de partida: ajuste pela sua conta de gás e luz.</p></fieldset>
+        <fieldset><legend>Seu trabalho</legend><div class="campos">
+          <label>Tempo em um ovo<span class="cx"><input name="minutos" inputmode="decimal"><i>min</i></span></label>
+          <label>Quanto vale a sua hora<span class="cx"><i>R$</i><input name="hora" inputmode="decimal"></span></label></div>
+          <p class="dica">Faz vários de uma vez? Divida o tempo total pelo número de ovos. Dez ovos em 5 horas dão 30 minutos cada.</p></fieldset>
+        <fieldset><legend>Taxa e lucro</legend><div class="campos">
+          <label>Taxa da maquininha ou do aplicativo<span class="cx"><input name="taxa" inputmode="decimal"><i>%</i></span></label>
+          <label>Lucro do negócio<span class="cx"><input name="lucro" inputmode="decimal"><i>%</i></span></label></div>
+          <p class="dica">O lucro é o que sobra depois de pagar tudo, até a sua hora. É ele que compra forma nova e segura um imprevisto.</p></fieldset>
+        <button type="button" class="volta" id="volta">Voltar aos números do exemplo</button>
+      </form>
+      <div class="nota" id="nota">
+        <div aria-live="polite"><p class="r" id="rot">Preço sugerido</p><p class="preco" id="preco"></p><p class="min" id="min"></p></div>
+        <div id="det"><div class="barra" id="barra" aria-hidden="true"></div><ul class="lin" id="lin"></ul></div>
+        <div class="hoje"><label>Quanto você cobra hoje?<span class="cx"><i>R$</i><input id="hoje" name="hoje" inputmode="decimal" form="f" placeholder="Ex.: 40"></span></label><p id="comp" aria-live="polite" hidden></p></div>
+      </div>
+    </div>
+  </main>
+</div>
+<section class="branco"><div class="w"><h2>O que mais fica de fora da conta</h2><div class="tres">
+  <div><h3>A sua hora</h3><p>Se o preço só paga o ingrediente e a caixa, você trabalhou de graça. Coloque um valor, mesmo que seja pequeno.</p></div>
+  <div><h3>O chocolate que sobra na tigela</h3><p>Sempre fica um pouco no pote, na forma e na espátula. Por isso existe o campo de perdas.</p></div>
+  <div><h3>A taxa do cartão</h3><p>Ela sai do preço cheio, não do seu custo. Quanto mais caro o ovo, mais ela leva.</p></div>
+</div></div></section>
+<section class="faixa" id="seguir" hidden><div class="w"><div><h2>E quando forem 30 encomendas?</h2>
+  <p>Estamos preparando o Páscoa Organizada: ele soma os pedidos, faz a lista de compras e divide o trabalho pelos dias até a Páscoa. O aviso sai primeiro no Instagram.</p></div>
+  <a class="btn" id="ig" target="_blank" rel="noopener">Seguir no Instagram</a></div></section>
+<footer><div class="w">Os valores do exemplo são inventados, não são tabela de preço. O resultado depende dos números que você coloca, que ficam salvos só neste aparelho. Edições Liberna.</div></footer>
+<a class="pe" href="#nota" id="pe"><span>Seu ovo: <b id="pepreco"></b></span><span>Ver a conta</span></a>
+<script src="conta.js"></script>
+<script>
+const IG = 'confeiteira.em.dia';  // nome da conta, quando existir: vazio esconde a faixa do Instagram
+const EX = { chocPreco: '60', chocGramas: '1000', ovoGramas: '200', rechCusto: '30', rechRende: '5', emb: '5', extra: '10', minutos: '40', hora: '20', taxa: '5', lucro: '20', hoje: '' };
+const $ = s => document.querySelector(s), f = $('#f').elements, R = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+// contador anônimo, só no site publicado. "inicio" = a pessoa trocou algum número (a isca usada de verdade)
+const origem = (location.search.match(/[?&]o=(ig|tt|fb)\b/) || [])[1] || (/instagram/i.test(document.referrer) ? 'ig' : 'org'), feito = {};
+const marca = k => { if (feito[k]) return; feito[k] = 1; if (location.hostname.endsWith('edicoesliberna.com.br')) fetch(`https://abacus.jasoncameron.dev/hit/pascoa-organizada/${origem}-${k}`, { keepalive: true, mode: 'no-cors' }).catch(() => {}); };
+let guardado = {}; try { guardado = JSON.parse(localStorage.getItem('pascoa')) || {}; } catch (e) {}
+const poe = v => { for (const k in EX) f[k].value = v[k] ?? EX[k]; };
+function mostra() {
+  const v = {}, ruins = [];
+  for (const k in EX) {
+    v[k] = numero(f[k].value);
+    const falta = k === 'hoje' ? f[k].value.trim() && !(v[k] > 0) : !(v[k] >= 0) || (['chocGramas', 'rechRende'].includes(k) && !v[k]);
+    f[k].closest('.cx').classList.toggle('ruim', !!falta); f[k].setAttribute('aria-invalid', !!falta);
+    if (falta && k !== 'hoje') ruins.push(k);
+  }
+  const r = ruins.length ? null : conta(v);
+  $('#det').hidden = !r; $('#rot').textContent = r ? 'Preço sugerido' : ruins.length ? 'Falta um número' : 'A conta não fecha';
+  $('#preco').textContent = $('#pepreco').textContent = r ? 'R$ ' + r.preco.toLocaleString('pt-BR') : '?';
+  $('#min').textContent = r ? `Abaixo de ${R(r.minimo)}, o preço não paga a sua hora inteira.` : ruins.length ? 'Confira os campos marcados em vermelho.' : 'Taxa e lucro somados passaram de 95%. Diminua um dos dois.';
+  if (r) {
+    const p = [['Ingredientes', r.ingr], ['Embalagem', r.emb], ['Gás, luz e perdas', r.extra], ['Seu trabalho', r.trab], ['Taxa', r.taxa], ['Lucro', r.lucro]];
+    $('#barra').innerHTML = p.map((x, i) => `<span style="width:${r.preco ? x[1] / r.preco * 100 : 0}%;background:var(--p${i})"></span>`).join('');
+    $('#lin').innerHTML = p.map((x, i) => `<li style="--c:var(--p${i})">${x[0]}<b>${R(x[1])}</b></li>`).join('');
+  }
+  const c = $('#comp'); c.hidden = !(r && v.hoje > 0);
+  if (!c.hidden) {
+    const tem = r.sobra > 0 && r.porHora !== null, bom = v.hoje >= r.minimo - .005;
+    c.className = bom ? 'bem' : 'mal';
+    c.textContent = r.sobra < 0 ? `Cobrando ${R(v.hoje)}, faltam ${R(-r.sobra)} por ovo só para cobrir os gastos. Você está pagando para trabalhar.`
+      : `Cobrando ${R(v.hoje)}, sobram ${R(r.sobra)} depois dos gastos.` + (tem ? ` Dividindo pelo tempo, dá ${R(r.porHora)} por hora.` : '') + (bom ? '' : ' É menos do que você disse que a sua hora vale.');
+  }
+}
+$('#nota').addEventListener('input', mudou); $('#f').addEventListener('input', mudou);
+function mudou() { mostra(); marca('inicio'); try { localStorage.setItem('pascoa', JSON.stringify(Object.fromEntries(Object.keys(EX).map(k => [k, f[k].value])))); } catch (e) {} }
+$('#volta').onclick = () => { poe(EX); mostra(); try { localStorage.removeItem('pascoa'); } catch (e) {} };
+$('#seguir').hidden = !IG; $('#ig').href = `https://www.instagram.com/${IG}/`; $('#ig').onclick = () => marca('seguir');
+poe(guardado); mostra(); marca('pagina');
+</script>
+</body>
+</html>
