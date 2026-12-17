@@ -298,7 +298,7 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
   <p>Edições Liberna · <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a> · <a href="https://www.instagram.com/enfermagem.full/" target="_blank" rel="noopener">Instagram</a> · <a data-teste href="../teste/">Teste grátis</a></p>
 </div></footer>
 
-<!-- Pop-up de saída (14/12/2026, pedido do dono): uma vez por visita, só quando a pessoa vai sair. Os R$ 19,90 só aparecem aqui. Cupom SUPER1990 (33,6%) na Hotmart. -->
+<!-- Pop-up de saída (14/12/2026, pedido do dono): uma vez por visita, só quando a pessoa vai sair. Os R$ 19,90 só aparecem aqui. Cupom DESCONTO (33,6%) na Hotmart. -->
 <dialog class="saida" id="saida" tabindex="-1" aria-labelledby="saida-t">
   <button class="sx" aria-label="Fechar" data-fecha>&times;</button>
   <img src="img/3d-manual.webp" alt="Super Manual de Estudos de Enfermagem" loading="lazy">
@@ -306,7 +306,7 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
   <h2 id="saida-t">Leve o Super Manual com desconto</h2>
   <p class="saida-preco"><s>R$ 29,97</s> <b>R$ 19,90</b></p>
   <p class="saida-txt">O material completo: 703 páginas, 592 questões comentadas e tudo o que vem junto. Garantia de 7 dias.</p>
-  <a class="btn" href="https://pay.hotmart.com/C108949413W?offDiscount=SUPER1990">Quero por R$ 19,90</a>
+  <a class="btn" href="https://pay.hotmart.com/C108949413W?offDiscount=DESCONTO">Quero por R$ 19,90</a>
   <p class="saida-txt">O desconto já vai aplicado no pagamento.</p>
   <button class="saida-nao" data-fecha>Não, obrigado</button>
 </dialog>
@@ -324,7 +324,7 @@ document.querySelector('#canal').addEventListener('click', () => conta('venda-ca
 // mouse saindo por cima (computador), botão voltar ou rolagem rápida para cima com o dedo (celular),
 // volta ao site depois de 2 s fora e volta do checkout sem comprar. Depois de aberto, todo botão de compra leva o cupom.
 // Fechar o navegador ou o X do Instagram não dá para perceber antes.
-const CUPOM_SAIDA = 'SUPER1990', saida = document.querySelector('#saida'), PAGAR = 'a[href*="pay.hotmart.com"]';
+const CUPOM_SAIDA = 'DESCONTO', saida = document.querySelector('#saida'), PAGAR = 'a[href*="pay.hotmart.com"]';
 const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage[k]; } catch (e) {} };
 const comCupom = () => document.querySelectorAll(PAGAR).forEach(a => {
   if (!a.href.includes('offDiscount=')) a.href += (a.href.includes('?') ? '&' : '?') + 'offDiscount=' + CUPOM_SAIDA; });
