@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#EFEAE1">
 <title>Material para concurso de enfermagem: Super Manual de SUS, técnicas e clínica | Enfermagem Full</title>
 <link rel="icon" type="image/png" href="../img/icone.png"><link rel="apple-touch-icon" href="../img/icone.png">
-<meta name="description" content="703 páginas com SUS, legislação, técnicas e clínica de enfermagem, cada ponto com a fonte oficial. Para concurso de técnico e de enfermeiro. R$ 29,97, com 592 questões comentadas e 7 dias de garantia.">
+<meta name="description" content="703 páginas com SUS, legislação, técnicas e clínica de enfermagem, cada ponto com a fonte oficial. Para concurso de técnico e de enfermeiro. A partir de R$ 19,90, com 7 dias de garantia.">
 <meta property="og:title" content="Seu material para o concurso de enfermagem">
 <meta property="og:description" content="Super Manual de SUS, legislação, técnicas e clínica, 592 questões comentadas, simulador e plano de 60 dias. Para técnico e enfermeiro.">
 <meta property="og:image" content="https://edicoesliberna.com.br/enfermagem/banco/img/super-manual.jpg">
@@ -17,7 +17,8 @@
 <!-- Página de venda do Super Manual de Estudos (produto principal; o Banco de Questões é bônus), refeita em 13/12/2026 (pedido do dono: arte moderna, menos texto, menos branco e azul).
      Arte: vinho, mostarda e papel, com os livros em 3D (produto/capas/livros3d.py). O dono achou as cores de marca-texto "de brinquedo". Verde #15803D SÓ no botão de compra e no acerto. Sem emoji, depoimento ou contador de tempo.
      Regra do dono: NENHUM botão de compra no começo; compra só na oferta e no fim. O vídeo de vendas entra no lugar do .palco, sem botão nem preço embaixo.
-     Todo botão de compra aponta para o mesmo checkout (produto 9250814 da Hotmart). Contador: "venda-pagina" (abrir) e "venda-compra" (clique).
+     DOIS PLANOS desde 20/12/2026 (pedido do dono, igual à página das anotações): só o manual R$ 19,90 (produto 9350746) e material completo R$ 29,97 (produto 9250814). SEM pop-up de saída.
+     Contador: "venda-pagina" (abrir), "venda-compra" (clique em qualquer plano) e "venda-manual" / "venda-completo" (qual plano). Página de um plano só, com pop-up: antigo-2026-12-20-dois-planos/.
      Cópia da página anterior: site-antes-do-marca-texto-2026-12-13/. -->
 <style>
 :root{--am:#F4B92F;--vi:#6E1030;--pa:#EFEAE1;--cl:#F8F5EF;--ink:#201519;--mu:#5D5054;--ok:#15803D;--no:#B3261E;
@@ -92,13 +93,21 @@ section{padding:clamp(72px,9vw,128px) 0}
 
 /* oferta */
 .oferta{background:var(--am);background:linear-gradient(#fff,#F8F5EF)}
-.caixa{background:#fff;border:1.5px solid #E4DCCE;border-radius:28px;overflow:hidden;margin-top:clamp(30px,4vw,52px);box-shadow:0 30px 60px -38px rgba(32,21,25,.5)}
-.kit{background:linear-gradient(#F3EEE5,#DDD3C2);padding:10px 2% 0}.kit img{width:100%}
-.conta{padding:clamp(26px,4vw,50px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
-.conta ul{list-style:none;padding:0}
-.conta li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1.5px solid #E9E2D6;font-weight:600}
-.conta li span:last-child{white-space:nowrap;color:var(--mu);font-weight:500}
-.pq{font-size:17px;line-height:1.42;margin:0 0 22px;max-width:27em}
+.planos{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;margin-top:clamp(40px,5vw,64px)}
+.pl{position:relative;background:#fff;border:1.5px solid #E4DCCE;border-radius:28px;padding:32px clamp(20px,3vw,38px) 30px;text-align:center;box-shadow:0 30px 60px -38px rgba(32,21,25,.5)}
+.pl .nome{display:inline-block;font:800 15px var(--t);letter-spacing:.12em;background:var(--pa);border-radius:999px;padding:9px 18px}
+.pl .foto{height:clamp(200px,22vw,250px);width:auto;margin:10px auto 0}
+.pl .kit{width:108%;max-width:none;margin:22px -4% 6px}
+.pl .preco{font-size:clamp(70px,8vw,98px);margin:14px 0 8px}
+.unico{color:var(--mu);font-size:16px}
+.pl ul{list-style:none;padding:0;text-align:left;margin:20px 0 26px}
+.pl li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1.5px solid #E9E2D6;font-weight:600}
+.pl li span:last-child{white-space:nowrap;color:var(--mu);font-weight:500}
+.pl .nao{font-size:15.5px;line-height:1.4;color:var(--mu);margin-top:20px}
+.veja{display:block;text-decoration:none;text-align:left;background:var(--cl);border:1.5px solid #E4DCCE;border-radius:16px;padding:14px 18px;margin-top:16px;font-weight:700}.veja small{display:block;font-weight:500;color:var(--mu);font-size:15px}
+.pl.dest{border:3px solid var(--vi)}
+.pl .tag{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--vi);color:#fff;font:800 13px var(--t);letter-spacing:.12em;border-radius:999px;padding:9px 18px;white-space:nowrap}
+.pq{font-size:17px;line-height:1.42;margin:30px auto 0;max-width:30em;text-align:center}
 .preco{font:800 clamp(82px,10vw,124px)/.9 var(--t);letter-spacing:-.055em;margin:26px 0 22px;white-space:nowrap}
 .preco small{font-size:.32em;letter-spacing:-.02em;vertical-align:.95em;margin-right:.12em}
 .btn{display:flex;align-items:center;justify-content:center;background:var(--ok);color:#fff;text-decoration:none;font:700 clamp(19px,2vw,22px)/1.15 var(--s);text-align:center;padding:23px 28px;border-radius:20px;box-shadow:0 7px 0 #0B4D24;transition:transform .12s,box-shadow .12s}
@@ -135,7 +144,7 @@ details p{padding:0 0 24px;max-width:38em}
 @keyframes bate{0%,60%,100%{transform:scale(1)}75%{transform:scale(1.05)}}
 @media(max-width:860px){.zap .w{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px}.zap a{width:100%}}
 /* sinais de confiança */
-.conta .selos{list-style:none;padding:0;margin-top:22px;display:grid;gap:11px;font-size:16px;font-weight:600}.conta .selos li{display:flex;gap:11px;align-items:center;justify-content:flex-start;padding:0;border:0}
+.selos{list-style:none;padding:0;margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:11px 30px;font-size:16px;font-weight:600}.selos li{display:flex;gap:11px;align-items:center}
 .selos svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fala{margin-top:30px;font-size:clamp(18px,1.9vw,20px)}.fala a{font-weight:700}
 footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer p{margin-top:12px;max-width:52em}footer .marca{color:#fff}
@@ -144,21 +153,9 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
   .palco{height:clamp(330px,92vw,470px);border-radius:24px 24px 0 0}
   .palco .gente{width:auto;height:116%;left:-50%;bottom:-12%}.palco .p3{height:72%;left:-7%;bottom:-7%}
   .dois{grid-template-columns:1fr}.livro{margin:-6% 0 0}
-  .qd,.caps,.tem,.conta{grid-template-columns:1fr}.caps li{padding:14px 0}.bn{grid-template-columns:1fr;border-radius:24px}.bn .cp{padding:8px 12%}
-  .kit{overflow:hidden;padding:14px 0 0}.kit img{width:120%;max-width:none;margin-left:-8%}.gar>b{width:86px;height:86px;font-size:42px}.gar small{font-size:12px}
+  .qd,.caps,.tem{grid-template-columns:1fr}.caps li{padding:14px 0}.bn{grid-template-columns:1fr;border-radius:24px}.bn .cp{padding:8px 12%}
+  .planos{grid-template-columns:1fr;gap:44px}.gar>b{width:86px;height:86px;font-size:42px}.gar small{font-size:12px}
 }
-/* pop-up de saída */
-.saida{width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;border:0;padding:26px 24px 14px;border-radius:26px;background:var(--cl);color:var(--ink);text-align:center;box-shadow:0 40px 90px -30px rgba(32,21,25,.8)}
-.saida::backdrop{background:rgba(32,21,25,.72)}
-.saida:focus{outline:0}.saida[open]{animation:sobe .3s ease}
-@keyframes sobe{from{transform:translateY(24px);opacity:0}}
-.saida img{width:150px;margin:-6px auto 4px}
-.saida .antes{font-weight:700;font-size:16px;color:var(--vi)}.saida h2{font-size:29px;margin-top:6px}
-.saida-preco{margin:14px 0 8px;white-space:nowrap}.saida-preco s{color:var(--mu);font-size:19px;margin-right:10px}.saida-preco b{font:800 54px/1 var(--t);letter-spacing:-.05em;color:var(--vi)}
-.saida-txt{text-wrap:balance;font-size:15.5px;line-height:1.4;color:var(--mu);margin-bottom:16px}.saida .btn+.saida-txt{margin:18px 0 0;font-size:14px}
-.saida button{border:0;background:none;color:var(--mu);cursor:pointer}
-.saida .sx{position:absolute;right:6px;top:6px;width:44px;height:44px;font-size:28px;line-height:1}
-.saida-nao{padding:14px 20px;font-size:15px;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -168,7 +165,7 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
   <div class="marca">Enfermagem Full</div>
   <p class="para">Para técnico e enfermeiro</p>
   <h1><span>Seu material para o</span><span><i class="mt" style="font-style:normal">concurso de enfermagem</i></span></h1>
-  <p class="sub">O <b>Super Manual de Estudos</b> explica o SUS, a legislação, as técnicas e a clínica que caem na prova. Junto vêm 592 questões comentadas, simulador no celular e plano de 60 dias. Você recebe no e-mail.</p>
+  <p class="sub">O <b>Super Manual de Estudos</b> explica o SUS, a legislação, as técnicas e a clínica que caem na prova. No material completo vêm também 592 questões comentadas, simulador no celular e plano de 60 dias. Você recebe no e-mail.</p>
   <!-- VÍDEO DE VENDAS: quando ficar pronto, trocar o .palco pelo vídeo (modelo: caneta/site/index.html, .vsl-box). Sem botão e sem preço embaixo. -->
   <div class="palco">
     <img class="gente" src="img/topo.webp" width="2320" height="1350" alt="Profissional de enfermagem com estetoscópio no corredor de um hospital" fetchpriority="high">
@@ -213,7 +210,7 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
 
 <section class="bonus"><div class="w">
   <h2>Preparatório de enfermagem, em&nbsp;seis&nbsp;partes.</h2>
-  <p class="oq">O Super Manual é a base. As outras cinco partes fazem você treinar, consultar e não se perder.</p>
+  <p class="oq">O Super Manual é a base. No material completo, as outras cinco partes fazem você treinar, consultar e não se perder.</p>
   <div class="lb">
     <article class="bn" style="--c:#E6DDCB">
       <div class="cp"><img src="img/3d-banco.webp" width="750" height="900" loading="lazy" alt="Capa das 592 Questões Comentadas"></div>
@@ -243,13 +240,32 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
   </div>
 </div></section>
 
-<!-- 14/12/2026: sem bônus "Grátis" nem soma riscada (parecia falso, pedido do dono). Preço explicado em .pq.
-     Versão com a pilha de valor: site-antes-de-tirar-o-jogo-2026-12-14/banco-index-no-ar-14-12-tarde.html. Avulsos na Hotmart: 9251236, 9251281, 9251308, 9251336. -->
+<!-- 20/12/2026: dois planos (pedido do dono, no molde da página das anotações). Continua sem "Grátis", sem preço riscado e sem soma.
+     Página de um preço só: antigo-2026-12-20-dois-planos/. Avulsos na Hotmart: 9251236, 9251281, 9251308, 9251336. -->
 <section class="oferta" id="comprar"><div class="w">
-  <h2>As seis partes, em um pagamento&nbsp;só.</h2>
-  <div class="caixa">
-    <div class="kit"><img src="img/3d-kit.webp" width="2100" height="720" loading="lazy" alt="As seis partes: Super Manual de Estudos, Dicionário, Questões, Contas, Simulador e Plano de 60 Dias"></div>
-    <div class="conta"><div>
+  <h2>Escolha seu plano</h2>
+  <div class="planos">
+    <article class="pl">
+      <b class="nome">SÓ O MANUAL</b>
+      <img class="foto" src="img/3d-manual.webp" width="750" height="900" loading="lazy" alt="Super Manual de Estudos">
+      <div class="preco"><small>R$</small>19,90</div>
+      <p class="unico">Pagamento único</p>
+      <ul>
+        <li><span>Super Manual de Estudos</span><span>703 páginas</span></li>
+        <li><span>Pontos explicados</span><span>1.574</span></li>
+        <li><span>Quadros de revisão</span><span>170</span></li>
+        <li><span>Garantia</span><span>7 dias</span></li>
+      </ul>
+      <a class="btn" data-plano="manual" href="https://pay.hotmart.com/S109089997E">Quero só o manual</a>
+      <p class="nao">Não traz as questões, as contas, o simulador, o dicionário nem o plano de estudo.</p>
+      <a class="veja" href="#completo">Veja o material completo ↓<small>As seis partes, por R$ 29,97</small></a>
+    </article>
+    <article class="pl dest" id="completo">
+      <b class="tag">O MAIS COMPLETO</b>
+      <b class="nome">MATERIAL COMPLETO</b>
+      <img class="kit" src="img/3d-kit.webp" width="2100" height="720" loading="lazy" alt="As seis partes: Super Manual de Estudos, Dicionário, Questões, Contas, Simulador e Plano de 60 Dias">
+      <div class="preco"><small>R$</small>29,97</div>
+      <p class="unico">Pagamento único</p>
       <ul>
         <li><span>Super Manual de Estudos</span><span>703 páginas</span></li>
         <li><span>592 Questões Comentadas</span><span>459 páginas</span></li>
@@ -257,25 +273,25 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
         <li><span>Simulador no Celular</span><span>592 questões</span></li>
         <li><span>Dicionário de Termos</span><span>410 termos</span></li>
         <li><span>Plano de Estudo</span><span>60 dias</span></li>
+        <li><span>Garantia</span><span>7 dias</span></li>
       </ul>
-      </div><div>
-      <div class="preco"><small>R$</small>29,97</div>
-      <p class="pq"><b>Por que esse preço?</b> Porque é digital: não tem impressão, estoque nem frete.</p>
-      <a class="btn" href="https://pay.hotmart.com/C108949413W">Quero o Super Manual</a>
-      <ul class="selos">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro pela Hotmart</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pix ou cartão</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Chega no seu e-mail</li>
-      </ul>
-    </div></div>
+      <a class="btn" data-plano="completo" href="https://pay.hotmart.com/C108949413W">Quero o material completo</a>
+    </article>
   </div>
+  <ul class="selos">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro pela Hotmart</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pix ou cartão</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Chega no seu e-mail</li>
+  </ul>
+  <p class="pq"><b>Por que esse preço?</b> Porque é digital: não tem impressão, estoque nem frete.</p>
   <div class="gar"><b>7<small>DIAS</small></b><div><h3>Garantia de 7 dias</h3><p>Não gostou? Peça o reembolso pela Hotmart em até 7 dias e receba <strong>100% do valor de volta</strong>.</p></div></div>
 </div></section>
 
 <section class="duv"><div class="w">
   <h2>Antes de comprar</h2>
   <div class="lista">
-    <details><summary>Como eu recebo?</summary><p>Pelo e-mail, assim que o pagamento é aprovado. Cinco livros em PDF e o simulador, que abre no navegador do celular.</p></details>
+    <details><summary>Como eu recebo?</summary><p>Pelo e-mail, assim que o pagamento é aprovado. No plano só o manual, um livro em PDF. No material completo, cinco livros em PDF e o simulador, que abre no navegador do celular.</p></details>
+    <details><summary>Qual a diferença dos planos?</summary><p>O primeiro traz só o Super Manual de Estudos, de 703 páginas. O material completo traz o mesmo manual e mais cinco partes: as 592 questões comentadas, o Contas do Plantão, o simulador no celular, o dicionário de termos e o plano de 60 dias.</p></details>
     <details><summary>Serve para o meu concurso?</summary><p>Serve para a parte de enfermagem e de SUS, técnico ou enfermeiro. Não traz português, informática, raciocínio lógico nem teorias de enfermagem. Confira o que o seu edital cobra.</p></details>
     <details><summary>O Super Manual traz a lei inteira?</summary><p>Não. Traz os pontos das leis e normas que a prova cobra, cada um com o artigo indicado. O texto completo é gratuito no site oficial.</p></details>
     <details><summary>Ensina a cuidar do paciente?</summary><p>É estudo para a prova. Traz as técnicas e a clínica como estão nos guias oficiais, com a fonte. No trabalho, vale o protocolo do serviço e a orientação do enfermeiro.</p></details>
@@ -283,7 +299,7 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
     <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso pela própria Hotmart.</p></details>
   </div>
   <p class="fala">Ficou com dúvida? <a href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Super%20Manual%20de%20Enfermagem." target="_blank" rel="noopener">Pergunte à editora no WhatsApp</a> antes de comprar.</p>
-  <div class="fim"><a class="btn" href="https://pay.hotmart.com/C108949413W">Quero o Super Manual</a></div>
+  <div class="fim"><a class="btn" href="#comprar">Escolher meu plano</a></div>
 </div></section>
 
 <section class="zap"><div class="w">
@@ -298,61 +314,15 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
   <p>Edições Liberna · <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a> · <a href="https://www.instagram.com/enfermagem.full/" target="_blank" rel="noopener">Instagram</a> · <a data-teste href="../teste/">Teste grátis</a></p>
 </div></footer>
 
-<!-- Pop-up de saída (14/12/2026, pedido do dono): uma vez por visita, só quando a pessoa vai sair. Os R$ 19,90 só aparecem aqui. Cupom DESCONTO (33,6%) na Hotmart. -->
-<dialog class="saida" id="saida" tabindex="-1" aria-labelledby="saida-t">
-  <button class="sx" aria-label="Fechar" data-fecha>&times;</button>
-  <img src="img/3d-manual.webp" alt="Super Manual de Estudos de Enfermagem" loading="lazy">
-  <p class="antes">Antes de você sair</p>
-  <h2 id="saida-t">Leve o Super Manual com desconto</h2>
-  <p class="saida-preco"><s>R$ 29,97</s> <b>R$ 19,90</b></p>
-  <p class="saida-txt">O material completo: 703 páginas, 592 questões comentadas e tudo o que vem junto. Garantia de 7 dias.</p>
-  <a class="btn" href="https://pay.hotmart.com/C108949413W?offDiscount=DESCONTO">Quero por R$ 19,90</a>
-  <p class="saida-txt">O desconto já vai aplicado no pagamento.</p>
-  <button class="saida-nao" data-fecha>Não, obrigado</button>
-</dialog>
-
 <script>
-// Contador anônimo (só conta no site publicado). A origem vai junto para a Hotmart; checkoutMode=10 abre o checkout com os banners (builder 2000692).
+// Contador anônimo (só conta no site publicado). A origem vai junto para a Hotmart; no material completo, checkoutMode=10 abre o checkout com os banners (builder 2000692).
 const origem = (location.search.match(/[?&]o=(ig|zap|dest|seg)\b/) || [])[1] || (/instagram/i.test(document.referrer) ? 'ig' : 'org');  // dest = link dos destaques, seg = mensagem do ManyChat ao novo seguidor
 const conta = k => location.hostname.endsWith('edicoesliberna.com.br') && fetch(`https://abacus.jasoncameron.dev/hit/plantao-de-estudo/${origem}-${k}`, { keepalive: true, mode: 'no-cors' }).catch(() => {});
 conta('venda-pagina');
-document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(a => { const u = new URL(a.href); const pop = a.closest('#saida'); u.searchParams.set('src', origem + (pop ? '-saida' : '')); u.searchParams.set('checkoutMode', '10'); a.href = u; a.addEventListener('click', () => conta(pop ? 'saida-compra' : 'venda-compra')); });
+document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(a => { const u = new URL(a.href), pl = a.dataset.plano; u.searchParams.set('src', origem); if (pl == 'completo') u.searchParams.set('checkoutMode', '10'); a.href = u; a.addEventListener('click', () => { conta('venda-compra'); conta('venda-' + pl); }); });
 document.querySelectorAll('[data-teste]').forEach(a => { a.href = '../teste/?o=' + origem; a.addEventListener('click', () => conta('venda-teste')); });  // o teste da bio antiga, citado nos 80 Reels
 document.querySelector('#canal').addEventListener('click', () => conta('venda-canal'));
 
-// Pop-up de saída: abre uma vez por visita e SÓ quando a pessoa vai sair (sem relógio):
-// mouse saindo por cima (computador), botão voltar ou rolagem rápida para cima com o dedo (celular),
-// volta ao site depois de 2 s fora e volta do checkout sem comprar. Depois de aberto, todo botão de compra leva o cupom.
-// Fechar o navegador ou o X do Instagram não dá para perceber antes.
-const CUPOM_SAIDA = 'DESCONTO', saida = document.querySelector('#saida'), PAGAR = 'a[href*="pay.hotmart.com"]';
-const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage[k]; } catch (e) {} };
-const comCupom = () => document.querySelectorAll(PAGAR).forEach(a => {
-  if (!a.href.includes('offDiscount=')) a.href += (a.href.includes('?') ? '&' : '?') + 'offDiscount=' + CUPOM_SAIDA; });
-let ofertou = memo('saida');
-if (ofertou) comCupom();
-const abreSaida = () => { if (ofertou) return; ofertou = memo('saida', 1) || 1; comCupom(); saida.showModal(); saida.focus(); conta('saida-viu'); };
-saida.onclick = e => { if (e.target === saida || 'fecha' in e.target.dataset) saida.close(); };
-// O "voltar" só pode ser percebido depois de um toque na página. Quem veio de anúncio fica de fora:
-// a Meta proíbe página de anúncio que atrapalha o botão voltar.
-const anuncio = /utm_source=meta|src=ad-|fbclid=/.test(location.search);
-document.addEventListener('click', e => {
-  if (e.target.closest(PAGAR)) memo('foi-comprar', 1);
-  if (!ofertou && !history.state && !anuncio) { history.replaceState('base', ''); history.pushState('dentro', ''); }
-}, true);
-addEventListener('popstate', e => { if (e.state === 'base') abreSaida(); });
-addEventListener('pageshow', () => { if (memo('foi-comprar')) abreSaida(); });
-document.documentElement.addEventListener('mouseleave', e => { if (e.clientY <= 0) abreSaida(); });
-let saiu = 0, dedo = 0, marcaY = 0, marcaT = 0;
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) saiu = Date.now();
-  else if (saiu && Date.now() - saiu > 2000) abreSaida();
-});
-addEventListener('touchmove', () => dedo = Date.now(), { passive: true });  // sem dedo = rolagem de link interno, não conta
-addEventListener('scroll', () => {
-  const t = Date.now();
-  if (t - marcaT > 400) { marcaT = t; marcaY = scrollY; }
-  else if (marcaY - scrollY > 500 && t - dedo < 1000) abreSaida();
-}, { passive: true });
 </script>
 </body>
 </html>
