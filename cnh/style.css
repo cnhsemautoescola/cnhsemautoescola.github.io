@@ -722,3 +722,27 @@ body::before{display:none}
 .autor .i{width:44px;height:44px;margin:0;padding:9px;border-radius:12px;color:var(--gold);background:rgba(20,87,214,.08)}
 .autor a{color:var(--gold);font-weight:600}
 @media (max-width:520px){.autor{padding:16px;font-size:15px;gap:12px}.autor .i{width:38px;height:38px;padding:8px}}
+
+/* 20/12/2026 (pedido do usuário: página menor e mais direta): os 3 bônus em cartões compactos, lado a lado no computador
+   e em linha (imagem + texto) no celular; as 7 partes só com o título; selos sem a frase. */
+.b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.b3 .vit{grid-template-columns:1fr;gap:18px;align-content:start;margin:0;padding:18px}
+.b3 .vit-img{min-height:250px;padding:18px}
+.b3 .fone{width:128px;border-width:5px;border-radius:22px}
+.b3 .folha{width:150px;border-radius:6px;box-shadow:0 24px 44px -22px rgba(11,30,66,.6),0 0 0 1px var(--line);cursor:zoom-in;transform:rotate(3deg)}
+.b3 h3{font-size:23px}
+.b3 .vit-tx>p:not(.vit-n){margin-top:8px;font-size:15.5px}
+#guia .sumario li{align-items:baseline;padding:15px 0}
+#guia .esteira{margin-top:34px;padding-bottom:10px}
+.selos-sec{padding-top:0}
+@media (max-width:880px){
+  .b3{grid-template-columns:1fr;gap:12px}
+  .b3 .vit{grid-template-columns:104px 1fr;gap:14px;align-items:center;padding:12px}
+  .b3 .vit-img{min-height:150px;padding:10px;border-radius:14px}
+  .b3 .fone{width:68px;border-width:3px;border-radius:13px}
+  .b3 .folha{width:78px}
+  .b3 .vit-n{margin-bottom:8px}.b3 h3{font-size:20px}
+  .b3 .vit-tx>p:not(.vit-n){font-size:14.5px;line-height:1.4}
+  #guia .sumario li{padding:12px 0}
+  .selos-sec{padding-top:44px}
+}
