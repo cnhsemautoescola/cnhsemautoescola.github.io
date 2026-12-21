@@ -12,8 +12,8 @@
 <meta property="og:image" content="https://edicoesliberna.com.br/cnh/capa-manual.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a3fa0'/%3E%3Cpath d='M22 14v36h22' stroke='%23ffc83d' stroke-width='8' fill='none'/%3E%3C/svg%3E">
 <script>
-// Links antigos da raiz (bio, anúncios, e-mails com ?src= ou #ancora) eram do site da CNH: continuam indo para /cnh/.
-if (location.search || (location.hash && !["#catalogo", "#sobre", "#contato"].includes(location.hash)))
+// Links antigos da raiz (bio, anúncios, e-mails com ?src= ou #ancora) eram do site da CNH: continuam indo para /cnh/. Só ?src= conta: o Instagram põe ?fbclid= e utm em todo link.
+if (new URLSearchParams(location.search).has("src") || (location.hash && !["#catalogo", "#sobre", "#contato"].includes(location.hash)))
   location.replace("/cnh/" + location.search + location.hash);
 </script>
 <style>
