@@ -687,6 +687,12 @@ const CUPOM_SAIDA = 'PRATO997', saida = $('#saida'), PAGAR = 'a[href*="pay.hotma
 const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage[k]; } catch (e) {} };
 const comCupom = () => $$(PAGAR).forEach(a => {
   if (!a.href.includes('offDiscount=')) a.href += (a.href.includes('?') ? '&' : '?') + 'offDiscount=' + CUPOM_SAIDA; });
+// Contador anônimo por origem (modelo da enfermagem): só soma 1 em "origem-pagina" ou "origem-compra", sem dado da pessoa. ?o=ig = link da bio.
+// Ler: https://abacus.jasoncameron.dev/get/proteina-na-medida/ig-pagina (ou ig-compra, org-pagina, org-compra). A origem segue para a Hotmart em src.
+const origem = (location.search.match(/[?&]o=(ig|zap|fb)\b/) || [])[1] || (/instagram/i.test(document.referrer) ? 'ig' : 'org');
+const conta = k => location.hostname.endsWith('edicoesliberna.com.br') && fetch(`https://abacus.jasoncameron.dev/hit/proteina-na-medida/${origem}-${k}`, { keepalive: true, mode: 'no-cors' }).catch(() => {});
+conta('pagina');
+$$(PAGAR).forEach(a => { a.href += '&src=' + origem; a.addEventListener('click', () => conta('compra')); });
 let ofertou = memo('saida');
 if (ofertou) comCupom();
 const abreSaida = () => { if (ofertou) return; ofertou = memo('saida', 1) || 1; comCupom(); saida.showModal(); saida.focus(); };
