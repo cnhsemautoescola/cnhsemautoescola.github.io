@@ -66,8 +66,14 @@ section{padding:90px 0}
 .tema{padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px}
 
 /* catálogo */
-.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px}
-.card{border:1px solid var(--borda);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+/* esteira: mesma do Prato Pequeno; rola com o dedo também */
+.faixa{overflow-x:auto;scrollbar-width:none;padding:8px 0 48px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.faixa::-webkit-scrollbar{display:none}
+.trilho{display:flex;width:max-content}
+.trilho.anda{animation:rola 80s linear infinite}
+.faixa:hover .trilho,.faixa:active .trilho,.faixa:focus-within .trilho{animation-play-state:paused}
+@keyframes rola{to{transform:translateX(-50%)}}
+.card{position:relative;flex:none;width:290px;margin-right:26px;border:1px solid var(--borda);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(13,31,79,.10)}
 .capa{height:270px;display:grid;place-items:center;overflow:hidden}
 .capa img{height:230px;width:auto;border-radius:4px;box-shadow:0 12px 26px rgba(0,0,0,.25)}
@@ -75,7 +81,8 @@ section{padding:90px 0}
 .card h3{font-size:22px}
 .card .tag{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
 .card .rodape{margin-top:auto;padding-top:10px}
-.card a.bt{padding:11px 20px;font-size:15px}
+.card a.bt{padding:11px 20px;font-size:15px;transform:none}
+.card a.bt::after{content:"";position:absolute;inset:0} /* o cartão inteiro abre o produto */
 .breve{font-weight:700;color:#8a94ad}
 
 /* pilares */
@@ -107,12 +114,15 @@ footer a{margin-left:18px}
   .estante{height:360px}
   .livro.l1{width:210px}
   .livro.l2,.livro.l3{width:150px;height:220px;font-size:16px}
-  .grade,.trio{grid-template-columns:1fr}
+  .trio{grid-template-columns:1fr}
   .seguro{grid-template-columns:1fr 1fr}
   section{padding:64px 0}
   .contato{padding:36px 26px}
   footer a{margin:0 16px 0 0}
+  .faixa{mask-image:none}
+  .card{width:270px;margin-right:16px}
 }
+@media (prefers-reduced-motion:reduce){.trilho.anda{animation:none}}
 </style>
 </head>
 <body>
@@ -160,7 +170,9 @@ footer a{margin-left:18px}
       <h2>Nossos títulos</h2>
       <p>Cada livro resolve uma necessidade concreta, do começo ao fim.</p>
     </div>
-    <div class="grade">
+  </div>
+  <div class="faixa">
+    <div class="trilho">
       <article class="card">
         <div class="capa" style="background:linear-gradient(160deg,#e9e0f5,#fff1c9)"><img src="/enfermagem/anotacao/img/capa.jpg" alt="Capa do livro Anotação de Enfermagem do Técnico"></div>
         <div class="corpo">
@@ -280,5 +292,16 @@ footer a{margin-left:18px}
     <span><a href="/cnh/privacidade.html">Política de privacidade</a><a href="https://wa.me/5567981016297" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:contato@edicoesliberna.com.br">Contato</a></span>
   </div>
 </footer>
+<script>
+// 4 cópias: a volta de 50% não tem emenda nem em tela larga. As cópias ficam fora do teclado e do leitor de tela.
+const trilho = document.querySelector(".trilho"), cartoes = [...trilho.children];
+for (let i = 0; i < 3; i++) for (const c of cartoes) {
+  const n = c.cloneNode(true);
+  n.setAttribute("aria-hidden", "true");
+  n.querySelector("a").tabIndex = -1;
+  trilho.append(n);
+}
+trilho.classList.add("anda");
+</script>
 </body>
 </html>
