@@ -74,16 +74,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 /* abertura */
 .abre{position:relative;padding:92px 0 52px;overflow:hidden}
 .abre::before{content:"";position:absolute;right:-16vw;top:-20vw;width:66vw;height:66vw;border-radius:50%;background:radial-gradient(circle,#E4EEE7 0,#EEF3EC 46%,transparent 70%)}
-.abre-g{position:relative;display:grid;grid-template-columns:1.04fr .96fr;grid-template-areas:"txt palco" "ben palco" "compra palco";column-gap:44px;align-items:center}
-.a-txt{grid-area:txt}.a-ben{grid-area:ben}.a-compra{grid-area:compra}.palco{grid-area:palco}
+.abre-g{position:relative;display:grid;grid-template-columns:1.04fr .96fr;grid-template-areas:"txt palco" "ben palco";column-gap:44px;align-items:center}
+.a-txt{grid-area:txt}.a-ben{grid-area:ben}.palco{grid-area:palco}
 .abre h1 em{color:var(--e)}
 .abre h1 .m{font-style:normal;font-weight:600;color:var(--f);background:linear-gradient(transparent 82%,rgba(198,166,107,.6) 0) no-repeat;padding:0 2px}
 .abre .lead{margin:18px 0 0}
 .ben{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px;font:600 15px/1.4 var(--sans)}
 .ben li{display:flex;align-items:flex-start;gap:11px}.ben .i{width:20px;height:20px;color:var(--e);stroke-width:2.1;margin-top:1px}
-.a-compra{margin-top:20px}
-.valor{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin:0 0 14px;font:600 14.5px var(--sans);color:var(--mu)}
-.valor b{font:600 40px/1 var(--serif);color:var(--f);letter-spacing:-.01em}.valor b small{font:600 18px var(--sans);margin-right:4px;color:var(--mu)}
 .palco{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:1/.98}
 .palco::before{content:"";position:absolute;left:8%;right:4%;top:6%;bottom:8%;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 0,#E6EFE8 58%,#DDEAE2 100%);box-shadow:inset 0 0 0 1px rgba(198,166,107,.35)}
 .palco>*{position:absolute;margin:0}
@@ -275,10 +272,9 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
   body{font-size:16px}
   .topo-in{height:60px}.topo nav a.tx{display:none}.marca{font-size:15.5px;white-space:nowrap}
   .abre{padding:80px 0 40px}
-  .abre-g{grid-template-columns:1fr;grid-template-areas:"txt" "palco" "compra" "ben";row-gap:0}
-  .abre .lead{font-size:16.5px;margin-top:12px}
+  .abre-g{grid-template-columns:1fr;grid-template-areas:"txt" "palco" "ben";row-gap:0}
+  .abre .lead{font-size:16.5px;margin-top:12px}.paga{justify-content:center}
   .palco{max-width:400px;margin:14px auto 4px}
-  .a-compra{margin-top:8px;text-align:center}.valor{justify-content:center}.a-compra .btn{width:100%}.paga{justify-content:center}
   .ben{margin-top:26px;padding:20px;background:var(--b);border:1px solid var(--li);border-radius:var(--r)}
   .fio ul{justify-content:flex-start;gap:10px 22px;font-size:13px}
   .dois,.prova,.calc,.oferta,.tres{grid-template-columns:1fr}
@@ -357,15 +353,6 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
     <li><svg class="i"><use href="#ok"/></svg>Dois e-books de bônus.</li>
     <li><svg class="i"><use href="#ok"/></svg>Quatro ferramentas digitais exclusivas.</li>
   </ul>
-  <div class="a-compra" data-compra>
-    <p class="valor">Acesso completo por apenas <b><small>R$</small>37</b></p>
-    <a class="btn" href="https://pay.hotmart.com/W108910520I?checkoutMode=10">Quero minhas 40 receitas proteicas <svg class="i"><use href="#seta"/></svg></a>
-    <p class="micro">Pagamento único • Acesso imediato • Garantia de 7 dias</p>
-    <ul class="paga" aria-label="Formas de pagamento e segurança">
-      <li><svg class="i"><use href="#cadeado"/></svg>Compra segura pela Hotmart</li>
-      <li><svg class="i"><use href="#cartao"/></svg>Cartão, Pix ou boleto</li>
-    </ul>
-  </div>
 </div></section>
 
 <div class="fio"><div class="wrap"><ul>
@@ -723,9 +710,9 @@ addEventListener('scroll', () => {
 const olho = 'IntersectionObserver' in window && !calmo ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); olho.unobserve(e.target); } }), { threshold: .1 }) : null;
 $$('.rev').forEach(e => olho ? olho.observe(e) : e.classList.add('in'));
 
-// Topo sólido e barra fixa do celular: aparece depois da primeira dobra e some sempre que um botão de compra da página está na tela.
+// Topo sólido e barra fixa do celular: só aparece depois da oferta (dono, 22/12: conhecer tudo antes de ver o preço) e some sempre que um botão de compra da página está na tela.
 const fixa = $('#fixa'), aVista = new Set();
-const poeFixa = () => { const on = scrollY > 500 && !aVista.size && scrollY + innerHeight < document.documentElement.scrollHeight - 300;
+const poeFixa = () => { const on = $('#comprar').getBoundingClientRect().top < 0 && !aVista.size && scrollY + innerHeight < document.documentElement.scrollHeight - 300;
   fixa.classList.toggle('on', on); fixa.querySelector('a').tabIndex = on ? 0 : -1; };
 if ('IntersectionObserver' in window) { const v = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? aVista.add(e.target) : aVista.delete(e.target)); poeFixa(); });
   $$('[data-compra]').forEach(e => v.observe(e)); }
