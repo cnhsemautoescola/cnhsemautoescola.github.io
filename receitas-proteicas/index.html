@@ -240,6 +240,10 @@ details p{margin:0 0 20px;padding:0 4px;color:var(--mu);max-width:700px}details 
 
 .fixa{position:fixed;inset:auto 0 0;z-index:15;display:none;align-items:center;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(248,245,238,.96);border-top:1px solid var(--li);box-shadow:0 -12px 30px -20px rgba(22,63,53,.5);transform:translateY(110%);transition:transform .35s;visibility:hidden}
 .fixa.on{transform:none;visibility:visible}
+.zp{width:1.05em;height:1.05em;fill:currentColor;stroke:none;vertical-align:-.15em;margin-right:.35em;color:#128C7E}.rodape .zp{color:#25D366}
+.zap{position:fixed;right:18px;bottom:18px;z-index:14;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:#fff;color:#0B3D2E;font:700 14px var(--sans);text-decoration:none;border:1px solid var(--li);box-shadow:0 14px 30px -14px rgba(22,63,53,.55);transition:bottom .35s,transform .2s}
+.zap:hover{transform:translateY(-2px)}.zap small{display:block;font:600 11px var(--sans);color:var(--mu)}
+.zap i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#25D366}.zap i svg{width:24px;height:24px;fill:#fff;stroke:none}
 .fixa .p{font:600 21px/1 var(--serif);color:var(--f);white-space:nowrap;padding-right:14px;border-right:1px solid var(--li)}.fixa .p small{display:block;font:700 9.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:3px}
 .fixa .btn{flex:1;min-height:48px;padding:12px 14px;font-size:13px}
 
@@ -286,6 +290,8 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
   .gar{grid-template-columns:1fr;justify-items:center;text-align:center;padding:26px 22px}.gar ol{text-align:left}
   .rod-g{grid-template-columns:1fr}
   .fixa{display:flex}
+  .zap{right:12px;bottom:14px;padding:6px}.zap span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.zap i{width:46px;height:46px}
+  .fixa.on~.zap{bottom:calc(82px + env(safe-area-inset-bottom))}
 }
 @media(min-width:901px){.desliza{display:none}}
 .desliza{margin:0;text-align:center;font:600 12px var(--sans);letter-spacing:.08em;color:var(--mu)}
@@ -299,6 +305,7 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
 <a class="pula" href="#conteudo">Pular para o conteúdo</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="zap" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
   <symbol id="seta" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
   <symbol id="escudo" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
@@ -501,7 +508,7 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
       <p>As 40 receitas foram escritas em porções pequenas e cada uma teve proteína, calorias e fibra calculadas pela Tabela TACO. O livro explica, na última página, como a conta foi feita.</p></article>
     <article class="rev" style="--d:.06s"><span class="bola"><svg class="i"><use href="#livro"/></svg></span><h3>Edições Liberna</h3>
       <p>Editora digital brasileira de guias práticos. O catálogo completo está em <a href="https://edicoesliberna.com.br/">edicoesliberna.com.br</a>.</p>
-      <p>Atendimento: <a href="https://wa.me/5567981016297" target="_blank" rel="noopener">WhatsApp (67) 98101-6297</a> ou <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a>.</p></article>
+      <p>Atendimento: <a href="https://wa.me/5567981016297" target="_blank" rel="noopener"><svg class="zp" aria-hidden="true"><use href="#zap"/></svg>WhatsApp (67) 98101-6297</a> ou <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a>.</p></article>
     <article class="rev" style="--d:.12s"><span class="bola"><svg class="i"><use href="#selo"/></svg></span><h3>O que este material não é</h3>
       <p>Não é tratamento, não orienta sobre dose de medicamento e não promete perda de peso. É um livro de receitas e de organização das refeições, independente do fabricante de Mounjaro.</p></article>
   </div>
@@ -569,7 +576,7 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
   <details><summary>Posso imprimir o material?</summary><p>Pode, para uso pessoal. Os e-books são PDFs em formato de página comum de impressora.</p></details>
   <details><summary>O e-book substitui um nutricionista?</summary><p>Não. O material é educativo e informativo. A quantidade de proteína certa para você é individual e deve ser definida pelo seu médico ou nutricionista.</p></details>
   <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias a partir da compra para pedir o reembolso. O pedido é feito em <a href="https://refund.hotmart.com/" target="_blank" rel="noopener">refund.hotmart.com</a>, com o código que está no e-mail de confirmação, ou pelo nosso atendimento.</p></details>
-  <details><summary>Como entro em contato com o suporte?</summary><p>Pelo <a href="https://wa.me/5567981016297" target="_blank" rel="noopener">WhatsApp (67) 98101-6297</a> ou pelo e-mail <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a>.</p></details>
+  <details><summary>Como entro em contato com o suporte?</summary><p>Pelo <a href="https://wa.me/5567981016297" target="_blank" rel="noopener"><svg class="zp" aria-hidden="true"><use href="#zap"/></svg>WhatsApp (67) 98101-6297</a> ou pelo e-mail <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a>.</p></details>
   </div>
 </div></section>
 
@@ -586,7 +593,7 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
     <div><span class="marca-r"><svg viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Logotipo da Edições Liberna"><rect width="40" height="40" rx="9" fill="#23765A"/><path d="M14 9v21h14" stroke="#E3CF9F" stroke-width="4.4" fill="none"/></svg><span class="marca"><small>Editora digital</small>Edições Liberna</span></span>
       <p>40 Receitas Proteicas para Quem Usa Mounjaro é uma publicação da Edições Liberna. Venda, pagamento e entrega processados pela Hotmart.</p></div>
     <div><h3>Atendimento</h3><ul>
-      <li><a href="https://wa.me/5567981016297" target="_blank" rel="noopener">WhatsApp (67) 98101-6297</a></li>
+      <li><a href="https://wa.me/5567981016297" target="_blank" rel="noopener"><svg class="zp" aria-hidden="true"><use href="#zap"/></svg>WhatsApp (67) 98101-6297</a></li>
       <li><a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a></li>
       <li><a href="https://edicoesliberna.com.br/">Catálogo da editora</a></li></ul></div>
     <div><h3>Informações</h3><ul>
@@ -604,6 +611,7 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
 </div></footer>
 
 <div class="fixa" id="fixa"><span class="p"><small>Kit completo</small>R$ 37</span><a class="btn" href="https://pay.hotmart.com/W108910520I" tabindex="-1">Quero as receitas</a></div>
+<a class="zap" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20livro%2040%20Receitas%20Proteicas." target="_blank" rel="noopener"><i><svg aria-hidden="true"><use href="#zap"/></svg></i><span>Suporte pelo WhatsApp<small>(67) 98101-6297 · Edições Liberna</small></span></a>
 
 <!-- Pop-up de saída (12/12/2026, pedido do dono): uma vez por visita, só quando a pessoa vai sair; o cupom já vai no link. Sem relógio. -->
 <dialog class="saida" id="saida" tabindex="-1" aria-labelledby="saida-t">
