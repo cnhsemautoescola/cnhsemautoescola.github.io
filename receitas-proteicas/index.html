@@ -176,6 +176,11 @@ dialog{border:0;padding:0;background:transparent}dialog::backdrop{background:rgb
 .bonus img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.bonus article:hover img{transform:scale(1.04) rotate(-1deg)}
 .bonus .n{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--od)}
 .bonus h3{font-size:24px;margin:6px 0 10px}
+.mais4{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mais4 li{background:var(--b);border:1px solid var(--li);border-radius:22px;padding:14px 18px 20px;text-align:center;box-shadow:var(--sombra2)}
+.mais4 img{width:72%;height:auto;margin:0 auto 6px;display:block}
+.mais4 h3{font-size:18px;margin:0 0 8px}
+.mais4 p{font-size:14px;color:var(--mu);margin:0;line-height:1.5}
 .bonus p{font-size:15px;color:var(--mu);margin:0 0 12px}
 .bonus ul{list-style:none;margin:0 0 16px;padding:0;font:600 13.5px/1.4 var(--sans);color:var(--f)}.bonus li{display:flex;gap:8px;padding:3px 0}.bonus li .i{width:17px;height:17px;color:var(--e);stroke-width:2.1;margin-top:1px}
 .incl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border-top:1px solid var(--li);padding-top:14px;font-size:13px;color:var(--mu)}
@@ -285,6 +290,7 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
   .num5{grid-template-columns:repeat(6,1fr)}.num5 li{grid-column:span 2;padding:20px 6px;font-size:11px}.num5 li:nth-child(n+4){grid-column:span 3;border-top:1px solid rgba(255,255,255,.12)}.num5 li:nth-child(4){border-left:0}
   .dia{grid-template-columns:1fr}
   .teste{flex-direction:column;align-items:flex-start}.teste .btn{width:100%}
+  .mais4{grid-template-columns:1fr 1fr;gap:12px}.mais4 li{padding:10px 12px 16px}.mais4 h3{font-size:16px}.mais4 p{font-size:13px}
   .bonus{grid-template-columns:1fr}.bonus article{grid-template-columns:38% 1fr;padding:20px 18px 20px 6px;gap:6px 12px}.bonus h3{font-size:21px}
   .preco{font-size:56px}
   .gar{grid-template-columns:1fr;justify-items:center;text-align:center;padding:26px 22px}.gar ol{text-align:left}
@@ -338,10 +344,10 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
     <p class="lead">Descubra 40 receitas proteicas, fáceis e saborosas, com porções pequenas e ingredientes do dia a dia, para facilitar sua alimentação mesmo quando a fome diminui.</p>
   </div>
   <div class="palco">
-    <div class="tab disp"><img src="img/pg-cardapio-p.webp" width="480" height="621" alt="Página do cardápio de 28 dias aberta em um tablet"></div>
+    <div class="tab disp"><img src="img/pg-cardapio-p.webp" width="480" height="681" alt="Página do cardápio de 28 dias aberta em um tablet"></div>
     <img class="liv" src="img/3d-manual.webp" srcset="img/3d-manual-p.webp 480w, img/3d-manual.webp 750w" sizes="(max-width:900px) 46vw, 300px" width="750" height="900" fetchpriority="high" alt="Livro 40 Receitas Proteicas para Quem Usa Mounjaro">
-    <img class="bon" src="img/3d-bonus-p.webp" width="620" height="362" alt="Os dois e-books de bônus: 30 Marmitas Proteicas e Comer Fora com Prato Pequeno">
-    <div class="fon disp"><img src="img/pg-receita-p.webp" width="480" height="621" alt="Receita de crepioca de frango aberta em um celular"></div>
+    <img class="bon" src="img/3d-bonus-p.webp" width="620" height="362" alt="Os dois e-books de bônus: 30 Marmitas Proteicas e Comendo Fora">
+    <div class="fon disp"><img src="img/pg-receita-p.webp" width="480" height="981" alt="Receita de crepioca de frango aberta em um celular"></div>
     <figure class="med"><img src="img/prato.webp" width="360" height="360" alt="Frango grelhado com batata-doce e brócolis"><figcaption><b>27 g</b> de proteína</figcaption></figure>
   </div>
   <ul class="ben a-ben">
@@ -411,7 +417,7 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
   <h2 class="rev">Você escolhe a receita. <em>A conta da proteína já está feita.</em></h2></div>
   <ul class="num5 rev">
     <li><b>40</b>Receitas práticas</li>
-    <li><b>58</b>Páginas de conteúdo</li>
+    <li><b>308</b>Páginas na coleção</li>
     <li><b>28</b>Dias de cardápio</li>
     <li><b>4</b>Ferramentas digitais</li>
     <li><b>2</b>E-books de bônus</li>
@@ -471,17 +477,24 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
       <img src="img/3d-marmitas.webp" srcset="img/3d-marmitas-p.webp 480w, img/3d-marmitas.webp 750w" sizes="(max-width:900px) 36vw, 230px" width="750" height="900" loading="lazy" alt="E-book 30 Marmitas Proteicas">
       <div><span class="n">Bônus 01</span><h3>30 Marmitas Proteicas</h3>
         <p>Organize suas refeições com antecedência e tenha opções práticas disponíveis para os dias mais corridos.</p>
-        <ul><li><svg class="i"><use href="#ok"/></svg>30 marmitas pequenas para congelar</li><li><svg class="i"><use href="#ok"/></svg>3 sessões de cozinha, com lista de compras</li><li><svg class="i"><use href="#ok"/></svg>Proteína de cada pote calculada · 43 páginas</li></ul>
+        <ul><li><svg class="i"><use href="#ok"/></svg>30 marmitas pequenas para congelar</li><li><svg class="i"><use href="#ok"/></svg>3 sessões de cozinha, com lista de compras</li><li><svg class="i"><use href="#ok"/></svg>Proteína de cada pote calculada</li><li><svg class="i"><use href="#ok"/></svg>Etiquetas para imprimir · 63 páginas</li></ul>
         <p class="incl"><b>Incluso na compra</b>Vendido separadamente por <s>R$ 40,00</s></p></div>
     </article>
     <article class="rev" style="--d:.08s">
-      <img src="img/3d-fora.webp" srcset="img/3d-fora-p.webp 480w, img/3d-fora.webp 750w" sizes="(max-width:900px) 36vw, 230px" width="750" height="900" loading="lazy" alt="E-book Comer Fora com Prato Pequeno">
-      <div><span class="n">Bônus 02</span><h3>Comer Fora com Prato Pequeno</h3>
+      <img src="img/3d-fora.webp" srcset="img/3d-fora-p.webp 480w, img/3d-fora.webp 750w" sizes="(max-width:900px) 36vw, 230px" width="750" height="900" loading="lazy" alt="E-book Comendo Fora">
+      <div><span class="n">Bônus 02</span><h3>Comendo Fora</h3>
         <p>Um guia para ajudar você a fazer escolhas práticas em restaurantes, padarias, lanchonetes e outros estabelecimentos.</p>
-        <ul><li><svg class="i"><use href="#ok"/></svg>O que pedir em 12 tipos de lugar</li><li><svg class="i"><use href="#ok"/></svg>Tabela de bolso com 32 alimentos</li><li><svg class="i"><use href="#ok"/></svg>Para consultar no celular · 17 páginas</li></ul>
+        <ul><li><svg class="i"><use href="#ok"/></svg>O que pedir em 12 situações fora de casa</li><li><svg class="i"><use href="#ok"/></svg>Frases prontas para dizer ao garçom</li><li><svg class="i"><use href="#ok"/></svg>Tabela de bolso com 32 alimentos</li><li><svg class="i"><use href="#ok"/></svg>Para consultar no celular · 37 páginas</li></ul>
         <p class="incl"><b>Incluso na compra</b>Vendido separadamente por <s>R$ 20,00</s></p></div>
     </article>
   </div>
+  <div class="centro" style="margin-top:56px"><p class="eye rev">Também na coleção</p><h2 class="rev" style="font-size:clamp(24px,3vw,34px)">Mais quatro materiais para <em>organizar a semana.</em></h2></div>
+  <ul class="mais4 rev">
+    <li><img src="img/3d-dias-p.webp" width="480" height="576" loading="lazy" alt="28 Dias de Alimentação Proteica"><h3>28 Dias de Alimentação Proteica</h3><p>O cardápio em volume próprio: uma página por dia, com a receita, a página do livro e a lista de compras de cada semana.</p></li>
+    <li><img src="img/3d-listas-p.webp" width="480" height="576" loading="lazy" alt="Listas de Compras e Planejadores"><h3>Listas de Compras e Planejadores</h3><p>As páginas de imprimir em A4: listas das quatro semanas, compras das marmitas, etiquetas, planejador e checklists.</p></li>
+    <li><img src="img/3d-rotina-p.webp" width="480" height="576" loading="lazy" alt="Manual das Ferramentas Digitais"><h3>Manual das Ferramentas Digitais</h3><p>O passo a passo das quatro ferramentas, com telas reais e respostas para as dúvidas mais comuns.</p></li>
+    <li><img src="img/3d-comece-p.webp" width="480" height="576" loading="lazy" alt="Comece por Aqui"><h3>Comece por Aqui</h3><p>O guia de boas-vindas: o que é cada material e por onde começar, em cinco passos.</p></li>
+  </ul>
 </div></section>
 
 <section class="sec salvia" id="ferramentas"><div class="wrap">
@@ -505,7 +518,7 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
   <div class="centro"><p class="eye rev">Quem faz</p><h2 class="rev">Um material feito com cuidado, <em>por uma editora que responde.</em></h2></div>
   <div class="tres">
     <article class="rev"><span class="bola"><svg class="i"><use href="#tabela"/></svg></span><h3>Como o material foi elaborado</h3>
-      <p>As 40 receitas foram escritas em porções pequenas e cada uma teve proteína, calorias e fibra calculadas pela Tabela TACO. O livro explica, na última página, como a conta foi feita.</p></article>
+      <p>As 40 receitas foram escritas em porções pequenas e cada uma teve proteína, calorias e fibra calculadas pela Tabela TACO. Nesta edição, cada receita traz também carboidratos e gorduras. O livro explica, nas referências, como a conta foi feita.</p></article>
     <article class="rev" style="--d:.06s"><span class="bola"><svg class="i"><use href="#livro"/></svg></span><h3>Edições Liberna</h3>
       <p>Editora digital brasileira de guias práticos. O catálogo completo está em <a href="https://edicoesliberna.com.br/">edicoesliberna.com.br</a>.</p>
       <p>Atendimento: <a href="https://wa.me/5567981016297" target="_blank" rel="noopener"><svg class="zp" aria-hidden="true"><use href="#zap"/></svg>WhatsApp (67) 98101-6297</a> ou <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a>.</p></article>
@@ -518,19 +531,21 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
   <div class="centro"><p class="eye rev">O kit completo</p><h2 class="rev">Tudo o que você precisa para organizar suas refeições <em>em um só lugar.</em></h2></div>
   <div class="oferta rev" data-compra>
     <div class="lado">
-      <span class="et">1 livro + 2 bônus + 4 ferramentas</span>
-      <img src="img/3d-kit.webp" srcset="img/3d-kit-p.webp 900w, img/3d-kit.webp 1500w" sizes="(max-width:900px) 88vw, 480px" width="1500" height="800" loading="lazy" alt="O kit: 40 Receitas Proteicas, 30 Marmitas Proteicas e Comer Fora com Prato Pequeno">
+      <span class="et">7 materiais em PDF + 4 ferramentas</span>
+      <img src="img/3d-colecao.webp" srcset="img/3d-colecao-p.webp 900w, img/3d-colecao.webp 1500w" sizes="(max-width:900px) 88vw, 480px" width="1500" height="1160" loading="lazy" alt="A coleção Proteína na Medida: 40 Receitas Proteicas, 30 Marmitas Proteicas, Comendo Fora, 28 Dias de Alimentação Proteica, Manual das Ferramentas, Comece por Aqui e Listas de Compras">
       <div class="mini4" aria-hidden="true"><img src="img/app-faixa.webp" width="585" height="1200" loading="lazy" alt=""><img src="img/app-prato.webp" width="585" height="1200" loading="lazy" alt=""><img src="img/app-diario.webp" width="585" height="1200" loading="lazy" alt=""><img src="img/app-compras.webp" width="585" height="1200" loading="lazy" alt=""></div>
     </div>
     <div class="cx">
       <h3>Você recebe</h3>
       <ul class="lista">
         <li><svg class="i"><use href="#ok"/></svg>40 receitas proteicas.</li>
-        <li><svg class="i"><use href="#ok"/></svg>Cardápio completo de 28 dias.</li>
-        <li><svg class="i"><use href="#ok"/></svg>Lista de compras.</li>
+        <li><svg class="i"><use href="#ok"/></svg>Cardápio de 28 dias, em volume próprio.</li>
+        <li><svg class="i"><use href="#ok"/></svg>Listas de compras das quatro semanas.</li>
         <li><svg class="i"><use href="#ok"/></svg>Informações nutricionais por porção.</li>
         <li><svg class="i"><use href="#ok"/></svg>Guia de 30 marmitas proteicas.</li>
-        <li><svg class="i"><use href="#ok"/></svg>Guia para comer fora.</li>
+        <li><svg class="i"><use href="#ok"/></svg>Guia Comendo Fora, com 12 situações.</li>
+        <li><svg class="i"><use href="#ok"/></svg>Etiquetas, planejador e checklists em A4.</li>
+        <li><svg class="i"><use href="#ok"/></svg>Manual das ferramentas e guia Comece por Aqui.</li>
         <li><svg class="i"><use href="#ok"/></svg>Quatro ferramentas digitais.</li>
         <li><svg class="i"><use href="#ok"/></svg>Acesso digital imediato.</li>
         <li><svg class="i"><use href="#ok"/></svg>Garantia de 7 dias.</li>
@@ -539,7 +554,7 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
       <div class="soma">
         <p><span>40 Receitas Proteicas</span><s>R$ 37,00</s></p>
         <p><span>30 Marmitas Proteicas</span><s>R$ 40,00</s></p>
-        <p><span>Comer Fora com Prato Pequeno</span><s>R$ 20,00</s></p>
+        <p><span>Comendo Fora</span><s>R$ 20,00</s></p>
         <p class="tot"><span>Os três vendidos separadamente</span><s>R$ 97,00</s></p>
       </div>
       <p class="por">Você leva tudo por</p>
@@ -566,14 +581,14 @@ main>section:not(.abre),.rodape{content-visibility:auto;contain-intrinsic-size:a
   <details><summary>Preciso utilizar whey protein?</summary><p>Não. As receitas usam frango, ovos, peixe, carne, feijões, queijos, iogurte e leite em pó desnatado.</p></details>
   <details><summary>Os ingredientes são caros?</summary><p>São ingredientes de mercado comum, como peito de frango, ovos, feijão, arroz, legumes, sardinha e atum em lata. Nenhuma receita pede produto importado ou suplemento.</p></details>
   <details><summary>As receitas são difíceis de preparar?</summary><p>Não. Cada receita tem de 3 a 6 ingredientes e de 1 a 3 passos de preparo. A maioria rende uma porção, do tamanho de quem está comendo pouco.</p></details>
-  <details><summary>Quanto de proteína existe em cada receita?</summary><p>As refeições têm de 20 a 35 g de proteína por porção; os lanches e bebidas, de 16 a 22 g. Cada receita mostra proteína, calorias e fibra, estimadas pela Tabela TACO.</p></details>
-  <details><summary>O material possui cardápio pronto?</summary><p>Sim. São 4 semanas de cardápio (28 dias), com café da manhã, almoço, lanche e jantar. A lista de compras da primeira semana vem no livro e as quatro semanas estão na lista de compras interativa.</p></details>
+  <details><summary>Quanto de proteína existe em cada receita?</summary><p>As refeições têm de 20 a 35 g de proteína por porção; os lanches e bebidas, de 16 a 22 g. Cada receita mostra proteína, calorias, carboidratos, gorduras e fibras, estimados pela Tabela TACO.</p></details>
+  <details><summary>O material possui cardápio pronto?</summary><p>Sim. São 4 semanas de cardápio (28 dias), com café da manhã, almoço, lanche e jantar. O cardápio vem em um volume próprio, com uma página por dia e a lista de compras de cada semana, que também está em página de imprimir e na lista interativa.</p></details>
   <details><summary>Consigo acessar pelo celular?</summary><p>Sim. Os e-books são arquivos em PDF, que abrem no celular, no tablet e no computador. As ferramentas abrem no navegador do celular.</p></details>
   <details><summary>Preciso instalar algum aplicativo?</summary><p>Não. O PDF abre no leitor que o seu celular já tem e as quatro ferramentas funcionam direto no navegador.</p></details>
   <details><summary>Como receberei o produto?</summary><p>Depois da confirmação do pagamento, a Hotmart envia o acesso para o e-mail informado na compra. No Pix e no cartão a confirmação costuma ser imediata; no boleto, depende da compensação bancária.</p></details>
   <details><summary>O pagamento é único?</summary><p>Sim. São R$ 37 pagos uma única vez, sem mensalidade e sem cobrança futura.</p></details>
   <details><summary>Por quanto tempo terei acesso?</summary><p>Os arquivos são seus: baixe e guarde no celular ou no computador. Eles também ficam disponíveis na sua conta da Hotmart, e o endereço das ferramentas vem dentro do livro.</p></details>
-  <details><summary>Posso imprimir o material?</summary><p>Pode, para uso pessoal. Os e-books são PDFs em formato de página comum de impressora.</p></details>
+  <details><summary>Posso imprimir o material?</summary><p>Pode, para uso pessoal. Os livros foram diagramados para a tela do celular; as listas de compras, as etiquetas e os planejadores vêm em um arquivo próprio, em A4, feito para imprimir.</p></details>
   <details><summary>O e-book substitui um nutricionista?</summary><p>Não. O material é educativo e informativo. A quantidade de proteína certa para você é individual e deve ser definida pelo seu médico ou nutricionista.</p></details>
   <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias a partir da compra para pedir o reembolso. O pedido é feito em <a href="https://refund.hotmart.com/" target="_blank" rel="noopener">refund.hotmart.com</a>, com o código que está no e-mail de confirmação, ou pelo nosso atendimento.</p></details>
   <details><summary>Como entro em contato com o suporte?</summary><p>Pelo <a href="https://wa.me/5567981016297" target="_blank" rel="noopener"><svg class="zp" aria-hidden="true"><use href="#zap"/></svg>WhatsApp (67) 98101-6297</a> ou pelo e-mail <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a>.</p></details>
