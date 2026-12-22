@@ -28,7 +28,7 @@ section{padding:34px 0}
 .topo span:last-child{color:var(--mut);font-weight:500;letter-spacing:.04em;text-transform:none}
 
 /* abertura */
-.heroi{padding:14px 0 40px}
+.heroi{padding:14px 0 18px}
 .heroi .w{display:grid;gap:26px;align-items:center}
 .heroi h1{font-size:clamp(34px,9.4vw,60px)}
 .heroi h1 em{font-style:normal;color:var(--pap)}
@@ -36,12 +36,11 @@ section{padding:34px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;list-style:none;padding:0}
 .chips li{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font:500 13.5px Inter}
 .chips .i{width:16px;height:16px;color:var(--pap)}
-.pilha{position:relative;aspect-ratio:1/.9;max-width:470px;margin:0 auto;width:100%}
-.pilha img{position:absolute;border-radius:6px;box-shadow:0 18px 40px -14px rgba(60,30,10,.45),0 2px 6px rgba(60,30,10,.18)}
-.pilha .p{width:50%;left:25%;top:0;z-index:3}
-.pilha .b1{width:34%;left:4%;top:22%;transform:rotate(-7deg);z-index:1}
-.pilha .b2{width:34%;right:4%;top:22%;transform:rotate(7deg);z-index:1}
-.pilha .b3{width:26%;left:37%;top:56%;z-index:4;transform:rotate(2deg)}
+.renda{background:#FFF3D1;border:1.5px solid #F4B92F;border-radius:16px;padding:16px 18px;margin:18px 0 4px}
+.renda p{font:500 15.5px Inter;color:#3d3630}
+.renda b{display:block;font:700 clamp(27px,7.6vw,42px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.015em;margin:4px 0 8px}
+.renda b em{font-style:normal;color:var(--pap)}
+.renda small{display:block;font-size:13px;line-height:1.45;color:var(--mut)}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ver);color:#fff;text-decoration:none;font:700 17px/1.2 Inter;text-align:center;padding:18px 22px;border-radius:14px;box-shadow:0 10px 24px -10px rgba(27,122,67,.7);transition:background .2s}
 .btn:hover{background:var(--ver2)}
 .sob{font-size:13.5px;color:var(--mut);margin-top:10px;display:flex;gap:6px;align-items:center;justify-content:center}
@@ -49,14 +48,17 @@ section{padding:34px 0}
 
 /* o que você recebe */
 .bento{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:20px}
-.bento > *{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative}
-.bento .g{grid-column:1/-1;display:grid;grid-template-columns:38% 1fr;gap:16px;align-items:center;padding:18px;background:var(--pap);color:#fff;border:0}
-.bento .g img{border-radius:5px;box-shadow:0 12px 26px -10px rgba(0,0,0,.55)}
+.bento > *{background:var(--card);border:1px solid var(--line);border-radius:18px;position:relative}
+.bento .g{grid-column:1/-1;display:grid;grid-template-columns:44% 1fr;gap:12px;align-items:center;padding:16px 16px 16px 10px;background:#16382C;color:#fff;border:0}
 .bento .g h3{font-size:clamp(21px,5.6vw,30px);margin:4px 0 8px}
 .bento .g p{font-size:14.5px;opacity:.95}
-.bento .g .k{color:#fff;opacity:.8;margin:0}
+.bento .g .k{color:#F4B92F;margin:0}
 .bento .b{padding:10px}
-.bento .b img{border-radius:4px;width:100%;margin:0 0 10px;box-shadow:0 10px 20px -10px rgba(60,30,10,.5)}
+.bento .b img{width:100%;margin:0 0 6px}
+.salta{position:relative;cursor:zoom-in;transition:transform .28s cubic-bezier(.2,.9,.3,1.15);-webkit-touch-callout:none;user-select:none}
+.salta.on{transform:scale(1.9);z-index:6}
+.bento .g .salta,.bento .b:nth-child(2) .salta{transform-origin:12% 50%}
+.bento .b:nth-child(4) .salta{transform-origin:88% 50%}
 .bento .b .k{margin-bottom:4px;font-size:11px}
 .bento .b h3{font-size:15px;line-height:1.15}
 .bento .b p{font-size:12px;line-height:1.35;color:var(--mut);margin-top:4px}
@@ -71,14 +73,11 @@ section{padding:34px 0}
 .lista{list-style:none;padding:0;display:grid;gap:9px}
 .lista li{display:flex;gap:10px;font-size:15px;align-items:flex-start}
 .lista .i{color:var(--ver);margin-top:2px}
-.linhas{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.linhas{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-content:start}
 .linhas figure{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1/1;background:#ddd}
 .linhas img{width:100%;height:100%;object-fit:cover}
 .linhas figcaption{position:absolute;inset:auto 0 0 0;padding:26px 8px 7px;background:linear-gradient(transparent,rgba(20,12,6,.85));color:#fff;font:700 12.5px/1.2 Inter}
 .linhas figcaption small{display:block;font:500 11.5px Inter;opacity:.9}
-.tira{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 14px;margin:22px -20px 0;scrollbar-width:none}
-.tira::-webkit-scrollbar{display:none}
-.tira img{height:min(62vw,430px);width:auto;max-width:none;border-radius:8px;border:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(60,30,10,.4);scroll-snap-align:center;cursor:zoom-in}
 .nota{font-size:13px;color:var(--mut);text-align:center}
 
 /* conta */
@@ -128,23 +127,20 @@ footer a{color:inherit}
 .barra div{font:500 12px/1.2 Inter;color:var(--mut)}
 .barra div b{display:block;font:700 21px/1 Fraunces,serif;color:var(--ink)}
 .barra .btn{padding:13px 18px;font-size:15px;flex:1;max-width:320px}
-dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
-dialog img{max-width:96vw;max-height:94vh;border-radius:8px}
-dialog::backdrop{background:rgba(20,12,6,.86)}
 
 @media (min-width:860px){
  section{padding:72px 0}
- .heroi .w{grid-template-columns:1.05fr .95fr;gap:48px}
- .heroi .btn{display:inline-flex}.heroi .sob{justify-content:flex-start}
+ .heroi .w{max-width:800px;text-align:center}
+ .heroi .btn{display:inline-flex}.heroi p.s{margin-left:auto;margin-right:auto}.chips{justify-content:center}
+ .renda{max-width:620px;margin-left:auto;margin-right:auto;padding:22px 26px}
  .bento{grid-template-columns:1.5fr 1fr 1fr 1fr}
  .bento .g{grid-column:auto;grid-row:span 2;grid-template-columns:1fr;padding:26px;align-content:center}
- .bento .g img{width:62%}
+ .bento .g img{width:78%}.bento .g .salta{transform-origin:30% 40%}.salta.on{transform:scale(1.6)}
  .bento .l{grid-column:2/-1}
  .col2{grid-template-columns:1fr 1fr;gap:48px}
  .bento .b{padding:14px}.bento .b h3{font-size:17px}.bento .b p{font-size:13px}
  .linhas figure{aspect-ratio:16/10}
  .conta{grid-template-columns:1fr 1fr;gap:48px}
- .tira{justify-content:center}
  body{padding-bottom:0}.barra{display:none}
 }
 </style>
@@ -171,6 +167,11 @@ dialog::backdrop{background:rgba(20,12,6,.86)}
  <div>
   <p class="k">Renda extra com tempero caseiro</p>
   <h1>Faça tempero em casa e <em>venda toda semana</em>.</h1>
+  <div class="renda">
+   <p>Vendendo de 2 a 5 kits por dia, entram</p>
+   <b><em>R$ 2.100 a R$ 5.250</em> por mês</b>
+   <small>Conta com o kit de três potes a R$ 35, em 30 dias. É o valor das vendas, antes dos custos, e depende de quanto você vende.</small>
+  </div>
   <p class="s">O manual completo com 100 receitas em gramas e o passo a passo para embalar, colocar preço e vender para vizinhos, família e irmãos da igreja.</p>
   <ul class="chips">
    <li><svg class="i"><use href="#livro"/></svg>100 receitas</li>
@@ -180,12 +181,6 @@ dialog::backdrop{background:rgba(20,12,6,.86)}
   <a class="btn" href="#oferta">Quero o manual por R$ 12,90 <svg class="i"><use href="#seta"/></svg></a>
   <p class="sob"><svg class="i"><use href="#cad"/></svg>Pagamento único · acesso na hora, por e-mail</p>
  </div>
- <div class="pilha">
-  <img class="b1" src="img/capa-chas.jpg" alt="Bônus: 40 Chás e Infusões" width="600" height="851">
-  <img class="b2" src="img/capa-saladas.jpg" alt="Bônus: 30 Saladas no Pote" width="600" height="851">
-  <img class="p" src="img/capa-temperos.jpg" alt="Capa do manual Tempero Caseiro que Vende" width="600" height="851">
-  <img class="b3" src="img/capa-frango.jpg" alt="Bônus: 30 Jeitos de Temperar Frango" width="600" height="851">
- </div>
 </div></section>
 
 <section id="recebe"><div class="w">
@@ -193,12 +188,12 @@ dialog::backdrop{background:rgba(20,12,6,.86)}
  <h2>Um manual e três bônus para vender mais.</h2>
  <div class="bento">
   <div class="g">
-   <img src="img/capa-temperos.jpg" alt="" loading="lazy" width="600" height="851">
+   <img class="salta" src="img/3d-temperos.webp" alt="Manual Tempero Caseiro que Vende, em espiral" loading="lazy" width="750" height="900">
    <div><p class="k">Manual principal</p><h3>Tempero Caseiro que Vende</h3><p>100 receitas em seis linhas de produto, mais o negócio inteiro: equipamentos, potes, lacre, rótulo, preço e venda.</p></div>
   </div>
-  <div class="b"><img src="img/capa-chas.jpg" alt="" loading="lazy" width="600" height="851"><p class="k">Bônus 1</p><h3>40 Chás e Infusões</h3><p>Saquinhos para vender junto.</p></div>
-  <div class="b"><img src="img/capa-saladas.jpg" alt="" loading="lazy" width="600" height="851"><p class="k">Bônus 2</p><h3>30 Saladas no Pote</h3><p>Almoço por encomenda.</p></div>
-  <div class="b"><img src="img/capa-frango.jpg" alt="" loading="lazy" width="600" height="851"><p class="k">Bônus 3</p><h3>30 Jeitos de Temperar Frango</h3><p>Para mostrar como usar o tempero.</p></div>
+  <div class="b"><img class="salta" src="img/3d-chas.webp" alt="Bônus 40 Chás e Infusões, em espiral" loading="lazy" width="750" height="900"><p class="k">Bônus 1</p><h3>40 Chás e Infusões</h3><p>Saquinhos para vender junto.</p></div>
+  <div class="b"><img class="salta" src="img/3d-saladas.webp" alt="Bônus 30 Saladas no Pote, em espiral" loading="lazy" width="750" height="900"><p class="k">Bônus 2</p><h3>30 Saladas no Pote</h3><p>Almoço por encomenda.</p></div>
+  <div class="b"><img class="salta" src="img/3d-frango.webp" alt="Bônus 30 Jeitos de Temperar Frango, em espiral" loading="lazy" width="750" height="900"><p class="k">Bônus 3</p><h3>30 Jeitos de Temperar Frango</h3><p>Para mostrar como usar o tempero.</p></div>
   <div class="l"><svg class="i"><use href="#cel"/></svg><div><b>Quatro arquivos em PDF</b><span>Chegam no seu e-mail quando o pagamento é aprovado. Abra no celular quantas vezes quiser.</span></div></div>
  </div>
 </div></section>
@@ -225,29 +220,20 @@ dialog::backdrop{background:rgba(20,12,6,.86)}
    <figure><img src="img/l-especiais.jpg" alt="" loading="lazy"><figcaption>Linha especial<small>12 receitas</small></figcaption></figure>
   </div>
  </div>
- <div class="tira" id="tira">
-  <img src="img/p1.jpg" alt="Página de receita do manual" loading="lazy">
-  <img src="img/p2.jpg" alt="Página de receita do manual" loading="lazy">
-  <img src="img/p3.jpg" alt="Página do capítulo Quanto cobrar" loading="lazy">
-  <img src="img/p4.jpg" alt="Página do capítulo Como vender" loading="lazy">
-  <img src="img/p5.jpg" alt="Página do capítulo Potes e embalagens" loading="lazy">
- </div>
- <p class="nota">Páginas de verdade do manual. Arraste para o lado e toque para ampliar.</p>
 </div></section>
 
 <section><div class="w conta">
  <div>
-  <p class="k">A conta da meta</p>
-  <h2>Quantos potes para chegar aonde você quer.</h2>
-  <p style="margin-top:14px">O manual não promete ganho. Ele ensina a calcular. No exemplo do livro, um pote de pasta de alho custa R$ 5,55 para fazer e é vendido a R$ 12,00. A tabela mostra quantos potes por dia dão cada meta.</p>
-  <p class="nota" style="text-align:left;margin-top:10px">Exemplo de conta com preços de dezembro de 2026. O seu resultado depende do seu custo e de quanto você vende.</p>
+  <p class="k">A conta é simples</p>
+  <h2>Venda alguns kits por dia e veja quanto entra no mês.</h2>
+  <p style="margin-top:14px">O manual ensina a montar kits com três potes de tempero, que saem por R$ 30 a R$ 35. Veja a conta com o kit a R$ 35, em um mês de 30 dias.</p>
+  <p class="nota" style="text-align:left;margin-top:10px">É o valor das vendas, antes de descontar ingredientes e potes. É uma conta, não uma promessa: o resultado depende de quanto você vende.</p>
  </div>
  <table>
-  <tr><th>Meta de sobra no mês</th><th>Potes por dia</th></tr>
-  <tr><td>R$ 500</td><td>3 a 4</td></tr>
-  <tr><td>R$ 1.000</td><td>6 a 7</td></tr>
-  <tr><td>R$ 2.000</td><td>13</td></tr>
-  <tr><td>R$ 5.000</td><td>32</td></tr>
+  <tr><th>Vendendo por dia</th><th>Entra no mês</th></tr>
+  <tr><td>1 kit</td><td>R$ 1.050</td></tr>
+  <tr><td>3 kits</td><td>R$ 3.150</td></tr>
+  <tr><td>5 kits</td><td>R$ 5.250</td></tr>
  </table>
 </div></section>
 
@@ -297,7 +283,6 @@ dialog::backdrop{background:rgba(20,12,6,.86)}
 </footer>
 
 <div class="barra" id="barra"><div><b>R$ 12,90</b>manual + 3 bônus</div><a class="btn compra" href="#oferta">Quero meu pacote</a></div>
-<dialog id="zoom"><img alt=""></dialog>
 
 <script>
 // link do checkout da Hotmart: preencher quando o produto existir. Vazio = os botões levam até a oferta.
@@ -308,10 +293,12 @@ if (CHECKOUT) document.querySelectorAll(".compra").forEach(a => a.href = CHECKOU
 const barra = document.getElementById("barra"), visto = {};
 const io = new IntersectionObserver(es => { es.forEach(x => visto[x.target.id || "heroi"] = x.isIntersecting); barra.classList.toggle("on", !visto.heroi && !visto.oferta); });
 document.querySelectorAll(".heroi,#oferta").forEach(s => io.observe(s));
-// ampliar página do manual no toque
-const zoom = document.getElementById("zoom");
-document.getElementById("tira").onclick = e => { if (e.target.tagName === "IMG") { zoom.firstChild.src = e.target.src; zoom.showModal(); } };
-zoom.onclick = () => zoom.close();
+// livro salta enquanto o mouse ou o dedo está em cima; no dedo, fica mais 1,2 s depois de soltar
+document.querySelectorAll(".salta").forEach(l => {
+  let t;
+  l.onpointerenter = () => { clearTimeout(t); l.classList.add("on"); };
+  l.onpointerleave = e => { t = setTimeout(() => l.classList.remove("on"), e.pointerType === "mouse" ? 0 : 1200); };
+});
 </script>
 </body>
 </html>
