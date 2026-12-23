@@ -13,9 +13,9 @@
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261220c">
+<link rel="stylesheet" href="style.css?v=20261223">
 <!-- Meta Pixel -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2790073064724013');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Manual da Primeira Habilitação',value:19.90,currency:'BRL'});</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2790073064724013');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Manual da Primeira Habilitação',value:9.90,currency:'BRL'});</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2790073064724013&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
@@ -24,11 +24,12 @@
      Cores: tema claro (ver o fim do style.css): texto marinho, azul no destaque, verde só no botão de compra, vermelho só no prazo.
      07/12/2026: o produto virou o "Manual da Primeira Habilitação" (119 p.), sem complementos; página, selos e vídeo adaptados.
      07/12/2026 (tarde): o usuário tirou o prazo de tudo; o preço fica em R$ 19,90, sem contador nem data.
+     23/12/2026: teste de preço do usuário: R$ 9,90 e sem pop-up de saída (antes: antigo-2026-12-23-preco-1990/).
      Versões anteriores: antigo-2026-12-06-venda-direta-reprova/ e antigo-2026-12-07-guia/. -->
 <header class="topo"><div class="wrap topo-in">
   <a class="marca" href="./"><b>CNH</b><span>Sem Autoescola</span></a>
   <nav class="menu"><a href="#guia">O que tem dentro</a><a href="#folhear">Por dentro</a><a href="#duvidas">Dúvidas</a>
-    <a class="btn mini compra" href="#" data-o="site-topo" data-e="compra-topo">Comprar<span class="so-g"> · R$ <span class="preco-txt">19,90</span></span></a></nav>
+    <a class="btn mini compra" href="#" data-o="site-topo" data-e="compra-topo">Comprar<span class="so-g"> · R$ <span class="preco-txt">9,90</span></span></a></nav>
 </div></header>
 
 <section class="abre vsl" id="vsl"><div class="wrap estreito">
@@ -42,7 +43,7 @@
   <script>// computador (tela larga) = vídeo horizontal grande; celular = vertical. Escolhido antes de baixar qualquer um.
   (() => { const h = matchMedia("(min-width: 900px)").matches, v = document.getElementById("vsl-video");
     if (h) { v.parentElement.classList.add("h"); document.getElementById("vsl-som-t").textContent = "Clique para ouvir"; }
-    v.poster = h ? "vsl-nomade-h-capa.jpg" : "vsl-nomade-capa.jpg"; v.src = h ? "vsl-nomade-h.mp4" : "vsl-nomade.mp4"; })();</script>
+    v.poster = h ? "vsl-nomade-h-capa.jpg" : "vsl-nomade-capa.jpg"; v.src = h ? "vsl-nomade-h.mp4?v=20261223" : "vsl-nomade.mp4?v=20261223"; })();</script>
   <p class="vsl-gancho">A prova tem <b>30 questões</b> e você precisa acertar <b>20</b>. Assista e veja como estudar do jeito certo em <b>14 dias</b>.</p>
   <p class="bonus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="4" rx="1"/><path d="M6 13v8h12v-8M12 9v12M12 9c-1.500-4-6-4-5-1 .500 1 2.500 1 5 1zM12 9c1.500-4 6-4 5-1-.500 1-2.500 1-5 1z"/></svg><b>3 bônus:</b> Simulador online, Resumão em Áudio e Guia do Instrutor</p>
   <a class="btn grande compra" href="#" data-o="site-vsl" data-e="compra-vsl">Quero começar a estudar hoje →</a>
@@ -133,7 +134,7 @@
         <li><span>Como Escolher Seu Instrutor</span><span>13 páginas</span></li>
       </ul>
       <div>
-        <p class="preco"><small>R$</small><span class="preco-txt">19,90</span></p>
+        <p class="preco"><small>R$</small><span class="preco-txt">9,90</span></p>
         <p class="pg">Pagamento único, sem mensalidade.</p>
         <a class="btn grande compra" href="#">Quero o Manual completo →</a>
         <p class="nota-pag"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7.500a5 5 0 0 1 10 0V10"/><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M12 14.500v2.500"/></svg>Pagamento seguro pela Hotmart. No Pix, o CPF é só para gerar o código.</p>
@@ -173,23 +174,10 @@
   <p class="zl" aria-live="polite"></p>
 </dialog>
 
-<!-- Pop-up de saída (11/12/2026, pedido do usuário): uma vez por visita, com o cupom já no link. -->
-<dialog class="saida" id="saida" tabindex="-1" aria-labelledby="saida-t">
-  <button class="sx" aria-label="Fechar" data-fecha>×</button>
-  <img src="capa-manual.jpg" alt="Capa do Manual da Primeira Habilitação, Edição 2027" loading="lazy">
-  <p class="eyebrow centro">Antes de você sair</p>
-  <h2 id="saida-t">Leve o Manual com <em>desconto</em></h2>
-  <p class="saida-preco"><s>R$ 19,90</s> <b>R$ 9,99</b></p>
-  <p class="saida-txt">Manual completo + 3 bônus. Garantia de 7 dias.</p>
-  <a class="btn grande compra" href="#" data-o="site-saida" data-e="compra-saida">Quero por R$ 9,99 →</a>
-  <p class="saida-txt">O desconto já vai aplicado no pagamento.</p>
-  <button class="saida-nao" data-fecha>Não, obrigado</button>
-</dialog>
-
 <!-- WhatsApp de suporte da editora (trocado em 10/12/2026): (67) 98101-6297. -->
 <a class="zap" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Manual%20da%20Primeira%20Habilita%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Tirar dúvidas pelo WhatsApp" onclick="registra('whatsapp')"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.3z"/></svg><span>Dúvidas? Chame no WhatsApp</span></a>
 
-<div class="fixo" id="fixo"><a class="btn compra" href="#"><span>Quero o manual por R$ <span class="preco-txt">19,90</span> →</span></a></div>
+<div class="fixo" id="fixo"><a class="btn compra" href="#"><span>Quero o manual por R$ <span class="preco-txt">9,90</span> →</span></a></div>
 
 <footer><div class="wrap">
   <p><b>CNH Sem Autoescola</b> · Material de estudo independente, sem vínculo com o DETRAN, a Senatran ou o Contran.</p>
@@ -197,7 +185,7 @@
   <p>Autor: <a href="https://www.instagram.com/ricardofreiitas.adv/" target="_blank" rel="noopener">Ricardo de Freitas, advogado (OAB/MS 31.927)</a> · Venda e entrega pela Hotmart · Contato: WhatsApp (67) 98101-6297</p>
   <p>Site particular de material de estudo. Não é o DETRAN nem um site do governo. Este site não pede senha, CPF nem dados de cartão: o pagamento (e o CPF, exigido para gerar o Pix) fica no checkout seguro da Hotmart.</p>
 </div></footer>
-<script src="config.js?v=20261211c"></script><script src="dados.js"></script><script src="fx.js"></script>
+<script src="config.js?v=20261223"></script><script src="dados.js"></script><script src="fx.js"></script>
 <script>
 registra("pagina");
 document.querySelectorAll("a.compra").forEach(a => {
@@ -244,39 +232,6 @@ fita.onscroll = legenda;
 zoom.onclick = e => { const d = e.target.dataset.d; d ? vai(atual() + +d, true) : e.target.tagName !== "IMG" && zoom.close(); };
 // no documento, não no pop-up: a seta que some na ponta perde o foco e a tecla deixaria de chegar
 addEventListener("keydown", e => { const d = zoom.open && { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); vai(atual() + d, true); } });
-// Pop-up de saída. Abre uma vez por visita quando a pessoa: leva o mouse para fechar a aba (computador),
-// aperta voltar ou rola rápido para cima (celular), volta do checkout sem comprar ou sai do site e volta.
-// Depois de aberto, todo botão de compra leva o cupom. Fechar no X do celular não dá para perceber antes.
-const saida = document.getElementById("saida");
-const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage[k]; } catch (e) {} };
-let ofertou = memo("saida");
-const abreSaida = () => { if (ofertou || !CHECKOUT) return; ofertou = memo("saida", 1) || 1; saida.showModal(); saida.focus(); registra("saida-viu"); };
-saida.onclick = e => { if (e.target === saida || "fecha" in e.target.dataset) saida.close(); };
-document.addEventListener("click", e => {
-  const a = e.target.closest("a.compra");
-  if (a && CHECKOUT) {
-    memo("foi-comprar", 1);
-    if (ofertou && !a.href.includes("offDiscount=")) a.href += "&offDiscount=" + CUPOM_SAIDA;
-  }
-  // O "voltar" só pode ser percebido depois de um toque na página. Quem veio de anúncio fica de fora:
-  // a Meta proíbe página de anúncio que atrapalha o botão voltar.
-  if (!ofertou && !history.state && origem() !== "ad") { history.replaceState("base", ""); history.pushState("dentro", ""); }
-}, true);
-addEventListener("popstate", e => { if (e.state === "base") abreSaida(); });
-addEventListener("pageshow", () => { if (memo("foi-comprar")) abreSaida(); });
-document.documentElement.addEventListener("mouseleave", e => { if (e.clientY <= 0) abreSaida(); });
-let saiu = 0, dedo = 0, marcaY = 0, marcaT = 0;
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) saiu = Date.now();
-  else if (saiu && Date.now() - saiu > 2000) abreSaida();
-});
-addEventListener("touchmove", () => dedo = Date.now(), { passive: true });  // sem dedo = rolagem de link interno, não conta
-addEventListener("scroll", () => {
-  const t = Date.now();
-  if (t - marcaT > 400) { marcaT = t; marcaY = scrollY; }
-  else if (marcaY - scrollY > 500 && t - dedo < 1000) abreSaida();
-}, { passive: true });
-
 // Vídeo de venda: o navegador só deixa tocar sozinho sem som; ao tocar no aviso, volta do início com som e sem repetir.
 const vv = document.getElementById("vsl-video"), vs = document.getElementById("vsl-som");
 let somLigado = false;
@@ -295,13 +250,11 @@ if (matchMedia("(min-width: 900px)").matches) {
   vv.play().then(() => { somLigado = true; vv.loop = false; vv.controls = true; vs.remove(); registra("vsl-som-auto"); }).catch(mudo);
 }
 // Tempo na página (só com a aba à vista): o contador mostra quantos chegam a 10, 20, 40 e 90 s.
-// No celular, depois de 20 s o pop-up abre sozinho (ficou em 10 s por minutos em 11/12 à noite; o usuário mandou voltar para 20 s), menos para quem está vendo o vídeo com som ou as páginas ampliadas.
 let seg = 0;
 setInterval(() => {
   if (document.hidden) return;
   seg++;
   if ([10, 20, 40, 90].includes(seg)) registra("t" + seg);
-  if (seg >= 20 && !ofertou && !zoom.open && (vv.muted || vv.paused) && matchMedia("(max-width: 899px)").matches) { registra("saida-auto"); abreSaida(); }
 }, 1000);
 </script>
 </body>

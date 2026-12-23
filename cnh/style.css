@@ -540,23 +540,6 @@ body::before{display:none}
 .selo-sim{display:inline-flex;align-items:center;margin:0 0 16px;padding:11px 20px;border-radius:999px;background:#16A34A;color:#fff;font:800 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 0 5px rgba(22,163,74,.20),0 12px 28px -8px rgba(22,163,74,.65)}
 .selo-sim .i{margin-right:8px}
 
-/* 11/12/2026: pop-up de saída com o cupom de R$ 9,99 */
-.saida{width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto;padding:26px 24px 18px;border:0;border-radius:22px;background:#fff;color:var(--txt);text-align:center;box-shadow:0 40px 90px -30px rgba(11,30,66,.7)}
-.saida:focus{outline:0}
-.saida[open]{animation:sobe .3s ease}
-.saida::backdrop{background:rgba(11,30,66,.6)}
-.saida img{width:104px;margin:0 auto 16px;border-radius:6px;box-shadow:0 18px 36px -18px rgba(11,30,66,.7)}
-.saida .eyebrow{margin-bottom:10px}
-.saida h2{font-size:28px}
-.saida-preco{margin:12px 0 8px}
-.saida-preco s{color:var(--mut);font-size:18px;margin-right:8px}
-.saida-preco b{font:600 44px/1 var(--serif);color:#15803D}
-.saida-txt{margin:0 0 12px;font-size:14.5px;line-height:1.4;color:var(--mut)}
-.saida .btn+.saida-txt{margin:10px 0 2px;font-size:13px}
-.saida button{border:0;background:none;color:var(--mut);cursor:pointer}
-.saida-nao{padding:12px 20px;font:500 14px/1 var(--sans);text-decoration:underline}
-.sx{position:absolute;top:8px;right:8px;width:44px;height:44px;font:400 28px/1 var(--sans)}
-
 /* 12/12/2026: oferta no padrão do site das receitas (pedido do usuário): painel azul com capa, páginas e bônus + lista de tudo
    o que a pessoa leva, soma riscada e preço de hoje. Classes novas (.of2, .itens) para não herdar as regras da .oferta antiga. */
 .of2{display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden;background:#fff;border:1px solid rgba(20,87,214,.28);box-shadow:0 40px 90px -50px rgba(11,30,66,.6)}
