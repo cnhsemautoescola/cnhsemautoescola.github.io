@@ -100,6 +100,14 @@ section{padding:clamp(72px,9vw,128px) 0}
 .conta li span:last-child{white-space:nowrap;color:var(--mu);font-weight:500}
 .pq{font-size:17px;line-height:1.42;margin:0 0 22px;max-width:27em}
 .preco{font:800 clamp(82px,10vw,124px)/.9 var(--t);letter-spacing:-.055em;margin:26px 0 22px;white-space:nowrap}
+.conta li small{display:block;font-size:15px;font-weight:500;color:var(--mu)}.conta li s{white-space:nowrap;color:var(--mu);font-weight:600;align-self:center}
+.conta .tot{border-bottom:0;font-weight:800;font-size:20px}.conta .tot s{color:var(--no);font-size:24px;font-weight:800}
+.por{font-weight:700;font-size:20px}.por+.preco{margin-top:12px;display:flex;align-items:flex-start;font-size:clamp(72px,7.6vw,96px)}.preco i{font-style:normal;font-size:.4em;letter-spacing:-.02em}
+.balao{position:relative;align-self:center;margin-left:20px;padding:10px 13px 11px;border-radius:14px;background:var(--no);color:#fff;font:800 28px/1 var(--t);letter-spacing:-.02em;text-align:center;animation:balanca 1.5s ease-in-out infinite alternate}
+.balao em{display:block;margin-top:4px;font:700 12px/1 var(--s);letter-spacing:0;white-space:nowrap}
+.balao::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right:10px solid var(--no)}
+@keyframes balanca{from{transform:translateX(-4px) rotate(-3deg)}to{transform:translateX(6px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.balao{animation:none}}
 .preco small{font-size:.32em;letter-spacing:-.02em;vertical-align:.95em;margin-right:.12em}
 .btn{display:flex;align-items:center;justify-content:center;background:var(--ok);color:#fff;text-decoration:none;font:700 clamp(19px,2vw,22px)/1.15 var(--s);text-align:center;padding:23px 28px;border-radius:20px;box-shadow:0 7px 0 #0B4D24;transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translateY(2px);box-shadow:0 5px 0 #0B4D24}.btn:active{transform:translateY(7px);box-shadow:none}
@@ -230,23 +238,26 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
   </div>
 </div></section>
 
-<!-- 21/12/2026: pacote único a R$ 53, sem preço riscado. O dono quer "de R$ 97": só entra se a soma dos avulsos na Hotmart der R$ 97 de verdade
-     (hoje dá R$ 69,50: 9350746 19,90 + 9251236 14,90 + 9251281 14,90 + 9251308 9,90 + 9251336 9,90). Falta o OK dele para o manual avulso ir a R$ 47,40. -->
+<!-- 23/12/2026 (pedido do dono): cada parte com o preço avulso riscado, soma R$ 197,00, balão 73% (1 - 53/197).
+     Preço de cada avulso na Hotmart: 9350746 77,00 + 9251236 47,00 + 9251281 29,00 + 9251308 27,00 + 9251336 17,00. O Plano não é vendido sozinho: sem preço.
+     Mudou um preço lá = refazer a lista, a soma e o balão aqui no mesmo dia. -->
 <section class="oferta" id="comprar"><div class="w">
   <h2>As seis partes, em um pagamento&nbsp;só.</h2>
   <div class="caixa">
     <div class="kit"><img src="img/3d-kit.webp" width="2100" height="720" loading="lazy" alt="As seis partes: Super Manual de Estudos, Dicionário, Questões, Contas, Simulador e Plano de 60 Dias"></div>
     <div class="conta"><div>
       <ul>
-        <li><span>Super Manual de Estudos</span><span>703 páginas</span></li>
-        <li><span>592 Questões Comentadas</span><span>459 páginas</span></li>
-        <li><span>Contas do Plantão</span><span>226 contas</span></li>
-        <li><span>Simulador no Celular</span><span>592 questões</span></li>
-        <li><span>Dicionário de Termos</span><span>410 termos</span></li>
-        <li><span>Plano de Estudo</span><span>60 dias</span></li>
+        <li><span>Super Manual de Estudos<small>703 páginas</small></span><s>R$ 77,00</s></li>
+        <li><span>592 Questões Comentadas<small>459 páginas</small></span><s>R$ 47,00</s></li>
+        <li><span>Contas do Plantão<small>226 contas</small></span><s>R$ 29,00</s></li>
+        <li><span>Simulador no Celular<small>592 questões</small></span><s>R$ 27,00</s></li>
+        <li><span>Dicionário de Termos<small>410 termos</small></span><s>R$ 17,00</s></li>
+        <li><span>Plano de Estudo<small>60 dias</small></span><span>Vai junto</span></li>
+        <li class="tot"><span>Vendidos separadamente</span><s>R$ 197,00</s></li>
       </ul>
       </div><div>
-      <div class="preco"><small>R$</small>53</div>
+      <p class="por">Você leva tudo por</p>
+      <div class="preco"><small>R$</small>53<i>,00</i><b class="balao">73%<em>de desconto</em></b></div>
       <p class="pq">As seis partes juntas, em pagamento único.</p>
       <a class="btn" href="https://pay.hotmart.com/C108949413W">Quero o Super Manual</a>
       <ul class="selos">
