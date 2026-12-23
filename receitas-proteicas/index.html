@@ -338,6 +338,14 @@ summary{font-weight:700;font-size:17.5px}
  .preco{font-size:clamp(56px,19.5vw,92px);gap:6px}.preco small{font-size:21px}.balao{margin-left:8px;padding:8px 9px;font-size:22px;border-radius:12px}.balao em{font-size:10.5px}
  .bonus article{grid-template-columns:1fr;padding:22px 22px 24px}.bonus article img{width:58%;margin:0 auto}
  .btn{font-size:17px;padding:16px 14px;gap:8px}.oferta .btn{font-size:18px}.abre .ben{padding-right:44px}}
+/* veja por dentro (23/12/2026): páginas reais do PDF e uma receita completa grátis, no lugar de depoimentos */
+.dentro{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.dentro img{width:100%;border-radius:12px;box-shadow:0 0 0 1px var(--li),var(--sombra)}
+.dentro b{display:block;margin:16px 0 0;font:600 18px/1.3 var(--serif);color:var(--f);text-align:center}
+.dentro+.desliza+.faq{max-width:760px;margin-left:auto;margin-right:auto}
+#dentro .obs{font-size:16px;margin-top:30px}
+.faq ol,.faq ul.ing{margin:0 0 1em;padding-left:22px}
+@media(max-width:900px){.dentro{display:flex;overflow-x:auto;gap:14px;margin:30px -22px 0;padding:4px 22px 18px;scroll-snap-type:x mandatory;scrollbar-width:none}.dentro::-webkit-scrollbar{display:none}.dentro>li{flex:0 0 86%;scroll-snap-align:center}}
 </style>
 </head>
 <body>
@@ -505,6 +513,26 @@ summary{font-weight:700;font-size:17.5px}
     <li><svg class="i"><use href="#celular"/></svg>Abrem no navegador do celular, sem instalar aplicativo</li>
     <li><svg class="i"><use href="#cadeado"/></svg>Seus dados ficam só no seu aparelho</li>
     <li><svg class="i"><use href="#tabela"/></svg>Telas reais das ferramentas</li>
+  </ul>
+</div></section>
+
+<section class="sec branco" id="dentro"><div class="wrap">
+  <div class="centro"><p class="eye rev">Páginas reais do material</p><h2 class="rev">Veja por dentro <em>antes de comprar.</em></h2>
+  <p class="lead rev">A receita abaixo está completa, do jeito que vem no livro. Faça hoje, sem pagar nada, e decida depois.</p></div>
+  <ul class="dentro rev">
+    <li><img src="img/dentro-ingredientes.webp" width="760" height="1180" loading="lazy" alt="Página 14 do livro: panqueca de banana e aveia, com 21 g de proteína por porção e a lista de ingredientes. A receita em texto está logo abaixo."><b>Receita grátis: ingredientes</b></li>
+    <li><img src="img/dentro-preparo.webp" width="760" height="1180" loading="lazy" alt="Página 15 do livro: preparo da panqueca em cinco passos. A receita em texto está logo abaixo."><b>Receita grátis: preparo</b></li>
+    <li><img src="img/dentro-dia1.webp" width="760" height="1180" loading="lazy" alt="Página do Dia 1 do cardápio de 28 dias: crepioca de frango com ricota, arroz com feijão e frango, iogurte gelado de morango e caldo de frango com abóbora"><b>O Dia 1 do cardápio de 28 dias</b></li>
+  </ul>
+  <p class="desliza" aria-hidden="true">Deslize para ver mais</p>
+  <div class="faq rev"><details><summary>Ler a panqueca de banana e aveia em texto</summary>
+    <p>21 g de proteína, 340 kcal e 3 g de fibra por porção (estimativa). Rende 1 porção, 3 panquecas pequenas. Fica pronta em 15 minutos.</p>
+    <ul class="ing"><li>1 banana-prata pequena e madura, sem casca (60 g)</li><li>2 ovos (100 g)</li><li>2 colheres (sopa) cheias de aveia em flocos (20 g)</li><li>1 colher (sopa) cheia de leite em pó desnatado (12 g)</li><li>1/2 colher (chá) de óleo de soja (2 g)</li><li>1/2 colher (chá) de canela em pó</li><li>1/2 colher (chá) de fermento químico</li></ul>
+    <ol><li>Amasse a banana com o garfo até virar um purê com poucos pedaços.</li><li>Junte os ovos, a aveia, o leite em pó e a canela. Bata com o garfo por 1 minuto e deixe descansar 3 minutos: a aveia bebe o líquido e a massa engrossa.</li><li>Misture o fermento só agora, com poucas voltas.</li><li>Passe o óleo numa frigideira antiaderente com papel-toalha e aqueça em fogo baixo. Faça 3 discos, com cerca de 3 colheres (sopa) de massa cada um.</li><li>Quando surgirem furinhos em cima e a base estiver dourada, em cerca de 2 minutos, vire. Deixe mais 1 ou 2 minutos, até o centro ficar firme ao toque.</li></ol>
+    <p>Contém ovo, glúten (aveia pode ter contato com trigo) e leite. Confira também os rótulos.</p></details></div>
+  <ul class="obs rev">
+    <li><svg class="i"><use href="#selo"/></svg><a href="#garantia">7 dias de garantia</a></li>
+    <li><svg class="zp" aria-hidden="true"><use href="#zap"/></svg><a href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20livro%20100%20Receitas%20Proteicas." target="_blank" rel="noopener">Tire sua dúvida no WhatsApp da editora</a></li>
   </ul>
 </div></section>
 
