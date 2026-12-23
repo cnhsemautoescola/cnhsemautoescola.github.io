@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#163F35">
-<title>Área do leitor | 40 Receitas Proteicas para Quem Usa Mounjaro</title>
+<meta name="theme-color" content="#184B3B">
+<title>Área do leitor | 100 Receitas Proteicas</title>
 <link rel="icon" href="../img/icone.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- Visual novo em 22/12/2026 (edição "40 Receitas Proteicas para Quem Usa Mounjaro"). As contas e as chaves pp_* do aparelho não mudaram.
-     Nada sai do aparelho: peso, meta e diário ficam só no localStorage. Sem rastreio. -->
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Edição de 100 receitas (cópia de trabalho). As contas da faixa e do montador e as chaves pp_* do aparelho não mudaram;
+     a lista nova marca em pp_compras100, para não misturar com o que a pessoa já tinha riscado na edição anterior. -->
 <style>
-:root{--f:#163F35;--e:#23765A;--s:#DDEAE2;--o:#C6A66B;--c:#F8F5EE;--b:#fff;--g:#202C28;--mu:#586660;--li:#E3E7E1;--serif:"Playfair Display",Georgia,serif}
+:root{--f:#184B3B;--e:#23705A;--s:#E3EBE2;--o:#C9A664;--c:#FAF7EF;--b:#fff;--g:#222A25;--mu:#586660;--li:#E3E7E1;--serif:"Source Serif 4",Georgia,serif}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.55 Manrope,system-ui,sans-serif;color:var(--g);background:var(--c);padding-bottom:96px;-webkit-font-smoothing:antialiased}
+body{margin:0;font:17px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--g);background:var(--c);padding-bottom:96px;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--f);line-height:1.2;margin:0 0 .4em}
 h1{font-size:21px}h2{font-size:27px}h3{font-size:19px}
 p{margin:0 0 .8em}.mu{color:var(--mu);font-size:14.5px}
@@ -68,7 +68,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 4px;bord
 </style>
 </head>
 <body>
-<header class="topo"><small>Área do leitor</small><h1>40 Receitas Proteicas</h1></header>
+<header class="topo"><small>Área do leitor</small><h1>100 Receitas Proteicas</h1></header>
 <main>
 
 <section id="t-faixa">
@@ -126,13 +126,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 4px;bord
 
 <section id="t-compras">
   <h2>Lista de compras</h2>
-  <p class="mu">Para uma pessoa, na semana do cardápio. Pesos já prontos (cozidos): cru, compre um pouco mais.</p>
+  <p class="mu">Para uma pessoa, na semana do cardápio. É o que comprar, já com casca, osso e perda no fogo na conta. O número pequeno é o que as receitas usam.</p>
   <div class="chips" id="semanas"></div>
   <div class="card"><p class="mu" id="cprog" style="margin:0;font-weight:700" aria-live="polite"></p><div class="regua" aria-hidden="true"><i id="cbar"></i></div><div id="itens"></div><button class="btn sec" id="desmarcar" style="margin-top:16px">Desmarcar tudo</button></div>
   <div class="card"><details><summary>Ver o cardápio desta semana</summary><table id="card"></table></details></div>
 </section>
 
-<p class="rod">Os dados ficam só neste aparelho. Números estimados pela Tabela TACO (NEPA/Unicamp). Material educativo: não substitui médico nem nutricionista. Edições Liberna.</p>
+<p class="rod">Os dados ficam só neste aparelho. Números estimados: TACO (NEPA/Unicamp) e, nas receitas em que falta um dado, USDA SR Legacy. Material educativo: não substitui médico nem nutricionista. Edições Liberna.</p>
 </main>
 
 <nav aria-label="Ferramentas">
@@ -142,7 +142,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 4px;bord
   <a href="#compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2l2 11h10l2-8H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>Compras</a>
 </nav>
 
-<script src="dados.js"></script>
+<script src="dados.js?v=100"></script>
 <script>
 const $ = s => document.querySelector(s);
 const LS = (k, v) => v === undefined ? JSON.parse(localStorage.getItem('pp_' + k) || 'null') : localStorage.setItem('pp_' + k, JSON.stringify(v));
@@ -214,7 +214,7 @@ alim(); pratoR();
 
 // diário
 function lancar(nome, p) { const d = LS('diario') || {}, h = hojeISO(); (d[h] = d[h] || []).push({nome, p: Math.round(p * 10) / 10}); Object.keys(d).sort().slice(0, -60).forEach(k => delete d[k]); LS('diario', d); diario(); }
-$('#drec').innerHTML = DADOS.receitas.map(r => `<option value="${r.n}">${String(r.n).padStart(2, '0')} · ${r.nome} (${r.p} g)</option>`).join('');
+$('#drec').innerHTML = DADOS.secoes.map(s => `<optgroup label="${s.nome}">` + DADOS.receitas.filter(r => r.sec === s.id).map(r => `<option value="${r.n}">${r.cod} · ${r.nome} (${r.p} g)</option>`).join('') + '</optgroup>').join('');
 $('#addrec').onclick = () => { const r = DADOS.receitas[$('#drec').value - 1]; lancar(r.nome, r.p); };
 $('#addman').onclick = () => { const p = parseFloat($('#dp').value.replace(',', '.')), nome = $('#dnome').value.trim(); if (!(p > 0 && p <= 150)) return $('#dp').focus(); lancar(nome || 'Outro', p); $('#dp').value = $('#dnome').value = ''; };
 $('#hoje').onclick = e => { const k = e.target.dataset.k; if (k === undefined) return; const d = LS('diario'); d[hojeISO()].splice(k, 1); LS('diario', d); diario(); };
@@ -236,16 +236,16 @@ let sem = LS('sem') || 0;
 $('#semanas').innerHTML = DADOS.compras.map((_, i) => `<button class="chip" data-s="${i}">Semana ${i + 1}</button>`).join('');
 $('#semanas').onclick = e => { if (e.target.dataset.s === undefined) return; sem = +e.target.dataset.s; LS('sem', sem); compras(); };
 function compras() {
-  const ck = (LS('compras') || {})[sem] || [];
+  const ck = (LS('compras100') || {})[sem] || [];
   $('#semanas').querySelectorAll('.chip').forEach((c, i) => c.classList.toggle('on', i === sem));
-  $('#itens').innerHTML = DADOS.compras[sem].map((t, i) => `<label class="ck"><input type="checkbox" data-i="${i}"${ck.includes(i) ? ' checked' : ''}><span>${t}</span></label>`).join('');
-  const nome = n => String(n).padStart(2, '0') + ' · ' + DADOS.receitas[n - 1].nome;
+  $('#itens').innerHTML = DADOS.compras[sem].map((t, i, l) => (i && l[i - 1].s === t.s ? '' : `<h3 style="margin:18px 0 0">${t.s}</h3>`) + `<label class="ck"><input type="checkbox" data-i="${i}"${ck.includes(i) ? ' checked' : ''}><span>${t.t} <small class="mu">(${t.u})</small></span></label>`).join('');
+  const nome = n => DADOS.receitas[n - 1].cod + ' · ' + DADOS.receitas[n - 1].nome;
   cprog();
   $('#card').innerHTML = DADOS.semanas[sem].map((d, i) => `<tr><td><b>Dia ${i + 1}</b></td><td>${d.map(nome).join('<br>')}</td></tr>`).join('');
 }
 const cprog = () => { const n = $('#itens').querySelectorAll('input:checked').length, t = DADOS.compras[sem].length; $('#cprog').textContent = n + ' de ' + t + ' itens no carrinho'; $('#cbar').style.width = n / t * 100 + '%'; };
-$('#itens').onchange = () => { const c = LS('compras') || {}; c[sem] = [...$('#itens').querySelectorAll('input:checked')].map(x => +x.dataset.i); LS('compras', c); cprog(); };
-$('#desmarcar').onclick = () => { const c = LS('compras') || {}; c[sem] = []; LS('compras', c); compras(); };
+$('#itens').onchange = () => { const c = LS('compras100') || {}; c[sem] = [...$('#itens').querySelectorAll('input:checked')].map(x => +x.dataset.i); LS('compras100', c); cprog(); };
+$('#desmarcar').onclick = () => { const c = LS('compras100') || {}; c[sem] = []; LS('compras100', c); compras(); };
 compras(); aba();
 </script>
 </body>
