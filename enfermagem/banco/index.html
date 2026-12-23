@@ -90,6 +90,13 @@ section{padding:clamp(72px,9vw,128px) 0}
 .av{display:block;margin-top:18px;font-size:15px}
 .prova{margin-top:14px;font-size:17px}.prova a{display:block;width:fit-content;padding:8px 0;font-weight:700;color:var(--vi)}
 
+/* simulador em destaque */
+.simu{background:var(--am)}@media(min-width:861px){.simu .dois{grid-template-columns:1.15fr .85fr}}.simu h2{font-size:clamp(38px,5.6vw,72px)}
+.cels{display:flex;justify-content:center;gap:5%}
+.cels img{width:46%;max-width:250px;aspect-ratio:9/15;object-fit:cover;object-position:top;background:#fff;border:7px solid var(--ink);border-radius:30px;box-shadow:0 26px 44px -22px rgba(32,21,25,.65)}
+.cels img+img{margin-top:9%}
+.simu .tem{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:clamp(30px,4vw,48px)}
+
 /* oferta */
 .oferta{background:var(--am);background:linear-gradient(#fff,#F8F5EF)}
 .caixa{background:#fff;border:1.5px solid #E4DCCE;border-radius:28px;overflow:hidden;margin-top:clamp(30px,4vw,52px);box-shadow:0 30px 60px -38px rgba(32,21,25,.5)}
@@ -220,11 +227,6 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
       <div class="tx"><div class="gr"><b>Para a parte de cálculo</b></div><h3>Contas do Plantão</h3><p class="oq">São as contas de remédio e de soro da prova: quantos mL aspirar, quantos comprimidos dar, quantas gotas por minuto. 226 contas resolvidas passo a passo, com a fórmula e o erro mais comum.</p>
       <ul class="tem"><li>Unidades e conversões</li><li>Regra de três: comprimidos e soluções orais</li><li>Porcentagem e proporção</li><li>Ampolas e frascos-ampola</li><li>Penicilina cristalina e rediluição</li><li>Insulina e heparina</li><li>Transformação de soro</li><li>Gotejamento em horas</li><li>Gotejamento em minutos</li><li>Bomba de infusão</li><li>Escrita segura da dose</li><li>Simulado de 30 contas e folha de fórmulas</li></ul><small class="av">Treino de prova. Não substitui prescrição, bula nem protocolo.</small></div>
     </article>
-    <article class="bn" style="--c:#D5D6DB">
-      <div class="cp"><img src="img/3d-simulador.webp" width="750" height="900" loading="lazy" alt="Capa do Simulador no Celular"></div>
-      <div class="tx"><div class="gr"><b>Para treinar no celular</b></div><h3>Simulador no Celular</h3><p class="oq">As 592 questões na tela, para treinar em qualquer lugar.</p>
-      <ul class="tem"><li>Simulado de 30 questões com cronômetro</li><li>Sorteio novo a cada simulado</li><li>Treino por assunto, com a resposta na hora</li><li>Comentário e fonte em cada questão</li><li>Resultado com os acertos por assunto</li><li>Guarda os seus erros para você refazer</li><li>Abre no navegador, sem instalar nada</li></ul></div>
-    </article>
     <article class="bn" style="--c:#CCD9E2">
       <div class="cp"><img src="img/3d-dicionario.webp" width="750" height="900" loading="lazy" alt="Capa do Dicionário de Termos"></div>
       <div class="tx"><div class="gr"><b>Para consultar</b></div><h3>Dicionário de Termos</h3><p class="oq">410 termos em palavras simples, separados por assunto e conferidos no DeCS/BVS.</p>
@@ -236,6 +238,17 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
       <ul class="tem"><li>Semana 1: a base do SUS</li><li>Semana 2: Atenção Básica, Ebserh e Lei 7.498</li><li>Semana 3: ética, segurança e esterilização</li><li>Semana 4: resíduos, vigilância e doenças</li><li>Semana 5: vacinas, infecção e técnicas</li><li>Semana 6: feridas, medicamentos, cirurgia e urgência</li><li>Semana 7: crônicas, mulher e criança</li><li>Semana 8: idoso, saúde mental, gestão e anatomia</li><li>Reta final: termos, prova e simulado</li><li>Um simulado por semana</li><li>Dia 34 livre para pôr o atraso em dia</li><li>Folha para marcar os acertos</li></ul></div>
     </article>
   </div>
+</div></section>
+
+<!-- 23/12/2026 (pedido do dono): o simulador em destaque, com as telas reais (img/tela-*.webp). Abre no navegador: não dar a entender aplicativo de loja. -->
+<section class="simu" id="simulador"><div class="w">
+  <div class="dois">
+    <div><div class="gr"><b>Para treinar no celular</b></div>
+      <h2>Você ainda leva um <span class="mt" style="--c:#fff">simulador no celular</span>.</h2>
+      <p class="oq">As <b>592 questões</b> na tela, para treinar em qualquer lugar e chegar mais preparado ao concurso.</p></div>
+    <div class="cels"><img src="img/tela-treino.webp" width="585" height="1266" loading="lazy" alt="Tela real do simulador: questão respondida, com o comentário e a fonte"><img src="img/tela-fim.webp" width="585" height="1266" loading="lazy" alt="Tela real do simulador: resultado do simulado, 25 de 30, com os acertos por assunto"></div>
+  </div>
+  <ul class="tem"><li>Simulado de 30 questões com cronômetro</li><li>Sorteio novo a cada simulado</li><li>Treino por assunto, com a resposta na hora</li><li>Comentário e fonte em cada questão</li><li>Resultado com os acertos por assunto</li><li>Guarda os seus erros para você refazer</li><li>Funciona como um aplicativo: abre no navegador, sem instalar nada</li></ul>
 </div></section>
 
 <!-- 23/12/2026 (pedido do dono): cada parte com o preço avulso riscado, soma R$ 197,00, balão 73% (1 - 53/197).
