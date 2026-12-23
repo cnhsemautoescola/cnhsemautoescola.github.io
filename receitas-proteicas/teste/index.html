@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#F8F5EE">
 <link rel="icon" href="../img/icone.svg">
-<title>Teste: seu prato de ontem tinha proteína? | 40 Receitas Proteicas</title>
+<title>Teste: seu prato de ontem tinha proteína? | 100 Receitas Proteicas</title>
 <meta name="description" content="Teste grátis de 1 minuto para quem usa Mounjaro e está com pouco apetite: marque o que comeu ontem e veja quanto de proteína entrou. Material independente.">
 <meta property="og:title" content="Seu prato de ontem tinha proteína?">
 <meta property="og:description" content="Teste grátis de 1 minuto: marque o que comeu ontem e veja a conta.">
@@ -87,7 +87,7 @@ input:focus{outline:3px solid var(--salvia);border-color:var(--v2)}
   <symbol id="tabela" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 5v14"/></symbol>
   <symbol id="folha" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14zM5 19 13 11"/></symbol>
 </svg>
-<header class="topo"><a class="marca" href="../">40 Receitas <i>Proteicas</i></a><a class="tx" href="../">Conhecer o livro</a></header>
+<header class="topo"><a class="marca" href="../">100 Receitas <i>Proteicas</i></a><a class="tx" href="../">Conhecer o livro</a></header>
 <main>
   <div class="card inicio" id="inicio">
     <div class="txt">
@@ -132,18 +132,15 @@ input:focus{outline:3px solid var(--salvia);border-color:var(--v2)}
     <p class="rod">Nada do que você marcar sai deste aparelho. É uma estimativa pela Tabela TACO para porções médias; a sua porção pode ser diferente. Este teste não é avaliação nutricional e não substitui médico nem nutricionista. A sua meta de proteína é individual: confirme com quem acompanha você.</p>
   </div></div>
 </main>
-<script src="../leitor/dados.js"></script>
 <script>
-// [refeição, pergunta, [[resposta, g de proteína]], receita do livro sugerida, g]
+// [refeição, pergunta, [[resposta, g de proteína]], receita do livro sugerida, g, foto]
 const Q = [
-  ['Café da manhã', 'Ontem de manhã, o que mais se parece com o seu café?', [['Só café, ou nada', 0], ['Pão com manteiga e café com leite', 7], ['Pão com 1 ovo ou com queijo', 10], ['2 ovos mexidos com meio pão', 15], ['Iogurte com aveia ou fruta', 9]], 'Crepioca de frango', 22],
-  ['Almoço', 'E no almoço?', [['Pulei, ou só belisquei', 3], ['Arroz e feijão, sem carne', 4], ['Arroz, feijão e duas garfadas de carne', 16], ['Meio bife ou meio filé com salada', 17], ['Prato com um filé de frango ou bife inteiro', 39], ['Macarrão com molho', 7]], 'Escondidinho de frango com mandioca', 33],
-  ['Lanche', 'No meio da tarde?', [['Nada', 0], ['Fruta, bolacha ou pão de queijo', 2], ['Um iogurte', 7], ['2 ovos cozidos', 13], ['Iogurte batido com leite em pó', 17]], 'Iogurte gelado de morango', 17],
-  ['Jantar', 'E à noite?', [['Pulei', 0], ['Sopa de legumes', 2], ['Pão com queijo', 7], ['Omelete de 2 ovos com queijo', 18], ['Sopa ou caldo com frango', 20], ['Prato com arroz, feijão e um bife', 38]], 'Caldo cremoso de frango com abóbora', 27],
+  ['Café da manhã', 'Ontem de manhã, o que mais se parece com o seu café?', [['Só café, ou nada', 0], ['Pão com manteiga e café com leite', 7], ['Pão com 1 ovo ou com queijo', 10], ['2 ovos mexidos com meio pão', 15], ['Iogurte com aveia ou fruta', 9]], 'Crepioca de frango com ricota', 26, '17'],
+  ['Almoço', 'E no almoço?', [['Pulei, ou só belisquei', 3], ['Arroz e feijão, sem carne', 4], ['Arroz, feijão e duas garfadas de carne', 16], ['Meio bife ou meio filé com salada', 17], ['Prato com um filé de frango ou bife inteiro', 39], ['Macarrão com molho', 7]], 'Escondidinho de frango com mandioca', 26, '24'],
+  ['Lanche', 'No meio da tarde?', [['Nada', 0], ['Fruta, bolacha ou pão de queijo', 2], ['Um iogurte', 7], ['2 ovos cozidos', 13], ['Iogurte batido com leite em pó', 17]], 'Iogurte gelado de morango', 18, '07'],
+  ['Jantar', 'E à noite?', [['Pulei', 0], ['Sopa de legumes', 2], ['Pão com queijo', 7], ['Omelete de 2 ovos com queijo', 18], ['Sopa ou caldo com frango', 20], ['Prato com arroz, feijão e um bife', 38]], 'Caldo cremoso de frango com abóbora', 31, '01'],
 ];
 const $ = s => document.querySelector(s);
-// foto da receita sugerida, achada pelo nome nos dados do livro (sem foto, a dica aparece só em texto)
-const foto = nome => { const x = (typeof DADOS === 'undefined' ? [] : DADOS.receitas).find(r => r.nome.toLowerCase() === nome.toLowerCase()); return x && `../img/r${String(x.n).padStart(2, '0')}.jpg`; };
 let r = [], i = 0;
 function tela(id) { ['inicio', 'pergunta', 'resultado'].forEach(x => $('#' + x).hidden = x !== id); scrollTo(0, 0); }
 function pergunta() {
@@ -168,9 +165,9 @@ $('#ver').onclick = () => {
   $('#comp').textContent = temPeso ? `A faixa citada nas recomendações internacionais de 2025 para ${String(kg).replace('.', ',')} kg começa em ${alvo} g por dia (o traço verde).` : 'A referência prática citada nas recomendações internacionais de 2025 começa em 80 g por dia (o traço verde).';
   $('#veredito').textContent = pct < .5 ? 'Entrou menos da metade do ponto de partida.' : pct < .9 ? 'Ficou abaixo do ponto de partida.' : 'Você chegou perto ou passou do ponto de partida.';
   $('#linhas').innerHTML = Q.map((q, k) => `<li><span>${q[0]}</span><b>${r[k]} g</b></li>`).join('');
-  const f = r.indexOf(Math.min(...r)), q = Q[f], src = foto(q[3]);
+  const f = r.indexOf(Math.min(...r)), q = Q[f], src = `../img/r${q[5]}.jpg`;
   $('#dica').className = 'dica' + (src ? '' : ' sem');
-  $('#dica').innerHTML = (src ? `<img src="${src}" alt="${q[3]}">` : '') + `<div><b>Seu momento mais fraco: ${q[0].toLowerCase()} (${r[f]} g).</b><br>No livro, uma opção pequena para essa hora é ${q[3]}, com ${q[4]} g de proteína na porção. São 40 receitas assim, com a conta feita.</div>`;
+  $('#dica').innerHTML = (src ? `<img src="${src}" alt="${q[3]}">` : '') + `<div><b>Seu momento mais fraco: ${q[0].toLowerCase()} (${r[f]} g).</b><br>No livro, uma opção pequena para essa hora é ${q[3]}, com ${q[4]} g de proteína na porção. São 100 receitas assim, com a conta feita.</div>`;
   tela('resultado');
   requestAnimationFrame(() => requestAnimationFrame(() => $('#fill').style.width = Math.min(100, pct * 100 / 1.25) + '%'));
 };
