@@ -27,7 +27,7 @@
      Anterior em pagina/site-2026-12-22-antes-mounjaro/. "Prato pequeno, proteína primeiro" ficou como nome do método.
      O nome do medicamento é só descritivo: sem logotipo, sem embalagem, sem dose, sem promessa de peso. Sem depoimento, sem contador, sem selo inventado.
      Números das receitas = leitor/dados.js (TACO); a página confere os da vitrine no console. Compra = checkout Hotmart do produto 9225593.
-     Sem Pixel, Analytics ou Tag Manager: a página não envia nada a terceiros além das fontes do Google. -->
+     Sem Pixel, Analytics ou Tag Manager: a terceiros vão só as fontes do Google e o contador anônimo (abacus). -->
 <style>
 :root{--f:#3A0D22;--e:#8E1A3F;--s:#FFE2A0;--o:#FFB81C;--od:#8A4B00;--c:#FFF9EE;--b:#fff;--g:#2B0F1B;--mu:#654B55;--li:#F0DFC6;
   --serif:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--sans:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -680,7 +680,13 @@ const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage
 // Contador anônimo por origem (modelo da enfermagem): só soma 1 em "origem-pagina" ou "origem-compra", sem dado da pessoa. ?o=ig = link da bio.
 // Ler: https://abacus.jasoncameron.dev/get/proteina-na-medida/ig-pagina (ou ig-compra, org-pagina, org-compra). A origem segue para a Hotmart em src.
 const origem = (location.search.match(/[?&]o=(ig|zap|fb)\b/) || [])[1] || (/instagram/i.test(document.referrer) ? 'ig' : 'org');
-const conta = k => location.hostname.endsWith('edicoesliberna.com.br') && fetch(`https://abacus.jasoncameron.dev/hit/proteina-na-medida/${origem}-${k}`, { keepalive: true, mode: 'no-cors' }).catch(() => {});
+// Também soma por dia (hora de MS) e um "on-<minuto>" por aba aberta e visível: é o "online agora" do painel do dono (painel-r8k3/).
+// Aparelho que abriu o painel fica com localStorage.nossa e não é contado.
+const nosso = (() => { try { return localStorage.nossa; } catch (e) {} })();
+const soma = k => location.hostname.endsWith('edicoesliberna.com.br') && !nosso && fetch(`https://abacus.jasoncameron.dev/hit/proteina-na-medida/${k}`, { keepalive: true, mode: 'no-cors' }).catch(() => {});
+const conta = k => { soma(`${origem}-${k}`); soma(`${origem}-${k}-${new Date(Date.now() - 4 * 36e5).toISOString().slice(0, 10)}`); };
+const online = () => { const m = 'on-' + Math.floor(Date.now() / 6e4); if (document.hidden || memo('min') === m) return; memo('min', m); soma(m); };
+online(); setInterval(online, 3e4); document.addEventListener('visibilitychange', online);
 conta('pagina');
 $$(PAGAR).forEach(a => { a.href += '&src=' + origem; a.addEventListener('click', () => conta('compra')); });
 let ofertou = memo('saida');
