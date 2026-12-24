@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel: proteína e temperos</title>
+<!-- Painel só do dono, tela dividida. Lê os contadores anônimos (abacus) das páginas /receitas-proteicas/ e /temperos/.
+     Limite do serviço: 30 leituras a cada 10 s. Cada lado faz 24, por isso os lados se alternam de 15 em 15 s (cada um atualiza a cada 30 s). -->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FAF6EF;color:#1E1A17;font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:14px 10px 30px}.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+section{min-width:0}h1{font-size:1.15em;margin:0 0 8px;min-height:2.7em;display:flex;align-items:end}h2{font-size:1em;margin:16px 0 5px}
+.on{background:var(--c);color:#fff;border-radius:14px;padding:14px 6px;text-align:center}.on b{display:block;font-size:clamp(46px,11vw,84px);line-height:1}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}th,td{padding:8px 9px;text-align:right;border-bottom:1px solid #E7DDCF;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}thead th{font-size:.85em;color:#6B625A;vertical-align:bottom}tfoot td{font-weight:700;border:0;background:var(--f)}
+p{font-size:.9em;color:#6B625A;margin:8px 0}.erro{color:#B3200F;font-weight:700}
+@media(max-width:700px){body{font-size:12px}main{padding:10px 6px 24px}.dois{gap:7px}th,td{padding:6px 4px}.on{padding:10px 4px}}
+</style>
+</head>
+<body><main>
+<div class="dois">
+  <section id="p" style="--c:#8E1A3F;--f:#FFE2A0"></section>
+  <section id="t" style="--c:#B4441E;--f:#F5E6DA"></section>
+</div>
+<p>Cada lado atualiza sozinho a cada 30 segundos. Quem fecha a página some do “agora” em até 2 minutos. “Clique em comprar” é clique no botão, não é venda: a venda aparece na Hotmart.</p>
+<p>Este aparelho não entra na contagem. Proteína: visitas desde 22/12, soma por dia e tempo desde 24/12. Temperos: tudo desde 24/12 à noite.</p>
+</main>
+<script>
+try { localStorage.nossa = 1; } catch (e) {}
+const LADOS = [{ id: 'p', ns: 'proteina-na-medida', nome: '100 Receitas Proteicas', desde: '22/12' }, { id: 't', ns: 'tempero-caseiro', nome: 'Tempero Caseiro que Vende', desde: '24/12' }],
+  ORIGENS = [['ig', 'Instagram'], ['fb', 'Facebook'], ['zap', 'WhatsApp'], ['org', 'Direto e outros']], MARCAS = [0, 10, 20, 40, 60, 120];
+for (const l of LADOS) document.getElementById(l.id).innerHTML = `<h1>${l.nome}</h1><div class="on" role="status"><b data-on>–</b><span data-onl>no site agora</span></div>
+  <p data-hora>Carregando…</p><h2>Hoje</h2><table data-hoje></table><h2>Desde ${l.desde}</h2><table data-total></table><h2>Tempo na página</h2><table data-tempo></table>`;
+// Chave que ainda não existe responde 404: vale 0. Qualquer outra falha é erro, nunca 0. Number(): o que vem de fora só entra na tela como número.
+const le = async (ns, k) => { const r = await fetch(`https://abacus.jasoncameron.dev/get/${ns}/${k}`, { cache: 'no-store' });
+  if (r.status === 404) return 0; if (!r.ok) throw Error(r.status); return Number((await r.json()).value) || 0; };
+const linha = l => `<tr>${l.map(x => `<td>${x}</td>`).join('')}</tr>`;
+const origens = async (ns, fim) => { const L = await Promise.all(ORIGENS.map(async ([o, n]) => [n, await le(ns, `${o}-pagina${fim}`), await le(ns, `${o}-compra${fim}`)])), t = i => L.reduce((a, l) => a + l[i], 0);
+  return `<thead><tr><th>De onde veio</th><th>Visitas</th><th>Clique em comprar</th></tr></thead><tbody>${L.map(linha).join('')}</tbody><tfoot>${linha(['Total', t(1), t(2)])}</tfoot>`; };
+const atualiza = async l => { const agora = Date.now(), m = Math.floor(agora / 6e4), q = s => document.querySelector(`#${l.id} [data-${s}]`), hora = q('hora');
+  try { const [a, b, hoje, total, V] = await Promise.all([le(l.ns, 'on-' + m), le(l.ns, 'on-' + (m - 1)), origens(l.ns, '-' + new Date(agora - 4 * 36e5).toISOString().slice(0, 10)), origens(l.ns, ''), Promise.all(MARCAS.map(s => le(l.ns, 'tempo-' + s)))]);
+    const n = Math.max(a, b); q('on').textContent = n; q('onl').textContent = n === 1 ? 'pessoa no site agora' : 'pessoas no site agora'; q('hoje').innerHTML = hoje; q('total').innerHTML = total;
+    q('tempo').innerHTML = '<thead><tr><th>Ficou pelo menos</th><th>Pessoas</th><th>De cada 100</th></tr></thead><tbody>' + MARCAS.map((s, i) => linha([i ? s + ' segundos' : 'Abriu a página', V[i], V[0] ? Math.round(100 * V[i] / V[0]) : 0])).join('') + '</tbody>';
+    hora.textContent = 'Atualizado às ' + new Date(agora).toLocaleTimeString('pt-BR'); hora.className = '';
+  } catch (e) { hora.textContent = 'Não consegui ler agora. Tento de novo em 30 segundos; os números podem estar velhos.'; hora.className = 'erro'; } };
+// Um lado por vez, de 15 em 15 s: os dois juntos passariam do limite de leituras do contador.
+let vez = 0; const gira = () => { if (!document.hidden) atualiza(LADOS[vez++ % 2]); };
+gira(); setInterval(gira, 15e3);
+</script>
+</body></html>
