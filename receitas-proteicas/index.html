@@ -338,6 +338,23 @@ summary{font-weight:700;font-size:17.5px}
  .preco{font-size:clamp(56px,19.5vw,92px);gap:6px}.preco small{font-size:21px}.balao{margin-left:8px;padding:8px 9px;font-size:22px;border-radius:12px}.balao em{font-size:10.5px}
  .bonus article{grid-template-columns:1fr;padding:22px 22px 24px}.bonus article img{width:58%;margin:0 auto}
  .btn{font-size:17px;padding:16px 14px;gap:8px}.oferta .btn{font-size:18px}.abre .ben{padding-right:44px}}
+
+/* ==== 23/12/2026: barra de confiança no topo, garantia antes do botão e dúvidas logo depois dele. SÓ acréscimo (pedido do dono). Como replicar: skill confianca-no-botao. ==== */
+.tb{background:var(--f);color:#FFE9B8;font:600 12.5px/32px var(--sans);text-align:center;white-space:nowrap;overflow:hidden;max-height:32px;transition:max-height .3s}
+.tb span+span::before{content:"\00B7";margin:0 10px;opacity:.6}
+.topo.solido .tb{max-height:0}
+main{padding-top:32px}
+.garmini{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:11px 14px;border:1px solid var(--li);border-radius:var(--r);background:#fff;font:600 14px/1.4 var(--sans);color:var(--f)}
+.garmini .i{width:20px;height:20px;color:#15803D;stroke-width:2}
+.dv{margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--li)}
+.dv h4{margin:0 0 12px;font:800 17px var(--sans);color:var(--f)}
+.dv dl{margin:0;display:grid;gap:12px}
+.dv dt{font:700 14.5px/1.35 var(--sans);color:var(--f)}
+.dv dd{margin:2px 0 0;font:500 14px/1.5 var(--sans);color:var(--mu)}
+.dv .zp2{display:inline-flex;align-items:center;gap:7px;margin:16px 0 0;font:700 14px var(--sans);color:#075E54}
+.dv .zp2 svg{width:18px;height:18px;fill:currentColor}
+.selo7 b{font-size:48px}
+@media(max-width:700px){.tb{font-size:12px}.tb .so{display:none}}
 </style>
 </head>
 <body>
@@ -364,7 +381,7 @@ summary{font-weight:700;font-size:17.5px}
   <symbol id="selo" viewBox="0 0 24 24"><circle cx="12" cy="10" r="5.500"/><path d="m8.500 14.500-1.500 6 5-2.500 5 2.500-1.500-6"/></symbol>
 </svg>
 
-<header class="topo" id="topo"><div class="wrap topo-in">
+<header class="topo" id="topo"><div class="tb"><span>15 dias de garantia</span><span>Acesso na hora pelo e-mail</span><span class="so">Pagamento seguro pela Hotmart</span></div><div class="wrap topo-in">
   <a class="marca" href="#" aria-label="100 Receitas Proteicas, Edições Liberna: início"><small>Edições Liberna</small>100 Receitas Proteicas</a>
   <nav aria-label="Seções da página"><a class="tx" href="#receitas">Receitas</a><a class="tx" href="#ferramentas">Ferramentas</a><a class="tx" href="#duvidas">Dúvidas</a><a class="btn mini" href="https://pay.hotmart.com/W108910520I?checkoutMode=10">Quero as receitas</a></nav>
 </div></header>
@@ -395,7 +412,7 @@ summary{font-weight:700;font-size:17.5px}
 <div class="fio"><div class="wrap"><ul>
   <li><svg class="i"><use href="#tabela"/></svg>Proteína calculada com tabelas de alimentos</li>
   <li><svg class="i"><use href="#celular"/></svg>Lê no celular, sem instalar nada</li>
-  <li><svg class="i"><use href="#escudo"/></svg>7 dias de garantia</li>
+  <li><svg class="i"><use href="#escudo"/></svg>15 dias de garantia</li>
   <li><svg class="i"><use href="#selo"/></svg>Material editorial independente</li>
 </ul></div></div>
 
@@ -529,7 +546,7 @@ summary{font-weight:700;font-size:17.5px}
         <li><svg class="i"><use href="#ok"/></svg>Manual das ferramentas e guia Comece por Aqui.</li>
         <li><svg class="i"><use href="#ok"/></svg>Quatro ferramentas digitais.</li>
         <li><svg class="i"><use href="#ok"/></svg>Acesso digital imediato.</li>
-        <li><svg class="i"><use href="#ok"/></svg>Garantia de 7 dias.</li>
+        <li><svg class="i"><use href="#ok"/></svg>Garantia de 15 dias.</li>
       </ul>
       <!-- R$ 97,00 = 27,00 + 50,00 + 20,00 (balão: 1 - 27/97 = 72%): preço de cada e-book vendido sozinho na Hotmart (9225593, 9225696 e 9225638). Mudou um preço lá = refazer aqui e nos dois bônus. -->
       <div class="soma">
@@ -541,15 +558,22 @@ summary{font-weight:700;font-size:17.5px}
       <p class="por">Você leva tudo por</p>
       <p class="preco"><small>R$</small><span>27<i>,00</i></span><b class="balao">72%<em>de desconto</em></b></p>
       <p class="pg">Pagamento único. Sem mensalidades.</p>
+      <p class="garmini"><svg class="i"><use href="#escudo"/></svg>Não gostou? Em até 15 dias você pede o dinheiro de volta.</p>
       <a class="btn" href="https://pay.hotmart.com/W108910520I?checkoutMode=10">Quero receber meu kit completo <svg class="i"><use href="#seta"/></svg></a>
       <p class="micro">Compra segura pela Hotmart. Receba o acesso no seu e-mail após a confirmação do pagamento.</p>
       <ul class="paga" aria-label="Formas de pagamento"><li><svg class="i"><use href="#cartao"/></svg>Cartão de crédito</li><li><svg class="i"><use href="#raio"/></svg>Pix</li><li><svg class="i"><use href="#tabela"/></svg>Boleto</li></ul>
+      <div class="dv"><h4>Antes de clicar</h4><dl>
+        <div><dt>Serve para mim?</dt><dd>São receitas de comida comum, em porção pequena, com a proteína de cada uma já calculada. Não é dieta nem tratamento.</dd></div>
+        <div><dt>E se eu não gostar?</dt><dd>Você tem 15 dias para pedir o dinheiro de volta, direto na Hotmart.</dd></div>
+        <div><dt>Como eu recebo?</dt><dd>O acesso chega no seu e-mail depois do pagamento. No Pix e no cartão, costuma ser na hora.</dd></div>
+        <div><dt>É seguro pagar?</dt><dd>O pagamento é feito na Hotmart, por Pix, cartão ou boleto. Os dados do seu cartão ficam com a Hotmart, não com a gente.</dd></div>
+      </dl><a class="zp2" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20livro%20100%20Receitas%20Proteicas." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Dúvida? Chame no WhatsApp</a></div>
     </div>
   </div>
   <div class="gar rev" id="garantia">
-    <div class="selo7" aria-hidden="true"><span><b>7</b>dias de<br>garantia</span></div>
-    <div><h3>Você tem 7 dias para conhecer o material com tranquilidade.</h3>
-      <p>Acesse as receitas, conheça os cardápios e experimente as ferramentas. Se entender que o material não atende às suas expectativas, você poderá solicitar o reembolso dentro do prazo de 7 dias, conforme as condições da compra.</p>
+    <div class="selo7" aria-hidden="true"><span><b>15</b>dias de<br>garantia</span></div>
+    <div><h3>Você tem 15 dias para conhecer o material com tranquilidade.</h3>
+      <p>Acesse as receitas, conheça os cardápios e experimente as ferramentas. Se entender que o material não atende às suas expectativas, você poderá solicitar o reembolso dentro do prazo de 15 dias, conforme as condições da compra.</p>
       <ol><li>Abra <a href="https://refund.hotmart.com/" target="_blank" rel="noopener">refund.hotmart.com</a> e informe o código da compra, que está no e-mail de confirmação da Hotmart.</li><li>Confirme com o código de verificação que a Hotmart envia ao seu e-mail e conclua o pedido.</li><li>Se preferir, peça pelo nosso atendimento e nós solicitamos para você.</li></ol></div>
   </div>
 </div></section>
@@ -573,7 +597,7 @@ summary{font-weight:700;font-size:17.5px}
   <details><summary>Por quanto tempo terei acesso?</summary><p>Os arquivos são seus: baixe e guarde no celular ou no computador. Eles também ficam disponíveis na sua conta da Hotmart, e o endereço das ferramentas vem dentro do livro.</p></details>
   <details><summary>Posso imprimir o material?</summary><p>Pode, para uso pessoal. Os livros foram diagramados para a tela do celular; as listas de compras, as etiquetas e os planejadores vêm em um arquivo próprio, em A4, feito para imprimir.</p></details>
   <details><summary>O e-book substitui um nutricionista?</summary><p>Não. O material é educativo e informativo. A quantidade de proteína certa para você é individual e deve ser definida pelo seu médico ou nutricionista.</p></details>
-  <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias a partir da compra para pedir o reembolso. O pedido é feito em <a href="https://refund.hotmart.com/" target="_blank" rel="noopener">refund.hotmart.com</a>, com o código que está no e-mail de confirmação, ou pelo nosso atendimento.</p></details>
+  <details><summary>Como funciona a garantia?</summary><p>Você tem 15 dias a partir da compra para pedir o reembolso. O pedido é feito em <a href="https://refund.hotmart.com/" target="_blank" rel="noopener">refund.hotmart.com</a>, com o código que está no e-mail de confirmação, ou pelo nosso atendimento.</p></details>
   <details><summary>Como entro em contato com o suporte?</summary><p>Pelo <a href="https://wa.me/5567981016297" target="_blank" rel="noopener"><svg class="zp" aria-hidden="true"><use href="#zap"/></svg>WhatsApp (67) 98101-6297</a> ou pelo e-mail <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a>.</p></details>
   </div>
 </div></section>
@@ -582,7 +606,7 @@ summary{font-weight:700;font-size:17.5px}
   <h2 class="rev">Mesmo com pouco apetite, você merece comer bem.</h2>
   <p class="lead rev">Tenha sempre à mão receitas práticas, saborosas e com a quantidade de proteína calculada para facilitar suas escolhas no dia a dia.</p>
   <a class="btn ouro rev" href="https://pay.hotmart.com/W108910520I?checkoutMode=10">Quero começar hoje por R$ 27,00 <svg class="i"><use href="#seta"/></svg></a>
-  <p class="micro">Acesso imediato • Pagamento único • 7 dias de garantia</p>
+  <p class="micro">Acesso imediato • Pagamento único • 15 dias de garantia</p>
 </div></section>
 </main>
 
@@ -619,7 +643,7 @@ summary{font-weight:700;font-size:17.5px}
   <p class="eye">Antes de você sair</p>
   <h2 id="saida-t">Leve o kit completo com <em>desconto</em></h2>
   <p class="saida-preco"><s>R$ 27,00</s> <b>R$ 19,97</b></p>
-  <p class="saida-txt">100 receitas com a proteína calculada, 2 e-books de bônus e 4 ferramentas. Garantia de 7 dias.</p>
+  <p class="saida-txt">100 receitas com a proteína calculada, 2 e-books de bônus e 4 ferramentas. Garantia de 15 dias.</p>
   <a class="btn" href="https://pay.hotmart.com/W108910520I?checkoutMode=10&amp;offDiscount=RECEITAS1997">Quero por R$ 19,97 <svg class="i"><use href="#seta"/></svg></a>
   <p class="saida-txt">O desconto já vai aplicado no pagamento.</p>
   <button class="saida-nao" data-fecha>Não, obrigado</button>
