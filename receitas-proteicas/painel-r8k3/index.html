@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Painel da proteína</title>
 <link rel="icon" href="../img/icone.svg">
-<!-- Painel só do dono. Lê o contador anônimo do index.html (abacus, namespace proteina-na-medida). Limite do serviço: 30 leituras a cada 10 s; aqui são 18 a cada 30 s. -->
+<!-- Painel só do dono. Lê o contador anônimo do index.html (abacus, namespace proteina-na-medida). Limite do serviço: 30 leituras a cada 10 s; aqui são 26 a cada 30 s. -->
 <style>
 *{box-sizing:border-box}body{margin:0;background:#FFF9EE;color:#2B0F1B;font:17px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:560px;margin:0 auto;padding:24px 18px 40px}h1{font-size:20px;margin:0 0 16px}h2{font-size:18px;margin:28px 0 8px}
@@ -22,8 +22,10 @@ p{font-size:14px;color:#654B55}#erro{color:#B3200F;font-weight:700}
 <p id="hora">Carregando…</p><p id="erro" role="alert"></p>
 <h2>Hoje</h2><table id="hoje"></table>
 <h2>Desde 22/12</h2><table id="total"></table>
+<h2>Quanto tempo ficam na página</h2><table id="tempo"></table>
+<h2>Janela do desconto</h2><table id="desconto"></table>
 <p>Atualiza sozinho a cada 30 segundos. Quem fecha a página some do “agora” em até 2 minutos. “Clicou em comprar” é clique no botão, não é venda: a venda aparece na Hotmart.</p>
-<p>Este aparelho não entra na contagem. A soma por dia começou em 24/12, no fim da manhã.</p>
+<p>Este aparelho não entra na contagem. A soma por dia começou em 24/12, no fim da manhã; o tempo e a janela do desconto, em 24/12 à tarde.</p>
 </main>
 <script>
 try { localStorage.nossa = 1; } catch (e) {}
@@ -34,8 +36,12 @@ const le = async k => { const r = await fetch('https://abacus.jasoncameron.dev/g
 const tabela = async (id, fim) => { const L = await Promise.all(ORIGENS.map(async ([o, n]) => [n, ...await Promise.all([le(`${o}-pagina${fim}`), le(`${o}-compra${fim}`)])]));
   const linha = l => `<tr>${l.map(x => `<td>${x}</td>`).join('')}</tr>`, t = i => L.reduce((a, l) => a + l[i], 0);
   $(id).innerHTML = `<thead><tr><th>De onde veio</th><th>Visitas</th><th>Clicou em comprar</th></tr></thead><tbody>${L.map(linha).join('')}</tbody><tfoot>${linha(['Total', t(1), t(2)])}</tfoot>`; };
+const tempo = async () => { const M = [0, 10, 20, 40, 60, 120], V = await Promise.all(M.map(m => le('tempo-' + m)));
+  $('tempo').innerHTML = '<thead><tr><th>Ficou pelo menos</th><th>Pessoas</th><th>De cada 100</th></tr></thead><tbody>' + M.map((m, i) => `<tr><td>${i ? m + ' segundos' : 'Abriu a página'}</td><td>${V[i]}</td><td>${V[0] ? Math.round(100 * V[i] / V[0]) : 0}</td></tr>`).join('') + '</tbody>';
+  const [viu, quis] = await Promise.all([le('saida-viu'), le('saida-compra')]);
+  $('desconto').innerHTML = `<thead><tr><th>Viram o desconto</th><th>Clicaram para comprar com ele</th></tr></thead><tbody><tr><td>${viu}</td><td>${quis}</td></tr></tbody>`; };
 const atualiza = async () => { if (document.hidden) return; const agora = Date.now(), m = Math.floor(agora / 6e4);
-  try { const [a, b] = await Promise.all([le('on-' + m), le('on-' + (m - 1)), tabela('hoje', '-' + new Date(agora - 4 * 36e5).toISOString().slice(0, 10)), tabela('total', '')]);
+  try { const [a, b] = await Promise.all([le('on-' + m), le('on-' + (m - 1)), tabela('hoje', '-' + new Date(agora - 4 * 36e5).toISOString().slice(0, 10)), tabela('total', ''), tempo()]);
     const n = Math.max(a, b); $('on').textContent = n; $('onl').textContent = n === 1 ? 'pessoa no site agora' : 'pessoas no site agora';
     $('hora').textContent = 'Atualizado às ' + new Date(agora).toLocaleTimeString('pt-BR'); $('erro').textContent = '';
   } catch (e) { $('erro').textContent = 'Não consegui ler agora. Tento de novo em 30 segundos; os números acima podem estar velhos.'; } };
