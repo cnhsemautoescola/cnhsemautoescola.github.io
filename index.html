@@ -4,304 +4,190 @@
 <meta charset="utf-8">
 <meta name="business-profile-verification" content="TzM_4h7ZocxH5N58-_syMMrboGHTZoxZVbf423tHWpM">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1f4f">
 <title>Edições Liberna · Livros digitais práticos</title>
-<meta name="description" content="Edições Liberna: livros digitais práticos, em linguagem simples, com conteúdo conferido na fonte oficial. Conheça nossos títulos.">
+<meta name="description" content="Edições Liberna: livros digitais de estudo, cozinha e renda extra, em linguagem simples. Conheça nossos títulos.">
 <link rel="canonical" href="https://edicoesliberna.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://edicoesliberna.com.br/">
 <meta property="og:title" content="Edições Liberna · Livros digitais práticos">
-<meta property="og:description" content="Conhecimento útil, em linguagem simples, para resolver o que importa.">
-<meta property="og:image" content="https://edicoesliberna.com.br/cnh/capa-manual.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a3fa0'/%3E%3Cpath d='M22 14v36h22' stroke='%23ffc83d' stroke-width='8' fill='none'/%3E%3C/svg%3E">
+<meta property="og:description" content="Livros digitais de estudo, cozinha e renda extra, em linguagem simples.">
+<meta property="og:image" content="https://edicoesliberna.com.br/editora/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1f4f'/%3E%3Cpath d='M22 14v36h22' stroke='%23ffc83d' stroke-width='8' fill='none'/%3E%3C/svg%3E">
 <script>
 // Links antigos da raiz (bio, anúncios, e-mails com ?src= ou #ancora) eram do site da CNH: continuam indo para /cnh/. Só ?src= conta: o Instagram põe ?fbclid= e utm em todo link.
 if (new URLSearchParams(location.search).has("src") || (location.hash && !["#catalogo", "#sobre", "#contato"].includes(location.hash)))
   location.replace("/cnh/" + location.search + location.hash);
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- 24/12/2026, pedido do dono ("mais cara de profissional"): livros em 3D, sem emoji, catálogo em grade com a cor de cada livro.
+     Imagens: editora/livros.py. A versão anterior, com a esteira, está em antigo-2026-12-24-antes-remodelacao/. -->
 <style>
-:root{--azul:#1a3fa0;--marinho:#0d1f4f;--ouro:#ffc83d;--coral:#ff6b5b;--verde:#17a673;--lilas:#7b5cff;--ceu:#e9f0ff;--texto:#33405e;--borda:#e3e8f4}
+:root{--marinho:#0d1f4f;--fundo:#081538;--azul:#1a3fa0;--ouro:#ffc83d;--papel:#f6f3ec;--ink:#131c36;--mut:#525c78;--linha:#dfe2ea;--f:Fraunces,Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--texto);background:#fff;line-height:1.6}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--marinho);line-height:1.15}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--mut);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--f);font-weight:600;line-height:1.08;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px)}
+.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:600;padding:16px 28px;border-radius:12px;transition:background .15s}
+.ouro{background:var(--ouro);color:var(--marinho)}.ouro:hover{background:#ffd868}
+.vaza{border:1.5px solid rgba(255,255,255,.35);color:#fff}.vaza:hover{background:rgba(255,255,255,.09)}
 
-/* topo */
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--borda)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
-.selo{width:38px;height:38px;border-radius:10px;background:var(--azul);display:grid;place-items:center}
-.selo svg{width:22px;height:22px}
-.nome{font-family:Georgia,serif;font-size:21px;color:var(--marinho);letter-spacing:.2px}
-.nome b{color:var(--azul)}
-nav a{margin-left:26px;text-decoration:none;font-weight:600;font-size:15px;color:var(--marinho)}
-nav a:hover{color:var(--azul)}
+header{position:sticky;top:0;z-index:10;background:var(--fundo);color:#fff}
+header .w{display:flex;align-items:center;justify-content:space-between;height:72px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font:600 23px var(--f);letter-spacing:-.01em}
+.selo{width:40px;height:40px;border-radius:50%;border:2px solid var(--ouro);display:grid;place-items:center;flex:none}.selo svg{width:22px;height:22px}
+nav{display:flex;align-items:center;gap:30px}nav a{text-decoration:none;font-weight:500;font-size:15.5px;color:#d5def5}nav a:hover{color:#fff}
 
-/* abertura */
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#f4f7ff 0%,#fff6e3 100%)}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:80px;padding-bottom:90px}
-.etiqueta{display:inline-block;background:#fff;border:1px solid var(--borda);color:var(--azul);font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:99px}
-.hero h1{font-size:clamp(36px,5vw,58px);margin:20px 0 18px}
-.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--ouro) 62%)}
-.hero p{font-size:19px;max-width:520px}
-.botoes{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
-.bt{display:inline-block;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:12px;transition:transform .15s}
-.bt:hover{transform:translateY(-2px)}
-.bt.cheio{background:var(--azul);color:#fff;box-shadow:0 10px 24px rgba(26,63,160,.25)}
-.bt.linha{border:2px solid var(--azul);color:var(--azul);background:#fff}
-.estante{position:relative;height:420px}
-.livro{position:absolute;border-radius:6px 12px 12px 6px;box-shadow:0 24px 48px rgba(13,31,79,.22);overflow:hidden}
-.livro.l1{width:250px;left:50%;top:10px;transform:translateX(-50%) rotate(-3deg);z-index:3}
-.livro.l1 img{width:100%;display:block}
-.livro.l2,.livro.l3{width:190px;height:270px;top:80px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;font-family:Georgia,serif;font-size:19px}
-.livro.l2{left:0;background:linear-gradient(160deg,var(--coral),#ff9f43);transform:rotate(-10deg)}
-.livro.l3{right:0;background:linear-gradient(160deg,var(--lilas),#36c2ff);transform:rotate(9deg)}
-.livro small{display:block;font-family:"Segoe UI",sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.9;margin-bottom:6px}
-.bolha{position:absolute;border-radius:50%;opacity:.5;filter:blur(2px)}
+.hero{background:radial-gradient(56% 62% at 50% 86%,#2b56c4 0,rgba(43,86,196,0) 72%),linear-gradient(var(--fundo),var(--marinho));color:#d5def5;overflow:hidden;text-align:center;padding:clamp(48px,7vw,88px) 0 0}
+.hero h1{color:#fff;font-size:clamp(40px,7vw,82px);max-width:13em;margin:0 auto}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:33em;margin:20px auto 0}
+.bts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.estante{display:flex;justify-content:center;align-items:flex-end;margin-top:clamp(40px,5vw,64px)}
+.estante a{display:block;flex:0 0 auto;transition:transform .25s}
+.estante a:hover{transform:translateY(-10px)}
+.estante img{height:clamp(170px,27vw,360px);width:auto;max-width:none;filter:drop-shadow(0 22px 26px rgba(3,9,30,.55))}
+.estante a:nth-child(3){z-index:3}.estante a:nth-child(3) img{height:clamp(212px,33vw,440px)}
+.estante a:nth-child(2),.estante a:nth-child(4){z-index:2}.estante a+a{margin-left:clamp(-52px,-2.6vw,-14px)}
+.prat{height:26px;background:linear-gradient(#d9a62a,#8d6612);position:relative;z-index:4;box-shadow:0 -1px 0 #ffdf8a inset}
 
-/* faixas */
-section{padding:90px 0}
-.titulo{text-align:center;max-width:640px;margin:0 auto 48px}
-.titulo h2{font-size:clamp(28px,3.6vw,40px);margin:12px 0}
-.temas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-.tema{padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px}
+section{padding:clamp(72px,9vw,120px) 0}
+.cab{max-width:680px;margin-bottom:clamp(32px,4vw,52px)}.cab p{margin-top:14px;font-size:18px}
+.grade{display:grid;gap:20px}
+.liv{position:relative;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;color:#fff;background:var(--c);transition:transform .2s,box-shadow .2s}
+.liv:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px var(--c)}
+.liv .foto{display:grid;place-items:center;padding:34px 20px 8px;background:radial-gradient(60% 60% at 50% 55%,var(--l) 0,transparent 100%)}
+.liv .foto img{height:270px;width:auto;filter:drop-shadow(0 20px 20px rgba(0,0,0,.4))}
+.liv .tx{padding:20px 28px 30px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.liv span{font-weight:600;font-size:14.5px;color:var(--d)}
+.liv h3{color:#fff;font-size:clamp(25px,2.3vw,30px);margin:6px 0 10px}
+.liv p{color:rgba(255,255,255,.86);font-size:16px;line-height:1.5;margin-bottom:22px}
+.liv a{margin-top:auto;text-decoration:none;background:#fff;color:var(--ink);font-weight:600;font-size:15.5px;border-radius:10px;padding:12px 20px}
+.liv a::after{content:"";position:absolute;inset:0}
 
-/* catálogo */
-/* esteira: mesma do Prato Pequeno; rola com o dedo também */
-.faixa{overflow-x:auto;scrollbar-width:none;padding:8px 0 48px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.faixa::-webkit-scrollbar{display:none}
-.trilho{display:flex;width:max-content}
-.trilho.anda{animation:rola 80s linear infinite}
-.faixa:hover .trilho,.faixa:active .trilho,.faixa:focus-within .trilho{animation-play-state:paused}
-@keyframes rola{to{transform:translateX(-50%)}}
-.card{position:relative;flex:none;width:290px;margin-right:26px;border:1px solid var(--borda);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(13,31,79,.10)}
-.capa{height:270px;display:grid;place-items:center;overflow:hidden}
-.capa img{height:230px;width:auto;border-radius:4px;box-shadow:0 12px 26px rgba(0,0,0,.25)}
-.card .corpo{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{font-size:22px}
-.card .tag{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
-.card .rodape{margin-top:auto;padding-top:10px}
-.card a.bt{padding:11px 20px;font-size:15px;transform:none}
-.card a.bt::after{content:"";position:absolute;inset:0} /* o cartão inteiro abre o produto */
-.breve{font-weight:700;color:#8a94ad}
+.sobre{background:var(--papel)}
+.sobre .w{display:grid;gap:clamp(32px,6vw,88px)}
+.fz{list-style:none}
+.fz li{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:26px 0;border-top:1px solid #d9d3c4}.fz li:last-child{border-bottom:1px solid #d9d3c4}
+.fz .i{width:34px;height:34px;color:var(--azul);margin-top:2px}
+.fz h3{font-size:23px;margin-bottom:6px}
 
-/* pilares */
-.pilares{background:var(--ceu)}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.pilar{background:#fff;border-radius:18px;padding:30px;border-top:5px solid}
-.pilar .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;margin-bottom:16px}
-.pilar h3{font-size:21px;margin-bottom:8px}
+.compra .q{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--linha);border-radius:24px;overflow:hidden;gap:1px;background:var(--linha)}
+.compra .q div{background:#fff;padding:26px 22px}.compra .i{color:var(--azul)}
+.compra b{display:block;color:var(--ink);font:600 20px/1.2 var(--f);margin:14px 0 6px}.compra p{font-size:15.5px;line-height:1.45}
 
-/* compra segura */
-.seguro{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.item{text-align:center;padding:26px 16px;border:1px solid var(--borda);border-radius:16px}
-.item b{display:block;color:var(--marinho);margin:8px 0 4px;font-size:17px}
-.item span{font-size:14px}
-.item .ic{font-size:30px}
+.fale{background:linear-gradient(120deg,var(--marinho),var(--azul));color:#d5def5}
+.fale .w{display:grid;gap:30px;align-items:center}.fale h2{color:#fff}.fale p{margin-top:14px;font-size:18px;max-width:32em}
+.fale .bts{justify-content:flex-start;margin:0}
+footer{background:var(--fundo);color:#a9b6d8;font-size:15px;padding:52px 0 40px}
+footer .w{display:grid;gap:32px}footer p{margin-top:12px;max-width:26em}
+footer ul{list-style:none;display:grid;gap:4px}footer li a{text-decoration:none;display:inline-block;padding:5px 0}footer li a:hover{color:#fff}footer b{display:block;color:#fff;font-weight:600;margin-bottom:8px}
+.fimr{border-top:1px solid rgba(255,255,255,.14);margin-top:36px;padding-top:22px;font-size:14px}
 
-/* contato */
-.contato{background:linear-gradient(135deg,var(--azul),#2f6bff);color:#fff;border-radius:26px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
-.contato h2{color:#fff;font-size:34px;margin-bottom:8px}
-.contato .bt{background:var(--ouro);color:var(--marinho)}
-
-footer{padding:40px 0;border-top:1px solid var(--borda);font-size:14px;color:#6b7591}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-footer a{margin-left:18px}
-
-@media (max-width:860px){
-  nav a:not(:last-child){display:none}
-  .hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:60px}
-  .estante{height:360px}
-  .livro.l1{width:210px}
-  .livro.l2,.livro.l3{width:150px;height:220px;font-size:16px}
-  .trio{grid-template-columns:1fr}
-  .seguro{grid-template-columns:1fr 1fr}
-  section{padding:64px 0}
-  .contato{padding:36px 26px}
-  footer a{margin:0 16px 0 0}
-  .faixa{mask-image:none}
-  .card{width:270px;margin-right:16px}
+@media(max-width:760px){nav a:not(:last-child){display:none}.estante a:first-child,.estante a:last-child{display:none}.bts .bt{flex:1 1 auto}}
+@media(min-width:700px){.grade{grid-template-columns:1fr 1fr}.liv:last-child{grid-column:1/-1;flex-direction:row;align-items:center}.liv:last-child .foto{flex:1;padding:34px}.liv:last-child .tx{flex:1}}
+@media(min-width:1000px){
+ .grade{grid-template-columns:repeat(6,1fr)}.liv{grid-column:span 2}.liv:nth-child(-n+2){grid-column:span 3;flex-direction:row;align-items:center}
+ .liv:nth-child(-n+2) .foto{flex:0 0 46%;padding:44px 0 44px 24px}.liv:nth-child(-n+2) .foto img{height:310px}.liv:nth-child(-n+2) .tx{padding:36px 32px 36px 26px}
+ .liv:last-child{grid-column:span 2;flex-direction:column;align-items:stretch}.liv:last-child .foto{flex:none;padding:34px 20px 8px}
+ .sobre .w{grid-template-columns:.85fr 1.15fr}.sobre .cab{position:sticky;top:120px;align-self:start;margin:0}
+ .compra .q{grid-template-columns:repeat(4,1fr)}.compra .q div{padding:32px 26px}
+ .fale .w{grid-template-columns:1.2fr .8fr}.fale .bts{flex-direction:column}
+ footer .w.g{grid-template-columns:1.6fr 1fr 1fr}
 }
-@media (prefers-reduced-motion:reduce){.trilho.anda{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="marca" href="/" aria-label="Edições Liberna, início">
-      <span class="selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v17h11" stroke="#ffc83d" stroke-width="3.4" fill="none"/></svg></span>
-      <span class="nome">Edições <b>Liberna</b></span>
-    </a>
-    <nav>
-      <a href="#catalogo">Catálogo</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#contato">Contato</a>
-    </nav>
-  </div>
-</header>
+<header><div class="w">
+  <a class="marca" href="/"><span class="selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15h9" stroke="#ffc83d" stroke-width="3.2" fill="none"/></svg></span>Edições Liberna</a>
+  <nav><a href="#catalogo">Livros</a><a href="#sobre">A editora</a><a href="#contato">Contato</a></nav>
+</div></header>
 
 <main>
 <div class="hero">
-  <span class="bolha" style="width:260px;height:260px;background:#ffd76e;right:-80px;top:-60px"></span>
-  <span class="bolha" style="width:180px;height:180px;background:#b9c9ff;left:-60px;bottom:-40px"></span>
-  <div class="wrap">
-    <div>
-      <span class="etiqueta">Editora de livros digitais</span>
-      <h1>Conhecimento útil, em <em>linguagem simples</em>.</h1>
-      <p>A Edições Liberna publica guias e manuais digitais para quem quer aprender sozinho, no próprio ritmo, com conteúdo organizado e conferido na fonte oficial.</p>
-      <div class="botoes">
-        <a class="bt cheio" href="#catalogo">Ver os títulos</a>
-        <a class="bt linha" href="#sobre">Conhecer a editora</a>
-      </div>
-    </div>
-    <div class="estante" aria-hidden="true">
-      <div class="livro l2" style="padding:0;background:none"><img src="/receitas-proteicas/img/capa-100.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-      <div class="livro l1"><img src="/cnh/capa-manual.jpg" alt=""></div>
-      <div class="livro l3" style="padding:0;background:none"><img src="/enfermagem/banco/img/super-manual.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+  <div class="w">
+    <h1>Livros digitais para aprender por conta própria.</h1>
+    <p>Estudo para provas, cozinha e renda extra, em linguagem simples e com o assunto organizado do começo ao fim.</p>
+    <div class="bts"><a class="bt ouro" href="#catalogo">Ver os livros</a><a class="bt vaza" href="#contato">Falar com a editora</a></div>
+    <div class="estante">
+      <a href="/temperos/"><img src="/editora/temperos.webp" alt="Tempero Caseiro que Vende"></a>
+      <a href="/enfermagem/banco/"><img src="/editora/manual.webp" alt="Super Manual de Estudos de Enfermagem"></a>
+      <a href="/cnh/"><img src="/editora/cnh.webp" alt="Manual da Primeira Habilitação"></a>
+      <a href="/receitas-proteicas/"><img src="/editora/receitas.webp" alt="100 Receitas Proteicas"></a>
+      <a href="/enfermagem/anotacao/"><img src="/editora/anotacao.webp" alt="Anotação de Enfermagem do Técnico"></a>
     </div>
   </div>
+  <div class="prat"></div>
 </div>
 
-<section id="catalogo">
-  <div class="wrap">
-    <div class="titulo">
-      <span class="etiqueta">Catálogo</span>
-      <h2>Nossos títulos</h2>
-      <p>Cada livro resolve uma necessidade concreta, do começo ao fim.</p>
-    </div>
+<section id="catalogo"><div class="w">
+  <div class="cab"><h2>Nossos livros</h2><p>Escolha um título para ver o que vem dentro.</p></div>
+  <div class="grade">
+    <article class="liv" style="--c:#10285f;--l:#2f5fd0;--d:#ffd66b">
+      <div class="foto"><img src="/editora/cnh.webp" alt="" loading="lazy"></div>
+      <div class="tx"><span>Prova do DETRAN</span><h3>Manual da Primeira Habilitação</h3><p>As 6 matérias da prova teórica, 225 questões comentadas e 3 simulados.</p><a href="/cnh/">Conhecer o livro</a></div>
+    </article>
+    <article class="liv" style="--c:#5c1029;--l:#a8325a;--d:#ffd66b">
+      <div class="foto"><img src="/editora/manual.webp" alt="" loading="lazy"></div>
+      <div class="tx"><span>Concurso de enfermagem</span><h3>Super Manual de Estudos</h3><p>SUS, legislação, técnicas e clínica em 703 páginas, com 592 questões comentadas.</p><a href="/enfermagem/banco/">Conhecer o livro</a></div>
+    </article>
+    <article class="liv" style="--c:#331a50;--l:#7a50ad;--d:#ffd66b">
+      <div class="foto"><img src="/editora/anotacao.webp" alt="" loading="lazy"></div>
+      <div class="tx"><span>Rotina do plantão</span><h3>Anotação de Enfermagem do Técnico</h3><p>81 anotações prontas para adaptar, em 66 situações do plantão.</p><a href="/enfermagem/anotacao/">Conhecer o livro</a></div>
+    </article>
+    <article class="liv" style="--c:#7a2a10;--l:#d06a34;--d:#ffe0a3">
+      <div class="foto"><img src="/editora/temperos.webp" alt="" loading="lazy"></div>
+      <div class="tx"><span>Renda extra</span><h3>Tempero Caseiro que Vende</h3><p>100 receitas em gramas, com pote, rótulo, validade e a conta do preço.</p><a href="/temperos/">Conhecer o livro</a></div>
+    </article>
+    <article class="liv" style="--c:#8E1A3F;--l:#ff8a1f;--d:#ffdf9a">
+      <div class="foto"><img src="/editora/receitas.webp" alt="" loading="lazy"></div>
+      <div class="tx"><span>Cozinha</span><h3>100 Receitas Proteicas para Quem Usa Mounjaro</h3><p>Porções pequenas, com a proteína de cada uma já calculada.</p><a href="/receitas-proteicas/">Conhecer o livro</a></div>
+    </article>
   </div>
-  <div class="faixa">
-    <div class="trilho">
-      <article class="card">
-        <div class="capa" style="background:linear-gradient(160deg,#e9e0f5,#fff1c9)"><img src="/enfermagem/anotacao/img/capa.jpg" alt="Capa do livro Anotação de Enfermagem do Técnico"></div>
-        <div class="corpo">
-          <span class="tag" style="color:#3B1F5B">Enfermagem · Novo</span>
-          <h3>Anotação de Enfermagem do Técnico</h3>
-          <p>Para 66 situações do plantão: o que o Guia de Recomendações do Cofen manda anotar e 81 modelos de anotação prontos para adaptar.</p>
-          <div class="rodape"><a class="bt cheio" href="/enfermagem/anotacao/">Conheça o produto →</a></div>
-        </div>
-      </article>
-      <article class="card">
-        <div class="capa" style="background:linear-gradient(160deg,#f6e3e8,#ffefc4)"><img src="/enfermagem/banco/img/super-manual.jpg" alt="Capa do Super Manual de Estudos de Enfermagem"></div>
-        <div class="corpo">
-          <span class="tag" style="color:#6d112f">Enfermagem · Lançamento</span>
-          <h3>Super Manual de Estudos de Enfermagem</h3>
-          <p>SUS, legislação, técnicas e clínica para concurso de técnico e de enfermeiro: 703 páginas com a fonte oficial de cada ponto e 592 questões comentadas.</p>
-          <div class="rodape"><a class="bt cheio" href="/enfermagem/banco/">Conheça o produto →</a></div>
-        </div>
-      </article>
-      <article class="card">
-        <div class="capa" style="background:linear-gradient(160deg,#dfe8ff,#fff1c9)"><img src="/cnh/capa-manual.jpg" alt="Capa do Manual da Primeira Habilitação"></div>
-        <div class="corpo">
-          <span class="tag" style="color:var(--azul)">Trânsito · Edição 2027</span>
-          <h3>Manual da Primeira Habilitação</h3>
-          <p>Apostila completa para estudar sozinho e treinar para a prova teórica do DETRAN: as 6 matérias, 225 questões comentadas com o artigo da lei e 3 simulados.</p>
-          <div class="rodape"><a class="bt cheio" href="/cnh/">Conheça o produto →</a></div>
-        </div>
-      </article>
-      <article class="card">
-        <div class="capa" style="background:linear-gradient(160deg,#e8eedf,#fbe6cf)"><img src="/receitas-proteicas/img/capa-100.jpg" alt="Capa do livro 100 Receitas Proteicas para Quem Usa Mounjaro"></div>
-        <div class="corpo">
-          <span class="tag" style="color:var(--verde)">Culinária · Lançamento</span>
-          <h3>100 Receitas Proteicas para Quem Usa Mounjaro</h3>
-          <p>100 receitas em porções pequenas para a rotina de quem usa Mounjaro, com a proteína de cada porção calculada, cardápio de 28 dias e lista de compras.</p>
-          <div class="rodape"><a class="bt cheio" href="/receitas-proteicas/">Conheça o produto →</a></div>
-        </div>
-      </article>
-      <article class="card">
-        <div class="capa" style="background:linear-gradient(160deg,#f6e9dc,#fbe6cf)"><img src="/temperos/img/capa-temperos.jpg" alt="Capa do livro Tempero Caseiro que Vende"></div>
-        <div class="corpo">
-          <span class="tag" style="color:#B4441E">Renda extra · Lançamento</span>
-          <h3>Tempero Caseiro que Vende</h3>
-          <p>Manual para fazer tempero em casa e vender: 100 receitas em gramas, potes, rótulo, validade, a conta do preço e roteiro de venda.</p>
-          <div class="rodape"><a class="bt cheio" href="/temperos/">Conheça o produto →</a></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+</div></section>
 
-<section id="sobre" class="pilares">
-  <div class="wrap">
-    <div class="titulo">
-      <span class="etiqueta">Sobre a editora</span>
-      <h2>Como fazemos nossos livros</h2>
-      <p>A Edições Liberna nasceu para transformar assuntos que parecem complicados em material claro, bonito e fácil de estudar.</p>
-      <div class="temas">
-        <span class="tema" style="background:#e6edff;color:var(--azul)">Estudo e provas</span>
-        <span class="tema" style="background:#ffe9e6;color:#d94a3a">Vida prática</span>
-        <span class="tema" style="background:#e3f7ef;color:#11845b">Guias passo a passo</span>
-        <span class="tema" style="background:#efeaff;color:#5d3fe0">Manuais de referência</span>
-      </div>
-    </div>
-    <div class="trio">
-      <div class="pilar" style="border-color:var(--azul)">
-        <div class="ic" style="background:#e6edff">📘</div>
-        <h3>Linguagem simples</h3>
-        <p>Textos diretos, com exemplos, quadros e resumos. Feito para quem quer entender, não decorar.</p>
-      </div>
-      <div class="pilar" style="border-color:var(--verde)">
-        <div class="ic" style="background:#e3f7ef">✔️</div>
-        <h3>Conferido na fonte</h3>
-        <p>O conteúdo é checado no texto oficial (leis, normas e documentos públicos), com a referência indicada.</p>
-      </div>
-      <div class="pilar" style="border-color:var(--coral)">
-        <div class="ic" style="background:#ffe9e6">⚡</div>
-        <h3>Acesso imediato</h3>
-        <p>Livros digitais em PDF, liberados logo após a compra. Leia no celular, no computador ou imprima.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="sobre" class="sobre"><div class="w">
+  <div class="cab"><h2>Como fazemos os nossos livros</h2><p>A Edições Liberna publica só em formato digital. Cada livro trata de um assunto e vai do começo ao fim.</p></div>
+  <ul class="fz">
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><div><h3>Escrito para ser entendido</h3><p>Texto direto, com exemplos e quadros. Quem nunca viu o assunto consegue acompanhar.</p></div></li>
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/><path d="m9 14 2.200 2.200L15.500 12"/></svg><div><h3>Conferido na fonte</h3><p>Leis, normas e tabelas são lidas no documento oficial, e o livro mostra de onde vieram.</p></div></li>
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M10.500 18.500h3"/></svg><div><h3>Feito para o celular</h3><p>Os livros são PDFs que abrem no celular e no computador. Se preferir, você imprime.</p></div></li>
+  </ul>
+</div></section>
 
-<section>
-  <div class="wrap">
-    <div class="titulo">
-      <span class="etiqueta">Compra segura</span>
-      <h2>Tranquilidade do começo ao fim</h2>
-    </div>
-    <div class="seguro">
-      <div class="item"><div class="ic">🔒</div><b>Site seguro</b><span>Conexão protegida (HTTPS)</span></div>
-      <div class="item"><div class="ic">💳</div><b>Pagamento pela Hotmart</b><span>Pix, cartão ou boleto</span></div>
-      <div class="item"><div class="ic">↩️</div><b>Garantia de 7 dias</b><span>Devolução pela própria plataforma</span></div>
-      <div class="item"><div class="ic">📩</div><b>Atendimento</b><span>Resposta por e-mail</span></div>
-    </div>
+<section class="compra"><div class="w">
+  <div class="cab"><h2>Como funciona a compra</h2></div>
+  <div class="q">
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500"/></svg><b>Pagamento pela Hotmart</b><p>Os dados do cartão ficam com ela, não com a editora.</p></div>
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="2"/><path d="M2.500 10h19"/></svg><b>Pix, cartão ou boleto</b><p>Pagamento único, sem mensalidade.</p></div>
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="4.500" width="19" height="15" rx="2"/><path d="m3.500 6.500 8.500 6.500 8.500-6.500"/></svg><b>Chega no seu e-mail</b><p>O acesso é enviado depois que o pagamento é aprovado.</p></div>
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.600 2.900 8 7 10 4.100-2 7-5.400 7-10V6z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg><b>15 dias de garantia</b><p>Não gostou? Peça o reembolso na própria Hotmart.</p></div>
   </div>
-</section>
+</div></section>
 
-<section id="contato" style="padding-top:0">
-  <div class="wrap">
-    <div class="contato">
-      <div>
-        <h2>Fale com a editora</h2>
-        <p>Dúvidas sobre um livro, compra ou acesso? Chame no WhatsApp ou escreva para nós.</p>
-      </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="bt" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20um%20livro%20da%20Edi%C3%A7%C3%B5es%20Liberna." target="_blank" rel="noopener">WhatsApp (67) 98101-6297</a>
-        <a class="bt" href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a>
-      </div>
-    </div>
+<section id="contato" class="fale"><div class="w">
+  <div><h2>Fale com a editora</h2><p>Dúvida sobre um livro, sobre a compra ou sobre o acesso? Escreva para a gente.</p></div>
+  <div class="bts">
+    <a class="bt ouro" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20um%20livro%20da%20Edi%C3%A7%C3%B5es%20Liberna." target="_blank" rel="noopener">WhatsApp (67) 98101-6297</a>
+    <a class="bt vaza" href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a>
   </div>
-</section>
+</div></section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© 2026 Edições Liberna · Livros digitais</span>
-    <span><a href="/cnh/privacidade.html">Política de privacidade</a><a href="https://wa.me/5567981016297" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:contato@edicoesliberna.com.br">Contato</a></span>
+  <div class="w g">
+    <div><a class="marca" href="/"><span class="selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15h9" stroke="#ffc83d" stroke-width="3.2" fill="none"/></svg></span>Edições Liberna</a><p>Livros digitais de estudo, cozinha e renda extra.</p></div>
+    <div><b>Livros</b><ul><li><a href="/cnh/">Primeira Habilitação</a></li><li><a href="/enfermagem/banco/">Super Manual de Enfermagem</a></li><li><a href="/enfermagem/anotacao/">Anotação de Enfermagem</a></li><li><a href="/temperos/">Tempero Caseiro que Vende</a></li><li><a href="/receitas-proteicas/">100 Receitas Proteicas</a></li></ul></div>
+    <div><b>Editora</b><ul><li><a href="https://wa.me/5567981016297" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/edicoesliberna/" target="_blank" rel="noopener">Instagram</a></li><li><a href="mailto:contato@edicoesliberna.com.br">E-mail</a></li><li><a href="https://refund.hotmart.com/" target="_blank" rel="noopener">Pedir reembolso</a></li><li><a href="/cnh/privacidade.html">Política de privacidade</a></li></ul></div>
   </div>
+  <div class="w"><div class="fimr">© 2026 Edições Liberna</div></div>
 </footer>
-<script>
-// 4 cópias: a volta de 50% não tem emenda nem em tela larga. As cópias ficam fora do teclado e do leitor de tela.
-const trilho = document.querySelector(".trilho"), cartoes = [...trilho.children];
-for (let i = 0; i < 3; i++) for (const c of cartoes) {
-  const n = c.cloneNode(true);
-  n.setAttribute("aria-hidden", "true");
-  n.querySelector("a").tabIndex = -1;
-  trilho.append(n);
-}
-trilho.classList.add("anda");
-</script>
 </body>
 </html>
