@@ -100,17 +100,35 @@ section{padding:clamp(72px,9vw,128px) 0}
 /* oferta */
 .oferta{background:var(--am);background:linear-gradient(#fff,#F8F5EF)}
 .caixa{background:#fff;border:1.5px solid #E4DCCE;border-radius:28px;overflow:hidden;margin-top:clamp(30px,4vw,52px);box-shadow:0 30px 60px -38px rgba(32,21,25,.5)}
-.kit{background:linear-gradient(#F3EEE5,#DDD3C2);padding:10px 2% 0}.kit img{width:100%}
-.conta{padding:clamp(26px,4vw,50px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
-.conta ul{list-style:none;padding:0}
-.conta li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1.5px solid #E9E2D6;font-weight:600}
-.conta li span:last-child{white-space:nowrap;color:var(--mu);font-weight:500}
-.pq{font-size:17px;line-height:1.42;margin:0 0 22px;max-width:27em}
+.caixa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.caixa h3{font-size:clamp(27px,2.6vw,34px)}
+/* lado mostarda = o que recebe, com as capas; lado branco = preço, garantia, botão e dúvidas (23/12/2026, dono: igual à página da proteína) */
+.lado{background:var(--am);padding:clamp(24px,3.4vw,42px) clamp(16px,3vw,36px)}
+.lado>img{width:112%;max-width:none;margin:14px -6% 4px}
+.rec{list-style:none;padding:0;display:grid;gap:7px}
+.rec li{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;background:var(--cl);border-radius:14px;padding:6px 14px 6px 8px}
+.rec span{font-weight:700;font-size:14px;color:var(--vi)}.rec b{display:block;font-size:18px;line-height:1.2}.rec p{font-size:15.5px;line-height:1.35;color:var(--mu)}
+.rec .pri{background:var(--vi);color:#fff}.rec .pri span{color:var(--am)}.rec .pri b{font-size:21px}.rec .pri p{color:#F3DDE4}
+@media(min-width:861px){.lado{display:flex;flex-direction:column}.rec{flex:1;grid-auto-rows:1fr}.rec li{grid-template-columns:84px 1fr;gap:16px}.rec img{width:84px}}
+.gr b{white-space:nowrap}
+.garmini{display:flex;align-items:center;gap:11px;margin:0 0 20px;padding:13px 16px;border:1.5px solid #E4DCCE;border-radius:14px;font-size:16px;font-weight:600;line-height:1.35}
+.garmini svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dv{grid-column:1/-1;padding:clamp(26px,3.4vw,40px) clamp(20px,3.6vw,46px);border-top:1.5px solid #E9E2D6}
+@media(min-width:861px){.dv{}.dv dl{grid-template-columns:1fr 1fr;gap:18px 44px}}.dv h4{font:700 20px/1 var(--t);letter-spacing:-.02em;margin-bottom:14px}
+@media(max-width:860px){.dv dl{gap:13px}}.dv dl{display:grid}.dv dt{font-weight:700;font-size:16.5px;line-height:1.3}.dv dd{margin:2px 0 0;font-size:16px;line-height:1.45;color:var(--mu)}
+.dv a{display:inline-block;margin-top:14px;padding:6px 0;font-weight:700;font-size:16.5px;color:#075E54}
+.tb{background:var(--vi);color:#FBE7B8;font-weight:600;font-size:14px;line-height:36px;text-align:center;white-space:nowrap;overflow:hidden}
+.tb span+span::before{content:"\00B7";margin:0 10px;opacity:.6}@media(max-width:640px){.tb{font-size:13px}.tb .so{display:none}}
+.conta{padding:clamp(26px,3.6vw,46px)}.conta .tem{grid-template-columns:1fr;margin:16px 0 14px}
+.conta .soma{list-style:none;padding:0}
+.conta .soma li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1.5px solid #E9E2D6;font-size:16.5px;font-weight:600}
+.conta .soma li span:last-child{white-space:nowrap;color:var(--mu);font-weight:500}
+.pq{font-size:17px;line-height:1.42;margin:0 0 18px}
 .preco{font:800 clamp(82px,10vw,124px)/.9 var(--t);letter-spacing:-.055em;margin:26px 0 22px;white-space:nowrap}
-.conta li small{display:block;font-size:15px;font-weight:500;color:var(--mu)}.conta li s{white-space:nowrap;color:var(--mu);font-weight:600;align-self:center}
-.conta .tot{border-bottom:0;font-weight:800;font-size:20px}.conta .tot s{color:var(--no);font-size:24px;font-weight:800}
-.por{font-weight:700;font-size:20px}.por+.preco{margin-top:12px;display:flex;align-items:flex-start;font-size:clamp(72px,7.6vw,96px)}.preco i{font-style:normal;font-size:.4em;letter-spacing:-.02em}
+.conta .soma small{display:block;font-size:15px;font-weight:500;color:var(--mu)}.conta .soma s{white-space:nowrap;color:var(--mu);font-weight:600;align-self:center}
+.conta .soma .tot{border-bottom:0;font-weight:800;font-size:20px}.conta .soma .tot s{color:var(--no);font-size:24px;font-weight:800}
+.por{font-weight:700;font-size:20px;margin-top:22px}.por+.preco{margin-top:12px;display:flex;align-items:flex-start;font-size:clamp(72px,7.6vw,96px)}.preco i{font-style:normal;font-size:.4em;letter-spacing:-.02em}
 .balao{position:relative;align-self:center;margin-left:20px;padding:10px 13px 11px;border-radius:14px;background:var(--no);color:#fff;font:800 28px/1 var(--t);letter-spacing:-.02em;text-align:center;animation:balanca 1.5s ease-in-out infinite alternate}
+@media(max-width:380px){.conta .soma .tot{font-size:18px}.conta .soma .tot s{font-size:21px}.por+.preco{font-size:66px}.balao{margin-left:14px;font-size:24px;padding:9px 10px}}
 .balao em{display:block;margin-top:4px;font:700 12px/1 var(--s);letter-spacing:0;white-space:nowrap}
 .balao::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right:10px solid var(--no)}
 @keyframes balanca{from{transform:translateX(-4px) rotate(-3deg)}to{transform:translateX(6px) rotate(3deg)}}
@@ -159,18 +177,19 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
   .palco{height:clamp(330px,92vw,470px);border-radius:24px 24px 0 0}
   .palco .gente{width:auto;height:116%;left:-50%;bottom:-12%}.palco .p3{height:72%;left:-7%;bottom:-7%}
   .dois{grid-template-columns:1fr}.livro{margin:-6% 0 0}
-  .qd,.caps,.tem,.conta{grid-template-columns:1fr}.caps li{padding:14px 0}.bn{grid-template-columns:1fr;border-radius:24px}.bn .cp{padding:8px 12%}
-  .kit{overflow:hidden;padding:14px 0 0}.kit img{width:120%;max-width:none;margin-left:-8%}.gar>b{width:86px;height:86px;font-size:42px}.gar small{font-size:12px}
+  .qd,.caps,.tem,.caixa{grid-template-columns:minmax(0,1fr)}.caps li{padding:14px 0}.bn{grid-template-columns:1fr;border-radius:24px}.bn .cp{padding:8px 12%}
+  .lado{overflow:hidden}.gar>b{width:86px;height:86px;font-size:42px}.gar small{font-size:12px}
 }
 </style>
 </head>
 <body>
+<p class="tb"><span>7 dias de garantia</span><span>Acesso na hora pelo e-mail</span><span class="so">Pagamento seguro pela Hotmart</span></p>
 
 <header class="topo"><div class="w">
   <div class="marca">Enfermagem Full</div>
   <p class="para">Para técnico e enfermeiro</p>
   <h1><span>Seu material para o</span><span><i class="mt" style="font-style:normal">concurso de enfermagem</i></span></h1>
-  <p class="sub">O <b>Super Manual de Estudos</b> explica o SUS, a legislação, as técnicas e a clínica que caem na prova. Junto vêm 592 questões comentadas, simulador no celular e plano de 60 dias. Você recebe no e-mail.</p>
+  <p class="sub">O <b>Super Manual de Estudos</b> explica o SUS, a legislação, as técnicas e a clínica que caem na prova. Junto vêm <b>5 bônus</b>: 592 questões comentadas, contas resolvidas, dicionário, plano de 60 dias e simulador no celular.</p>
   <!-- VÍDEO DE VENDAS: quando ficar pronto, trocar o .palco pelo vídeo (modelo: caneta/site/index.html, .vsl-box). Sem botão e sem preço embaixo. -->
   <div class="palco">
     <img class="gente" src="img/topo.webp" width="2320" height="1350" alt="Profissional de enfermagem com estetoscópio no corredor de um hospital" fetchpriority="high">
@@ -214,27 +233,27 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
 </div></section>
 
 <section class="bonus"><div class="w">
-  <h2>Preparatório de enfermagem, em&nbsp;seis&nbsp;partes.</h2>
-  <p class="oq">O Super Manual é a base. As outras cinco partes fazem você treinar, consultar e não se perder.</p>
+  <h2>Você leva o Super Manual e mais 5&nbsp;bônus.</h2>
+  <p class="oq">O Super Manual é o livro principal. Os cinco bônus fazem você treinar, consultar e não se perder.</p>
   <div class="lb">
     <article class="bn" style="--c:#E6DDCB">
       <div class="cp"><img src="img/3d-banco.webp" width="750" height="900" loading="lazy" alt="Capa das 592 Questões Comentadas"></div>
-      <div class="tx"><div class="gr"><b>Para treinar</b></div><h3>592 Questões Comentadas</h3><p class="oq">Você lê no Super Manual e treina aqui. Cada resposta vem explicada, com a fonte oficial.</p>
+      <div class="tx"><div class="gr"><b>Bônus 01</b>Para treinar</div><h3>592 Questões Comentadas</h3><p class="oq">Você lê no Super Manual e treina aqui. Cada resposta vem explicada, com a fonte oficial.</p>
       <ul class="tem"><li>26 de SUS na Constituição</li><li>48 da Lei 8.080</li><li>20 da Lei 8.142 e dos Conselhos de Saúde</li><li>24 do Decreto 7.508</li><li>22 de Atenção Básica</li><li>14 da Ebserh</li><li>32 da Lei 7.498</li><li>32 do Código de Ética</li><li>44 de segurança do paciente, esterilização, resíduos e Processo de Enfermagem</li><li>64 de termos de enfermagem</li><li>248 de técnicas, clínica e saúde pública</li><li>18 adaptadas da prova da Ebserh de 2024</li><li>Gabarito rápido no fim</li></ul><p class="prova">Veio pelo teste grátis de 10 questões? <a data-teste href="../teste/">Faça aqui</a></p></div>
     </article>
     <article class="bn" style="--c:#CFDED6">
       <div class="cp"><img src="img/3d-contas.webp" width="750" height="900" loading="lazy" alt="Capa do Contas do Plantão"></div>
-      <div class="tx"><div class="gr"><b>Para a parte de cálculo</b></div><h3>Contas do Plantão</h3><p class="oq">São as contas de remédio e de soro da prova: quantos mL aspirar, quantos comprimidos dar, quantas gotas por minuto. 226 contas resolvidas passo a passo, com a fórmula e o erro mais comum.</p>
+      <div class="tx"><div class="gr"><b>Bônus 02</b>Para a parte de cálculo</div><h3>Contas do Plantão</h3><p class="oq">São as contas de remédio e de soro da prova: quantos mL aspirar, quantos comprimidos dar, quantas gotas por minuto. 226 contas resolvidas passo a passo, com a fórmula e o erro mais comum.</p>
       <ul class="tem"><li>Unidades e conversões</li><li>Regra de três: comprimidos e soluções orais</li><li>Porcentagem e proporção</li><li>Ampolas e frascos-ampola</li><li>Penicilina cristalina e rediluição</li><li>Insulina e heparina</li><li>Transformação de soro</li><li>Gotejamento em horas</li><li>Gotejamento em minutos</li><li>Bomba de infusão</li><li>Escrita segura da dose</li><li>Simulado de 30 contas e folha de fórmulas</li></ul><small class="av">Treino de prova. Não substitui prescrição, bula nem protocolo.</small></div>
     </article>
     <article class="bn" style="--c:#CCD9E2">
       <div class="cp"><img src="img/3d-dicionario.webp" width="750" height="900" loading="lazy" alt="Capa do Dicionário de Termos"></div>
-      <div class="tx"><div class="gr"><b>Para consultar</b></div><h3>Dicionário de Termos</h3><p class="oq">410 termos em palavras simples, separados por assunto e conferidos no DeCS/BVS.</p>
+      <div class="tx"><div class="gr"><b>Bônus 03</b>Para consultar</div><h3>Dicionário de Termos</h3><p class="oq">410 termos em palavras simples, separados por assunto e conferidos no DeCS/BVS.</p>
       <ul class="tem"><li>Respiração</li><li>Coração e circulação</li><li>Sangue e exames</li><li>Digestão e boca</li><li>Urina e rins</li><li>Pele e feridas</li><li>Sistema nervoso e sentidos</li><li>Dor e temperatura</li><li>Ossos e músculos</li><li>Mulher e recém-nascido</li><li>Posições do paciente</li><li>Procedimentos e técnicas</li><li>Segurança do paciente</li><li>Termos que a prova troca, lado a lado</li></ul></div>
     </article>
     <article class="bn" style="--c:#EBCFC6">
       <div class="cp"><img src="img/3d-plano.webp" width="750" height="900" loading="lazy" alt="Capa do Plano de 60 Dias"></div>
-      <div class="tx"><div class="gr"><b>Para se organizar</b></div><h3>Plano de 60 Dias</h3><p class="oq">Diz o que ler, quais questões fazer e o que revisar em cada dia.</p>
+      <div class="tx"><div class="gr"><b>Bônus 04</b>Para se organizar</div><h3>Plano de 60 Dias</h3><p class="oq">Diz o que ler, quais questões fazer e o que revisar em cada dia.</p>
       <ul class="tem"><li>Semana 1: a base do SUS</li><li>Semana 2: Atenção Básica, Ebserh e Lei 7.498</li><li>Semana 3: ética, segurança e esterilização</li><li>Semana 4: resíduos, vigilância e doenças</li><li>Semana 5: vacinas, infecção e técnicas</li><li>Semana 6: feridas, medicamentos, cirurgia e urgência</li><li>Semana 7: crônicas, mulher e criança</li><li>Semana 8: idoso, saúde mental, gestão e anatomia</li><li>Reta final: termos, prova e simulado</li><li>Um simulado por semana</li><li>Dia 34 livre para pôr o atraso em dia</li><li>Folha para marcar os acertos</li></ul></div>
     </article>
   </div>
@@ -243,7 +262,7 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
 <!-- 23/12/2026 (pedido do dono): o simulador em destaque, com as telas reais (img/tela-*.webp). Abre no navegador: não dar a entender aplicativo de loja. -->
 <section class="simu" id="simulador"><div class="w">
   <div class="dois">
-    <div><div class="gr"><b>Para treinar no celular</b></div>
+    <div><div class="gr"><b>Bônus 05</b>Para treinar no celular</div>
       <h2>Você ainda leva um <span class="mt" style="--c:#fff">simulador no celular</span>.</h2>
       <p class="oq">As <b>592 questões</b> na tela, para treinar em qualquer lugar e chegar mais preparado ao concurso.</p></div>
     <div class="cels"><img src="img/tela-treino.webp" width="585" height="1266" loading="lazy" alt="Tela real do simulador: questão respondida, com o comentário e a fonte"><img src="img/tela-fim.webp" width="585" height="1266" loading="lazy" alt="Tela real do simulador: resultado do simulado, 25 de 30, com os acertos por assunto"></div>
@@ -255,43 +274,59 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
      Preço de cada avulso na Hotmart: 9350746 77,00 + 9251236 47,00 + 9251281 29,00 + 9251308 27,00 + 9251336 17,00. O Plano não é vendido sozinho: sem preço.
      Mudou um preço lá = refazer a lista, a soma e o balão aqui no mesmo dia. -->
 <section class="oferta" id="comprar"><div class="w">
-  <h2>As seis partes, em um pagamento&nbsp;só.</h2>
+  <h2>Um livro principal e 5&nbsp;bônus, em um pagamento&nbsp;só.</h2>
   <div class="caixa">
-    <div class="kit"><img src="img/3d-kit.webp" width="2100" height="720" loading="lazy" alt="As seis partes: Super Manual de Estudos, Dicionário, Questões, Contas, Simulador e Plano de 60 Dias"></div>
-    <div class="conta"><div>
-      <ul>
-        <li><span>Super Manual de Estudos<small>703 páginas</small></span><s>R$ 77,00</s></li>
-        <li><span>592 Questões Comentadas<small>459 páginas</small></span><s>R$ 47,00</s></li>
-        <li><span>Contas do Plantão<small>226 contas</small></span><s>R$ 29,00</s></li>
-        <li><span>Simulador no Celular<small>592 questões</small></span><s>R$ 27,00</s></li>
-        <li><span>Dicionário de Termos<small>410 termos</small></span><s>R$ 17,00</s></li>
-        <li><span>Plano de Estudo<small>60 dias</small></span><span>Vai junto</span></li>
+    <div class="lado">
+      <h3>Você recebe</h3>
+      <img src="img/3d-kit.webp" width="2100" height="720" loading="lazy" alt="O Super Manual de Estudos e os cinco bônus: Questões, Contas, Dicionário, Plano de 60 Dias e Simulador">
+      <ul class="rec">
+        <li class="pri"><img src="img/3d-manual.webp" width="750" height="900" loading="lazy" alt=""><div><span>Livro principal</span><b>Super Manual de Estudos</b><p>703 páginas de SUS, leis, técnicas e clínica.</p></div></li>
+        <li><img src="img/3d-banco.webp" width="750" height="900" loading="lazy" alt=""><div><span>Bônus 01</span><b>592 Questões Comentadas</b><p>Cada resposta explicada, com a fonte.</p></div></li>
+        <li><img src="img/3d-contas.webp" width="750" height="900" loading="lazy" alt=""><div><span>Bônus 02</span><b>Contas do Plantão</b><p>226 contas resolvidas passo a passo.</p></div></li>
+        <li><img src="img/3d-dicionario.webp" width="750" height="900" loading="lazy" alt=""><div><span>Bônus 03</span><b>Dicionário de Termos</b><p>410 termos em palavras simples.</p></div></li>
+        <li><img src="img/3d-plano.webp" width="750" height="900" loading="lazy" alt=""><div><span>Bônus 04</span><b>Plano de 60 Dias</b><p>O que ler, treinar e revisar a cada dia.</p></div></li>
+        <li><img src="img/3d-simulador.webp" width="750" height="900" loading="lazy" alt=""><div><span>Bônus 05</span><b>Simulador no Celular</b><p>As 592 questões na tela, com cronômetro.</p></div></li>
+      </ul>
+    </div>
+    <div class="conta">
+      <h3>Tudo em um só pacote</h3>
+      <ul class="tem"><li>1 livro principal e 4 bônus em PDF</li><li>Simulador que abre no navegador</li><li>Acesso na hora, pelo e-mail</li><li>Garantia de 7 dias</li></ul>
+      <ul class="soma">
+        <li><span>Super Manual de Estudos</span><s>R$ 77,00</s></li>
+        <li><span>592 Questões Comentadas</span><s>R$ 47,00</s></li>
+        <li><span>Contas do Plantão</span><s>R$ 29,00</s></li>
+        <li><span>Simulador no Celular</span><s>R$ 27,00</s></li>
+        <li><span>Dicionário de Termos</span><s>R$ 17,00</s></li>
+        <li><span>Plano de 60 Dias</span><span>Vai junto</span></li>
         <li class="tot"><span>Vendidos separadamente</span><s>R$ 197,00</s></li>
       </ul>
-      </div><div>
       <p class="por">Você leva tudo por</p>
       <div class="preco"><small>R$</small>53<i>,00</i><b class="balao">73%<em>de desconto</em></b></div>
-      <p class="pq">As seis partes juntas, em pagamento único.</p>
+      <p class="pq">Pagamento único. Sem mensalidade.</p>
+      <p class="garmini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6zM9 12l2 2 4-4"/></svg>Não gostou? Em até 7 dias você pede o dinheiro de volta.</p>
       <a class="btn" href="https://pay.hotmart.com/C108949413W">Quero o Super Manual</a>
       <ul class="selos">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro pela Hotmart</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pix ou cartão</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Chega no seu e-mail</li>
       </ul>
-    </div></div>
+    </div>
+      <div class="dv"><h4>Antes de clicar</h4><dl>
+        <div><dt>Serve para o meu concurso?</dt><dd>Serve para a parte de enfermagem e de SUS, técnico ou enfermeiro. Não traz português, informática, raciocínio lógico nem teorias de enfermagem. Confira o que o seu edital cobra.</dd></div>
+        <div><dt>E se eu não gostar?</dt><dd>Você tem 7 dias para pedir o dinheiro de volta, direto na Hotmart.</dd></div>
+        <div><dt>Como eu recebo?</dt><dd>O acesso chega no seu e-mail assim que o pagamento é aprovado: cinco livros em PDF e o simulador.</dd></div>
+        <div><dt>É seguro pagar?</dt><dd>O pagamento é feito na Hotmart. Os dados do seu cartão ficam com a Hotmart, não com a gente.</dd></div>
+      </dl><a href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Super%20Manual%20de%20Enfermagem." target="_blank" rel="noopener">Dúvida? Chame no WhatsApp</a></div>
   </div>
   <div class="gar"><b>7<small>DIAS</small></b><div><h3>Garantia de 7 dias</h3><p>Não gostou? Peça o reembolso pela Hotmart em até 7 dias e receba <strong>100% do valor de volta</strong>.</p></div></div>
 </div></section>
 
 <section class="duv"><div class="w">
-  <h2>Antes de comprar</h2>
+  <h2>Outras dúvidas</h2>
   <div class="lista">
-    <details><summary>Como eu recebo?</summary><p>Pelo e-mail, assim que o pagamento é aprovado. Cinco livros em PDF e o simulador, que abre no navegador do celular.</p></details>
-    <details><summary>Serve para o meu concurso?</summary><p>Serve para a parte de enfermagem e de SUS, técnico ou enfermeiro. Não traz português, informática, raciocínio lógico nem teorias de enfermagem. Confira o que o seu edital cobra.</p></details>
     <details><summary>O Super Manual traz a lei inteira?</summary><p>Não. Traz os pontos das leis e normas que a prova cobra, cada um com o artigo indicado. O texto completo é gratuito no site oficial.</p></details>
     <details><summary>Ensina a cuidar do paciente?</summary><p>É estudo para a prova. Traz as técnicas e a clínica como estão nos guias oficiais, com a fonte. No trabalho, vale o protocolo do serviço e a orientação do enfermeiro.</p></details>
     <details><summary>De onde vêm as respostas?</summary><p>Das leis e dos guias do Planalto, do Ministério da Saúde, da Anvisa, do Cofen, do Coren-SP, do DeCS/BVS e, na instrumentação cirúrgica, da USP e da UFSC. Lidos em dezembro de 2026.</p></details>
-    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso pela própria Hotmart.</p></details>
   </div>
   <p class="fala">Ficou com dúvida? <a href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Super%20Manual%20de%20Enfermagem." target="_blank" rel="noopener">Pergunte à editora no WhatsApp</a> antes de comprar.</p>
   <div class="fim"><a class="btn" href="https://pay.hotmart.com/C108949413W">Quero o Super Manual</a></div>
