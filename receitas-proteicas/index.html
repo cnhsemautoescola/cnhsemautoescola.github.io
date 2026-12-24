@@ -617,11 +617,11 @@ main{padding-top:32px}
 <div class="fixa" id="fixa"><span class="p"><small>Kit completo</small>R$ 27,00</span><a class="btn" href="https://pay.hotmart.com/W108910520I?checkoutMode=10" tabindex="-1">Quero as receitas</a></div>
 <a class="zap" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20livro%20100%20Receitas%20Proteicas." target="_blank" rel="noopener"><i><svg aria-hidden="true"><use href="#zap"/></svg></i><span>Suporte pelo WhatsApp<small>(67) 98101-6297 · Edições Liberna</small></span></a>
 
-<!-- Pop-up de saída (12/12/2026, pedido do dono): uma vez por visita, só quando a pessoa vai sair; o cupom vai só no botão do pop-up. Sem relógio. -->
+<!-- Pop-up de desconto: uma vez por visita, aos 20 s de página aberta (dono, 24/12/2026) ou antes, se a pessoa for sair; o cupom vai só no botão do pop-up. -->
 <dialog class="saida" id="saida" tabindex="-1" aria-labelledby="saida-t">
   <button class="sx" aria-label="Fechar" data-fecha>&times;</button>
   <img src="img/n-manual-p.webp" width="480" height="576" alt="Capa do livro 100 Receitas Proteicas, com frango grelhado e salada" loading="lazy">
-  <p class="eye">Antes de você sair</p>
+  <p class="eye">Antes de você decidir</p>
   <h2 id="saida-t">Leve o kit completo com <em>desconto</em></h2>
   <p class="saida-preco"><s>R$ 27,00</s> <b>R$ 19,97</b></p>
   <p class="saida-txt">100 receitas com a proteína calculada, 6 e-books de bônus e 4 ferramentas. Garantia de 15 dias.</p>
@@ -640,8 +640,8 @@ $$('#vitrine .rec').forEach(li => { const r = DADOS.receitas.find(x => x.n === +
 console.assert(DADOS.receitas.length === 100 && DADOS.semanas.length * 7 === 28, 'promessas da página (100 receitas, 28 dias)');
 
 
-// Pop-up de saída: uma vez por visita e SÓ quando a pessoa vai fechar a página (dono, 23/12/2026): mouse saindo por cima, em direção
-// ao X (computador), ou botão voltar (celular). O desconto vale só no botão do pop-up; os outros botões cobram sempre R$ 27,00.
+// Pop-up de desconto: uma vez por visita, aos 20 s com a página à vista (dono, 24/12/2026) ou antes, se a pessoa for fechar: mouse saindo por cima,
+// em direção ao X (computador), ou botão voltar (celular). O desconto vale só no botão do pop-up; os outros botões cobram sempre R$ 27,00.
 // Fechar o navegador do celular ou o X do Instagram não dá para perceber antes.
 const saida = $('#saida'), PAGAR = 'a[href*="pay.hotmart.com"]';
 const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage[k]; } catch (e) {} };
@@ -658,7 +658,11 @@ online(); setInterval(online, 3e4); document.addEventListener('visibilitychange'
 conta('pagina');
 $$(PAGAR).forEach(a => { a.href += '&src=' + origem; a.addEventListener('click', () => conta('compra')); });
 let ofertou = memo('saida');
-const abreSaida = () => { if (ofertou) return; ofertou = memo('saida', 1) || 1; saida.showModal(); saida.focus(); };
+const abreSaida = () => { if (ofertou) return; ofertou = memo('saida', 1) || 1; saida.showModal(); saida.focus(); soma('saida-viu'); };
+saida.querySelector(PAGAR).addEventListener('click', () => soma('saida-compra'));
+// Tempo na página: soma 1 em cada marca de segundos com a aba à vista; tempo-0 = todas as visitas desde 24/12/2026.
+let seg = 0; soma('tempo-0');
+setInterval(() => { if (document.hidden) return; seg++; if ([10, 20, 40, 60, 120].includes(seg)) soma('tempo-' + seg); if (seg === 20) abreSaida(); }, 1000);
 saida.onclick = e => { if (e.target === saida || 'fecha' in e.target.dataset) saida.close(); };
 // O "voltar" só pode ser percebido depois de um toque na página. Quem veio de anúncio fica de fora:
 // a Meta proíbe página de anúncio que atrapalha o botão voltar.
