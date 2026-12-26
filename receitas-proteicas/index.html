@@ -81,19 +81,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .abre .lead{margin:18px 0 0}
 .ben{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px;font:600 15px/1.4 var(--sans)}
 .ben li{display:flex;align-items:flex-start;gap:11px}.ben .i{width:20px;height:20px;color:var(--e);stroke-width:2.1;margin-top:1px}
-.palco{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:1/.98}
+.palco{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:1/1.03}
 .palco::before{content:"";position:absolute;left:8%;right:4%;top:6%;bottom:8%;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 0,#FFE2A0 58%,#FFE2A0 100%);box-shadow:inset 0 0 0 1px rgba(255,184,28,.35)}
 .palco>*{position:absolute;margin:0}
-.palco .liv{width:54%;left:25%;top:5%;z-index:3}
-.palco .bon{width:46%;left:-3%;bottom:1%;z-index:4}
-.disp{background:#1E1015;border-radius:9% / 6.6%;padding:2.6%;box-shadow:0 26px 44px -22px rgba(58,13,34,.6),inset 0 0 0 1px rgba(255,255,255,.14)}
-.disp img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:7% / 5%;background:#fff}
-.palco .tab{width:39%;aspect-ratio:3/4;left:0;top:9%;z-index:1;transform:rotate(-7deg)}
-.palco .fon{width:25%;aspect-ratio:9/18.4;right:1%;bottom:4%;z-index:5;transform:rotate(5deg);border-radius:16% / 8%;padding:3.4%}.palco .fon img{border-radius:12% / 6%}
-.palco .med{width:25%;right:3%;top:3%;z-index:2}
-.med img{border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--o),0 18px 30px -14px rgba(58,13,34,.5)}
-.med figcaption{position:absolute;left:50%;bottom:-13%;transform:translateX(-50%);white-space:nowrap;background:var(--f);color:#fff;font:600 11.5px/1 var(--sans);padding:7px 11px;border-radius:999px}
-.med figcaption b{color:#FFD36B}
+.palco .liv{width:55%;left:24%;top:0;z-index:3}
+.palco .seis{width:106%;max-width:none;left:-3%;bottom:0;z-index:6}
+.palco .mais{left:50%;bottom:24.5%;transform:translateX(-50%);z-index:7;white-space:nowrap;background:var(--f);color:#fff;font:700 15px/1 var(--sans);padding:9px 15px;border-radius:8px}
+.disp{background:#1B0E13;overflow:hidden;box-shadow:0 26px 44px -22px rgba(58,13,34,.6),0 0 0 1px rgba(255,255,255,.28)}
+.disp img{width:100%;height:100%;object-fit:cover;object-position:top}
+.palco .tab{width:41%;aspect-ratio:3/4;left:0;top:7%;z-index:1;transform:rotate(-6deg);border-radius:18px;padding:9px}.palco .tab img{border-radius:10px}
+.palco .fon{width:25.5%;right:0;top:9%;z-index:4;transform:rotate(5deg);border-radius:22px;padding:6px}.palco .fon img{border-radius:17px;height:auto}
 
 .fio{border-top:1px solid var(--li);border-bottom:1px solid var(--li);background:rgba(255,255,255,.6)}
 .fio ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin:0;padding:16px 0;list-style:none;font:600 13.5px var(--sans);color:var(--f)}
@@ -296,7 +293,6 @@ h1 em,h2 em,.abre h1 em{font-style:normal;font-weight:800}
 .abre .eye,.abre h1 em{color:#6E0F30}.abre h1 .m{display:inline-block;background:#6E0F30;color:#fff;padding:.08em .24em .14em;margin:0 0 .14em;border-radius:.16em;font-size:1.12em;font-weight:800;white-space:nowrap}
 .abre .lead{color:#3F1826;font-weight:500}.abre .lead b{color:#2B0F1B;font-weight:800}.abre .ben .i{color:#6E0F30}.abre .ben{color:#2B0F1B;font-size:16px}
 .palco::before{left:6%;right:0;top:3%;bottom:5%;background:#FF8A1F;box-shadow:none}
-.med img{box-shadow:0 0 0 5px #fff}.med figcaption{font-size:13px;border-radius:6px}
 .topo:not(.solido){background:var(--gema)}.topo.solido{background:rgba(255,255,255,.97)}.marca small{letter-spacing:.02em;text-transform:none;font-size:12px}
 .fio{background:#3A0D22;border:0}.fio ul{color:#fff}.fio .i{color:var(--gema)}
 /* dúvidas de quem compra: lista grande, sem bolinha */
@@ -423,11 +419,11 @@ main{padding-top:32px}
     <p class="lead"><b>Se você usa caneta emagrecedora</b> e não sabe o que preparar em cada refeição, nem o tamanho da porção, aqui você encontra <b>100 receitas em porções pequenas</b>, do café da manhã à sobremesa. Todas com ingredientes de mercado e a proteína já calculada.</p>
   </div>
   <div class="palco">
-    <div class="tab disp"><img src="img/n-pg-cardapio-p.webp" width="480" height="681" alt="Página do cardápio de 28 dias aberta em um tablet"></div>
+    <div class="tab disp"><img src="img/n-tablet.webp" width="520" height="693" alt="Fotos de receitas do livro em um tablet, com a proteína de cada prato"></div>
     <img class="liv" src="img/n-manual.webp" srcset="img/n-manual-p.webp 480w, img/n-manual.webp 750w" sizes="(max-width:900px) 46vw, 300px" width="750" height="900" fetchpriority="high" alt="Capa do livro 100 Receitas Proteicas, com frango grelhado e salada">
-    <img class="bon" src="img/n-bonus-p.webp" width="620" height="362" alt="Dois dos seis e-books de bônus: 30 Marmitas Proteicas e Comendo Fora">
-    <div class="fon disp"><img src="img/n-pg-receita-p.webp" width="480" height="981" alt="Receita de crepioca de frango aberta em um celular"></div>
-    <figure class="med"><img src="img/prato.webp" width="360" height="360" alt="Frango grelhado com batata-doce e brócolis"><figcaption><b>27 g</b> de proteína</figcaption></figure>
+    <div class="fon disp"><img src="img/n-app-diario.webp?v=2" width="585" height="1200" alt="Diário de proteína aberto em um celular"></div>
+    <span class="mais">+ 6 bônus inclusos</span>
+    <img class="seis" src="img/n-seis.webp" srcset="img/n-seis-p.webp 800w, img/n-seis.webp 1300w" sizes="(max-width:900px) 420px, 600px" width="1300" height="290" alt="Os seis e-books de bônus: 30 Marmitas Proteicas, 28 Dias, Comendo Fora, Exercícios para Fazer em Casa, Listas de Compras e Manual do App">
   </div>
   <ul class="ben a-ben">
     <li><svg class="i"><use href="#ok"/></svg>Quantidade de proteína calculada por porção.</li>
