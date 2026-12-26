@@ -678,7 +678,7 @@ main{padding-top:32px}
 <div class="fixa" id="fixa"><span class="p"><small>Kit completo</small>R$ 27,00</span><a class="btn" href="https://pay.hotmart.com/W108910520I?checkoutMode=10" tabindex="-1">Quero as receitas</a></div>
 <a class="zap" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20livro%20100%20Receitas%20Proteicas." target="_blank" rel="noopener"><i><svg aria-hidden="true"><use href="#zap"/></svg></i><span>Suporte pelo WhatsApp<small>(67) 98101-6297 · Edições Liberna</small></span></a>
 
-<!-- Pop-up de desconto: uma vez por visita, aos 10 s de página aberta (dono, 24/12/2026 à noite; antes 12 e 20 s) ou antes, se a pessoa for sair; o cupom vai só no botão do pop-up. -->
+<!-- Pop-up de desconto: uma vez por visita, aos 20 s de página aberta (dono, 26/12/2026; antes 10 s) ou antes, se a pessoa for sair; o cupom vai só no botão do pop-up. -->
 <dialog class="saida" id="saida" tabindex="-1" aria-labelledby="saida-t">
   <button class="sx" aria-label="Fechar" data-fecha>&times;</button>
   <img src="img/n-manual-p.webp" width="480" height="576" alt="Capa do livro 100 Receitas Proteicas, com frango grelhado e salada" loading="lazy">
@@ -701,7 +701,7 @@ $$('#vitrine .rec').forEach(li => { const r = DADOS.receitas.find(x => x.n === +
 console.assert(DADOS.receitas.length === 100 && DADOS.semanas.length * 7 === 28, 'promessas da página (100 receitas, 28 dias)');
 
 
-// Pop-up de desconto: uma vez por visita, aos 10 s com a página à vista (dono, 24/12/2026 à noite; antes 12 e 20 s) ou antes, se a pessoa for fechar: mouse saindo por cima,
+// Pop-up de desconto: uma vez por visita, aos 20 s com a página à vista (dono, 26/12/2026; antes 10 s) ou antes, se a pessoa for fechar: mouse saindo por cima,
 // em direção ao X (computador), ou botão voltar (celular). O desconto vale só no botão do pop-up; os outros botões cobram sempre R$ 27,00.
 // Fechar o navegador do celular ou o X do Instagram não dá para perceber antes.
 const saida = $('#saida'), PAGAR = 'a[href*="pay.hotmart.com"]';
@@ -723,7 +723,7 @@ const abreSaida = () => { if (ofertou) return; ofertou = memo('saida', 1) || 1; 
 saida.querySelector(PAGAR).addEventListener('click', () => soma('saida-compra'));
 // Tempo na página: soma 1 em cada marca de segundos com a aba à vista; tempo-0 = todas as visitas desde 24/12/2026.
 let seg = 0; soma('tempo-0');
-setInterval(() => { if (document.hidden) return; seg++; if ([10, 20, 40, 60, 120].includes(seg)) soma('tempo-' + seg); if (seg === 10) abreSaida(); }, 1000);
+setInterval(() => { if (document.hidden) return; seg++; if ([10, 20, 40, 60, 120].includes(seg)) soma('tempo-' + seg); if (seg === 20) abreSaida(); }, 1000);
 
 saida.onclick = e => { if (e.target === saida || 'fecha' in e.target.dataset) saida.close(); };
 // O "voltar" só pode ser percebido depois de um toque na página. Quem veio de anúncio fica de fora:
