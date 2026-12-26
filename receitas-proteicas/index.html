@@ -574,7 +574,7 @@ main{padding-top:32px}
       <p class="pg">Pagamento único. Sem mensalidades.</p>
       <p class="garmini"><svg class="i"><use href="#escudo"/></svg>Não gostou? Em até 15 dias você pede o dinheiro de volta.</p>
       <a class="btn" href="https://pay.hotmart.com/W108910520I?checkoutMode=10">Quero receber meu kit completo <svg class="i"><use href="#seta"/></svg></a>
-      <a class="btn verde" id="desconto" href="https://pay.hotmart.com/W108910520I?checkoutMode=10&amp;offDiscount=RECEITAS1997"><span>Quero comprar com desconto<small>De R$ 27,00 por R$ 19,97</small></span> <svg class="i"><use href="#seta"/></svg></a>
+      <a class="btn verde" id="desconto" href="https://pay.hotmart.com/W108910520I?checkoutMode=10&amp;offDiscount=RECEITAS1997"><span>Quero comprar com desconto<small>O desconto já entra no pagamento</small></span> <svg class="i"><use href="#seta"/></svg></a>
       <p class="micro">Compra segura pela Hotmart. Você recebe o kit no seu e-mail após a confirmação do pagamento ou, se preferir, pelo WhatsApp.</p>
       <ul class="paga" aria-label="Formas de pagamento"><li><svg class="i"><use href="#cartao"/></svg>Cartão de crédito</li><li><svg class="i"><use href="#raio"/></svg>Pix</li><li><svg class="i"><use href="#tabela"/></svg>Boleto</li></ul>
       <div class="dv"><h4>Antes de clicar</h4><dl>
@@ -663,7 +663,7 @@ $$('#vitrine .rec').forEach(li => { const r = DADOS.receitas.find(x => x.n === +
 console.assert(DADOS.receitas.length === 100 && DADOS.semanas.length * 7 === 28, 'promessas da página (100 receitas, 28 dias)');
 
 
-// Desconto: botão verde da oferta, sem pop-up (dono, 26/12/2026: abria antes de a pessoa ver a página e quem fechava não achava mais). Os outros botões cobram R$ 27,00.
+// Desconto: botão verde da oferta, sem pop-up (dono, 26/12/2026: abria antes de a pessoa ver a página e quem fechava não achava mais). Os outros botões cobram R$ 27,00. O valor de R$ 19,97 não aparece na página: a pessoa descobre no checkout (dono, 26/12/2026).
 const PAGAR = 'a[href*="pay.hotmart.com"]';
 const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage[k]; } catch (e) {} };
 // Contador anônimo por origem (modelo da enfermagem): só soma 1 em "origem-pagina" ou "origem-compra", sem dado da pessoa. ?o=ig = link da bio.
