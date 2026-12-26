@@ -22,7 +22,7 @@ if (new URLSearchParams(location.search).has("src") || (location.hash && !["#cat
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- 24/12/2026, pedido do dono ("mais cara de profissional"): livros em 3D, sem emoji, catálogo em grade com a cor de cada livro.
-     Imagens: editora/livros.py. A versão anterior, com a esteira, está em antigo-2026-12-24-antes-remodelacao/. -->
+     Imagens: editora/livros.py. Kits com os bônus (26/12): editora/kits.py; antes em antigo-2026-12-26-antes-kits/. -->
 <style>
 :root{--marinho:#0d1f4f;--fundo:#081538;--azul:#1a3fa0;--ouro:#ffc83d;--papel:#f6f3ec;--ink:#131c36;--mut:#525c78;--linha:#dfe2ea;--f:Fraunces,Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -61,12 +61,13 @@ section{padding:clamp(72px,9vw,120px) 0}
 .grade{display:grid;gap:20px}
 .liv{position:relative;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;color:#fff;background:var(--c);transition:transform .2s,box-shadow .2s}
 .liv:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px var(--c)}
-.liv .foto{display:grid;place-items:center;padding:34px 20px 8px;background:radial-gradient(60% 60% at 50% 55%,var(--l) 0,transparent 100%)}
-.liv .foto img{height:270px;width:auto;filter:drop-shadow(0 20px 20px rgba(0,0,0,.4))}
+.liv .foto{display:grid;place-items:end center;padding:36px 24px 10px;background:radial-gradient(60% 50% at 50% 50%,var(--l) 0,transparent 100%)}
+.liv .foto img{width:100%;max-height:250px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 20px 20px rgba(0,0,0,.4))}
 .liv .tx{padding:20px 28px 30px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
 .liv span{font-weight:600;font-size:14.5px;color:var(--d)}
 .liv h3{color:#fff;font-size:clamp(25px,2.3vw,30px);margin:6px 0 10px}
-.liv p{color:rgba(255,255,255,.86);font-size:16px;line-height:1.5;margin-bottom:22px}
+.liv p{color:rgba(255,255,255,.86);font-size:16px;line-height:1.5;margin-bottom:16px}
+.liv .tx b{color:#fff;font-weight:600;font-size:15px;border:1.5px solid var(--d);border-radius:8px;padding:5px 12px;margin-bottom:20px}
 .liv a{margin-top:auto;text-decoration:none;background:#fff;color:var(--ink);font-weight:600;font-size:15.5px;border-radius:10px;padding:12px 20px}
 .liv a::after{content:"";position:absolute;inset:0}
 
@@ -90,11 +91,8 @@ footer ul{list-style:none;display:grid;gap:4px}footer li a{text-decoration:none;
 .fimr{border-top:1px solid rgba(255,255,255,.14);margin-top:36px;padding-top:22px;font-size:14px}
 
 @media(max-width:760px){nav a:not(:last-child){display:none}.estante a:first-child,.estante a:last-child{display:none}.bts .bt{flex:1 1 auto}}
-@media(min-width:700px){.grade{grid-template-columns:1fr 1fr}.liv:last-child{grid-column:1/-1;flex-direction:row;align-items:center}.liv:last-child .foto{flex:1;padding:34px}.liv:last-child .tx{flex:1}}
+@media(min-width:760px){.grade{grid-template-columns:1fr 1fr}.liv .foto img{height:clamp(165px,20vw,250px)}.larga{grid-column:1/-1}.larga .foto{padding:44px 40px 12px}.larga .foto img{height:auto;max-height:330px}.larga .tx{padding:22px 40px 38px}.larga p{max-width:46em}}
 @media(min-width:1000px){
- .grade{grid-template-columns:repeat(6,1fr)}.liv{grid-column:span 2}.liv:nth-child(-n+2){grid-column:span 3;flex-direction:row;align-items:center}
- .liv:nth-child(-n+2) .foto{flex:0 0 46%;padding:44px 0 44px 24px}.liv:nth-child(-n+2) .foto img{height:310px}.liv:nth-child(-n+2) .tx{padding:36px 32px 36px 26px}
- .liv:last-child{grid-column:span 2;flex-direction:column;align-items:stretch}.liv:last-child .foto{flex:none;padding:34px 20px 8px}
  .sobre .w{grid-template-columns:.85fr 1.15fr}.sobre .cab{position:sticky;top:120px;align-self:start;margin:0}
  .compra .q{grid-template-columns:repeat(4,1fr)}.compra .q div{padding:32px 26px}
  .fale .w{grid-template-columns:1.2fr .8fr}.fale .bts{flex-direction:column}
@@ -119,8 +117,8 @@ footer ul{list-style:none;display:grid;gap:4px}footer li a{text-decoration:none;
     <div class="estante">
       <a href="/temperos/"><img src="/editora/temperos.webp" alt="Tempero Caseiro que Vende"></a>
       <a href="/enfermagem/banco/"><img src="/editora/manual.webp" alt="Super Manual de Estudos de Enfermagem"></a>
-      <a href="/cnh/"><img src="/editora/cnh.webp" alt="Manual da Primeira Habilitação"></a>
       <a href="/receitas-proteicas/"><img src="/editora/receitas.webp" alt="100 Receitas Proteicas"></a>
+      <a href="/cnh/"><img src="/editora/cnh.webp" alt="Manual da Primeira Habilitação"></a>
       <a href="/enfermagem/anotacao/"><img src="/editora/anotacao.webp" alt="Anotação de Enfermagem do Técnico"></a>
     </div>
   </div>
@@ -128,27 +126,27 @@ footer ul{list-style:none;display:grid;gap:4px}footer li a{text-decoration:none;
 </div>
 
 <section id="catalogo"><div class="w">
-  <div class="cab"><h2>Nossos livros</h2><p>Escolha um título para ver o que vem dentro.</p></div>
+  <div class="cab"><h2>Nossos livros</h2><p>Escolha um título para ver tudo o que vem na compra.</p></div>
   <div class="grade">
+    <article class="liv larga" style="--c:#8E1A3F;--l:#ff8a1f;--d:#ffdf9a">
+      <div class="foto"><img src="/editora/kit-receitas.webp" width="2028" height="600" alt="100 Receitas Proteicas e os 6 bônus" loading="lazy"></div>
+      <div class="tx"><span>Cozinha</span><h3>100 Receitas Proteicas para Quem Usa Mounjaro</h3><p>Porções pequenas, com a proteína de cada uma já calculada. Junto vêm marmitas, guia para comer fora, exercícios em casa, cardápio de 28 dias, listas de compras e o manual do app.</p><b>1 livro + 6 bônus</b><a href="/receitas-proteicas/">Conhecer o kit</a></div>
+    </article>
     <article class="liv" style="--c:#10285f;--l:#2f5fd0;--d:#ffd66b">
-      <div class="foto"><img src="/editora/cnh.webp" alt="" loading="lazy"></div>
-      <div class="tx"><span>Prova do DETRAN</span><h3>Manual da Primeira Habilitação</h3><p>As 6 matérias da prova teórica, 225 questões comentadas e 3 simulados.</p><a href="/cnh/">Conhecer o livro</a></div>
+      <div class="foto"><img src="/editora/kit-cnh.webp" width="1161" height="600" alt="Manual da Primeira Habilitação e os 3 bônus" loading="lazy"></div>
+      <div class="tx"><span>Prova do DETRAN</span><h3>Manual da Primeira Habilitação</h3><p>As 6 matérias da prova teórica, com 225 questões comentadas. Junto vêm o simulador, o resumão em áudio e o guia para escolher o instrutor.</p><b>1 manual + 3 bônus</b><a href="/cnh/">Conhecer o livro</a></div>
     </article>
     <article class="liv" style="--c:#5c1029;--l:#a8325a;--d:#ffd66b">
-      <div class="foto"><img src="/editora/manual.webp" alt="" loading="lazy"></div>
-      <div class="tx"><span>Concurso de enfermagem</span><h3>Super Manual de Estudos</h3><p>SUS, legislação, técnicas e clínica em 703 páginas, com 592 questões comentadas.</p><a href="/enfermagem/banco/">Conhecer o livro</a></div>
+      <div class="foto"><img src="/editora/kit-manual.webp" width="1790" height="600" alt="Super Manual de Estudos de Enfermagem e os 5 bônus" loading="lazy"></div>
+      <div class="tx"><span>Concurso de enfermagem</span><h3>Super Manual de Estudos</h3><p>SUS, legislação, técnicas e clínica em 703 páginas. Junto vêm 592 questões comentadas, contas, dicionário, plano de 60 dias e simulador.</p><b>1 manual + 5 bônus</b><a href="/enfermagem/banco/">Conhecer o livro</a></div>
     </article>
     <article class="liv" style="--c:#331a50;--l:#7a50ad;--d:#ffd66b">
-      <div class="foto"><img src="/editora/anotacao.webp" alt="" loading="lazy"></div>
-      <div class="tx"><span>Rotina do plantão</span><h3>Anotação de Enfermagem do Técnico</h3><p>81 anotações prontas para adaptar, em 66 situações do plantão.</p><a href="/enfermagem/anotacao/">Conhecer o livro</a></div>
+      <div class="foto"><img src="/editora/kit-anotacao.webp" width="970" height="600" alt="Anotação de Enfermagem do Técnico, Dicionário de Termos e Contas do Plantão" loading="lazy"></div>
+      <div class="tx"><span>Rotina do plantão</span><h3>Anotação de Enfermagem do Técnico</h3><p>81 anotações prontas para adaptar, em 66 situações do plantão. O dicionário e as contas vêm no plano completo.</p><b>1 livro + 2 bônus no plano completo</b><a href="/enfermagem/anotacao/">Conhecer o livro</a></div>
     </article>
     <article class="liv" style="--c:#7a2a10;--l:#d06a34;--d:#ffe0a3">
-      <div class="foto"><img src="/editora/temperos.webp" alt="" loading="lazy"></div>
-      <div class="tx"><span>Renda extra</span><h3>Tempero Caseiro que Vende</h3><p>100 receitas em gramas, com pote, rótulo, validade e a conta do preço.</p><a href="/temperos/">Conhecer o livro</a></div>
-    </article>
-    <article class="liv" style="--c:#8E1A3F;--l:#ff8a1f;--d:#ffdf9a">
-      <div class="foto"><img src="/editora/receitas.webp" alt="" loading="lazy"></div>
-      <div class="tx"><span>Cozinha</span><h3>100 Receitas Proteicas para Quem Usa Mounjaro</h3><p>Porções pequenas, com a proteína de cada uma já calculada.</p><a href="/receitas-proteicas/">Conhecer o livro</a></div>
+      <div class="foto"><img src="/editora/kit-temperos.webp" width="1275" height="600" alt="Tempero Caseiro que Vende e os 3 bônus" loading="lazy"></div>
+      <div class="tx"><span>Renda extra</span><h3>Tempero Caseiro que Vende</h3><p>100 receitas em gramas, com pote, rótulo, validade e a conta do preço. Junto vêm chás, saladas no pote e jeitos de temperar frango.</p><b>1 manual + 3 bônus</b><a href="/temperos/">Conhecer o livro</a></div>
     </article>
   </div>
 </div></section>
