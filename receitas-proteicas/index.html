@@ -574,7 +574,7 @@ main{padding-top:32px}
       <p class="pg">Pagamento único. Sem mensalidades.</p>
       <p class="garmini"><svg class="i"><use href="#escudo"/></svg>Não gostou? Em até 15 dias você pede o dinheiro de volta.</p>
       <a class="btn" href="https://pay.hotmart.com/W108910520I?checkoutMode=10">Quero receber meu kit completo <svg class="i"><use href="#seta"/></svg></a>
-      <a class="btn verde" id="desconto" href="https://pay.hotmart.com/W108910520I?checkoutMode=10&amp;offDiscount=RECEITAS27"><span>Comprar com desconto por R$ 27,00<small>O desconto já entra no pagamento</small></span> <svg class="i"><use href="#seta"/></svg></a>
+      <a class="btn verde" id="desconto" href="https://pay.hotmart.com/W108910520I?checkoutMode=10&amp;offDiscount=RECEITAS27"><span>Comprar com desconto<small>O desconto já entra no pagamento</small></span> <svg class="i"><use href="#seta"/></svg></a>
       <p class="micro">Compra segura pela Hotmart. Você recebe o kit no seu e-mail após a confirmação do pagamento ou, se preferir, pelo WhatsApp.</p>
       <ul class="paga" aria-label="Formas de pagamento"><li><svg class="i"><use href="#cartao"/></svg>Cartão de crédito</li><li><svg class="i"><use href="#raio"/></svg>Pix</li><li><svg class="i"><use href="#tabela"/></svg>Boleto</li></ul>
       <div class="dv"><h4>Antes de clicar</h4><dl>
@@ -621,7 +621,7 @@ main{padding-top:32px}
 <section class="sec final" id="final"><div class="wrap estreito" data-compra>
   <h2 class="rev">Mesmo com pouco apetite, você merece comer bem.</h2>
   <p class="lead rev">Tenha sempre à mão receitas práticas, saborosas e com a quantidade de proteína calculada para facilitar suas escolhas no dia a dia.</p>
-  <a class="btn ouro rev" href="https://pay.hotmart.com/W108910520I?checkoutMode=10&amp;offDiscount=RECEITAS27">Quero começar hoje com desconto por R$ 27,00 <svg class="i"><use href="#seta"/></svg></a>
+  <a class="btn ouro rev" href="https://pay.hotmart.com/W108910520I?checkoutMode=10&amp;offDiscount=RECEITAS27">Quero começar hoje com desconto <svg class="i"><use href="#seta"/></svg></a>
   <p class="micro">Acesso imediato • Pagamento único • 15 dias de garantia</p>
 </div></section>
 </main>
@@ -649,7 +649,7 @@ main{padding-top:32px}
   </div>
 </div></footer>
 
-<div class="fixa" id="fixa"><span class="p"><small>Kit com desconto</small>R$ 27,00</span><a class="btn" href="https://pay.hotmart.com/W108910520I?checkoutMode=10&amp;offDiscount=RECEITAS27" tabindex="-1">Quero as receitas</a></div>
+<div class="fixa" id="fixa"><span class="p"><small>Kit completo</small>Com desconto</span><a class="btn" href="https://pay.hotmart.com/W108910520I?checkoutMode=10&amp;offDiscount=RECEITAS27" tabindex="-1">Quero as receitas</a></div>
 <a class="zap" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20livro%20100%20Receitas%20Proteicas." target="_blank" rel="noopener"><i><svg aria-hidden="true"><use href="#zap"/></svg></i><span>Suporte pelo WhatsApp<small>(67) 98101-6297 · Edições Liberna</small></span></a>
 
 
@@ -663,7 +663,7 @@ $$('#vitrine .rec').forEach(li => { const r = DADOS.receitas.find(x => x.n === +
 console.assert(DADOS.receitas.length === 100 && DADOS.semanas.length * 7 === 28, 'promessas da página (100 receitas, 28 dias)');
 
 
-// Desconto: botão verde da oferta, sem pop-up (dono, 26/12/2026: abria antes de a pessoa ver a página e quem fechava não achava mais). Desde 26/12/2026 à noite: o botão vermelho cobra R$ 47,00; todos os outros (topo, receitas, verde, fim e barra do celular) levam o cupom RECEITAS27 (R$ 27,00). O R$ 19,97 acabou.
+// Desconto: botão verde da oferta, sem pop-up (dono, 26/12/2026: abria antes de a pessoa ver a página e quem fechava não achava mais). Desde 26/12/2026 à noite: o botão vermelho cobra R$ 47,00; todos os outros (topo, receitas, verde, fim e barra do celular) levam o cupom RECEITAS27 (R$ 27,00), sem mostrar o valor: a pessoa vê os R$ 27,00 no checkout (dono, 26/12/2026: aqui fora ainda pode achar caro). O R$ 19,97 acabou.
 const PAGAR = 'a[href*="pay.hotmart.com"]';
 const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage[k]; } catch (e) {} };
 // Contador anônimo por origem (modelo da enfermagem): só soma 1 em "origem-pagina" ou "origem-compra", sem dado da pessoa. ?o=ig = link da bio.
