@@ -372,6 +372,18 @@ main{padding-top:32px}
 .dep figcaption{display:flex;gap:14px;align-items:center;font-size:14.5px;line-height:1.45;color:var(--mu)}
 .dep .bola{font:700 20px var(--serif);width:46px;height:46px;border-radius:50%;background:#FFE2A0}.dep figcaption b{display:block;font-size:16.5px;color:var(--f)}
 @media(max-width:900px){.dep{grid-template-columns:1fr}}
+/* 26/12/2026: ganho rápido, comparação e para quem é (método em MARKETING_INTELLIGENCE/10_INTEGRACAO_ESTRATEGICA/finch_ladeira.md) */
+#compara{background:#FFEDC4}
+@media(min-width:901px){.vit.tres{grid-template-columns:repeat(3,1fr);max-width:960px;margin-left:auto;margin-right:auto}}
+.cmpt{width:100%;max-width:960px;margin:40px auto 0;border-collapse:separate;border-spacing:0;background:#fff;border-radius:16px;overflow:hidden;font-size:16.5px;line-height:1.4;text-align:left}
+.cmpt th,.cmpt td{padding:17px 20px;vertical-align:top}.cmpt tbody tr+tr>*{border-top:1px solid var(--li)}
+.cmpt thead th{font:800 17px/1.25 var(--sans);color:var(--mu)}.cmpt thead th:last-child{background:var(--f);color:#fff}
+.cmpt tbody th{width:24%;font-weight:700;color:var(--f)}.cmpt tbody td{width:38%;color:var(--mu)}
+.cmpt .sim{background:#FFF9EE;color:var(--f);font-weight:700}.cmpt tbody .sim{position:relative;padding-left:48px}.cmpt .sim .i{position:absolute;left:19px;width:19px;height:19px;margin-top:2px;color:#15803D;stroke-width:2.6}
+.pq{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:960px;margin:20px auto 0}
+.pq>div{background:#fff;border-radius:16px;padding:24px 26px}.pq h3{font-size:22px;margin:0 0 12px}.pq ul{margin:0;padding-left:20px;display:grid;gap:8px}.pq .nao{background:none;box-shadow:inset 0 0 0 2px rgba(58,13,34,.22)}
+@media(max-width:700px){.pq{grid-template-columns:1fr}.cmpt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cmpt,.cmpt tbody,.cmpt tbody th,.cmpt tbody td{display:block;width:auto}.cmpt tbody tr{display:grid;grid-template-columns:1fr 1fr}.cmpt tbody th{grid-column:1/-1}.cmpt{font-size:15.5px}
+ .cmpt tbody tr+tr>*{border-top:0}.cmpt tbody tr+tr{border-top:8px solid #FFEDC4}.cmpt tbody th{padding:16px 18px 6px;font-size:18px}.cmpt tbody td,.cmpt tbody .sim{padding:8px 12px 14px 18px}.cmpt tbody .sim{padding-left:14px}.cmpt .sim .i{left:auto;right:10px;top:7px;margin:0}.cmpt td::before{content:attr(data-c);display:block;font:600 13px/1.4 var(--sans);color:var(--mu)}}
 </style>
 </head>
 <body>
@@ -466,6 +478,18 @@ main{padding-top:32px}
   <div class="centro cta rev"><a class="btn" href="https://pay.hotmart.com/W108910520I?checkoutMode=10">Quero acessar todas as receitas <svg class="i"><use href="#seta"/></svg></a></div>
 </div></section>
 
+<section class="sec branco" id="comece"><div class="wrap">
+  <div class="centro"><p class="eye rev">Comece hoje</p><h2 class="rev">A primeira receita pode sair <em>em até 15 minutos.</em></h2>
+  <p class="lead rev">23 das 100 receitas ficam prontas em até 15 minutos, sem precisar de nada já cozido. O livro traz a lista delas separada. Três exemplos:</p></div>
+  <ul class="vit tres rev">
+    <li class="rec" data-n="3"><div class="ft"><img src="img/s03.webp" srcset="img/s03-p.webp 400w, img/s03.webp 640w" sizes="(max-width:900px) 76vw, 360px" width="640" height="480" loading="lazy" alt="Ovos mexidos cremosos no pão com ricota"><span class="selo"><b>8</b>minutos</span></div><div class="tx"><span class="cat">Café da manhã</span><h3>Ovos mexidos cremosos no pão com ricota</h3><p class="inf">23 g de proteína e 285 kcal por porção</p></div></li>
+    <li class="rec" data-n="59"><div class="ft"><img src="img/s59.webp" srcset="img/s59-p.webp 400w, img/s59.webp 640w" sizes="(max-width:900px) 76vw, 360px" width="640" height="480" loading="lazy" alt="Macarrão com atum, tomate e azeitona"><span class="selo"><b>15</b>minutos</span></div><div class="tx"><span class="cat">Almoço ou jantar</span><h3>Macarrão com atum, tomate e azeitona</h3><p class="inf">25 g de proteína e 340 kcal por porção</p></div></li>
+    <li class="rec" data-n="85"><div class="ft"><img src="img/s85.webp" srcset="img/s85-p.webp 400w, img/s85.webp 640w" sizes="(max-width:900px) 76vw, 360px" width="640" height="480" loading="lazy" alt="Bolo de caneca de cacau"><span class="selo"><b>7</b>minutos</span></div><div class="tx"><span class="cat">Sobremesa</span><h3>Bolo de caneca de cacau</h3><p class="inf">19 g de proteína e 265 kcal por porção</p></div></li>
+  </ul>
+  <p class="desliza" aria-hidden="true">Deslize para ver mais</p>
+  <p class="nota centro">Imagens ilustrativas. Tempo total de preparo. Proteína e calorias estimadas com as tabelas TACO e USDA.</p>
+</div></section>
+
 <section class="sec" id="bonus"><div class="wrap">
   <div class="centro"><p class="eye rev">Incluídos na compra</p><h2 class="rev">Você compra o livro das 100 receitas e leva <em>seis bônus.</em></h2>
   <p class="lead rev">São 7 materiais em PDF: um livro principal e seis bônus. Tudo em um pagamento só.</p></div>
@@ -508,6 +532,23 @@ main{padding-top:32px}
     <li><svg class="i"><use href="#cadeado"/></svg>Seus dados ficam só no seu aparelho</li>
     <li><svg class="i"><use href="#tabela"/></svg>Telas reais das ferramentas</li>
   </ul>
+</div></section>
+
+<section class="sec" id="compara"><div class="wrap">
+  <div class="centro"><p class="eye rev">Receita na internet tem de graça</p><h2 class="rev">Com o kit, <em>a conta da proteína já vem pronta.</em></h2></div>
+  <table class="cmpt rev">
+    <thead><tr><td></td><th scope="col">Procurando na internet</th><th scope="col">Com o kit</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Tamanho da porção</th><td data-c="Na internet">Quase sempre para a família inteira</td><td class="sim" data-c="Com o kit"><svg class="i" aria-hidden="true"><use href="#ok"/></svg>Porção pequena, para quem está com pouca fome</td></tr>
+      <tr><th scope="row">Proteína</th><td data-c="Na internet">Você pesa, procura e soma</td><td class="sim" data-c="Com o kit"><svg class="i" aria-hidden="true"><use href="#ok"/></svg>Já calculada em cada receita</td></tr>
+      <tr><th scope="row">O que comer amanhã</th><td data-c="Na internet">Você decide todo dia</td><td class="sim" data-c="Com o kit"><svg class="i" aria-hidden="true"><use href="#ok"/></svg>Cardápio pronto de 28 dias</td></tr>
+      <tr><th scope="row">Compras</th><td data-c="Na internet">Você anota ingrediente por ingrediente</td><td class="sim" data-c="Com o kit"><svg class="i" aria-hidden="true"><use href="#ok"/></svg>Lista pronta para cada semana do cardápio</td></tr>
+    </tbody>
+  </table>
+  <div class="pq rev">
+    <div><h3>É para você se</h3><ul><li>usa caneta emagrecedora e está comendo pouco;</li><li>quer saber quanta proteína tem no prato;</li><li>cozinha comida comum e não quer usar whey.</li></ul></div>
+    <div class="nao"><h3>Não é para você se</h3><ul><li>procura uma dieta para emagrecer;</li><li>quer orientação sobre a dose do remédio;</li><li>quer trocar a consulta com médico ou nutricionista por um livro.</li></ul></div>
+  </div>
 </div></section>
 
 <section class="sec branco" id="depoimentos"><div class="wrap">
