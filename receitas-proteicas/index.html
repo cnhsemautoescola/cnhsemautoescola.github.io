@@ -25,7 +25,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <!-- Versão 7: edição de 100 receitas (pagina/trocar100.py). Versão 6 (22/12/2026): reposicionamento para quem usa Mounjaro e identidade nova (verde floresta, dourado, creme).
      Anterior em pagina/site-2026-12-22-antes-mounjaro/. "Prato pequeno, proteína primeiro" ficou como nome do método.
-     O nome do medicamento é só descritivo: sem logotipo, sem embalagem, sem dose, sem promessa de peso. Sem depoimento, sem contador, sem selo inventado.
+     O nome do medicamento é só descritivo: sem logotipo, sem embalagem, sem dose, sem promessa de peso. Depoimento só com autorização e com o vínculo escrito, sem contador, sem selo inventado.
      Números das receitas = leitor/dados.js (TACO); a página confere os da vitrine no console. Compra = checkout Hotmart do produto 9225593.
      Sem Pixel, Analytics ou Tag Manager: a terceiros vão só as fontes do Google e o contador anônimo (abacus). -->
 <style>
@@ -365,6 +365,13 @@ main{padding-top:32px}
 .oferta .mais{margin:4px 0 0;text-align:center;font:500 14px/1.4 var(--sans);color:var(--f)}.oferta .mais b{display:block;font-size:16.5px;font-weight:800}
 .soma p b{color:#15803D;font-weight:700}
 @media(max-width:700px){.tb{font-size:11px}.tb span+span::before{margin:0 6px}.tb .so{display:none}.btn.mini{white-space:normal;text-align:center;line-height:1.12;font-size:13.5px;padding:5px 12px;max-width:124px}.topo-in{gap:10px}}
+/* depoimentos: texto literal do WhatsApp (26/12/2026); o vínculo com a editora fica sempre visível */
+.dep{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:40px 0 0;align-items:start}
+.dep figure{margin:0;background:var(--c);border:1px solid var(--li);border-radius:var(--r);padding:26px;box-shadow:var(--sombra2)}
+.dep blockquote{margin:0 0 20px;font-size:17px;line-height:1.6}
+.dep figcaption{display:flex;gap:14px;align-items:center;font-size:14.5px;line-height:1.45;color:var(--mu)}
+.dep .bola{font:700 20px var(--serif);width:46px;height:46px;border-radius:50%;background:#FFE2A0}.dep figcaption b{display:block;font-size:16.5px;color:var(--f)}
+@media(max-width:900px){.dep{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -501,6 +508,16 @@ main{padding-top:32px}
     <li><svg class="i"><use href="#cadeado"/></svg>Seus dados ficam só no seu aparelho</li>
     <li><svg class="i"><use href="#tabela"/></svg>Telas reais das ferramentas</li>
   </ul>
+</div></section>
+
+<section class="sec branco" id="depoimentos"><div class="wrap">
+  <div class="centro"><p class="eye rev">Mensagens do WhatsApp</p><h2 class="rev">Quem já está <em>cozinhando com o livro.</em></h2></div>
+  <div class="dep">
+    <figure class="rev"><blockquote>“Então, eu comprei sem muita expectativa, mas confesso que me surpreendi. Eu já estava enjoada de comer ovo e frango praticamente todos os dias kkkk. O que mais gostei foi que tem várias receitas diferentes e com ingredientes simples, que a gente já tem em casa. Já fiz algumas e até meu marido gostou. Agora ficou bem mais fácil variar minha alimentação. Estou muito satisfeita com a compra.”</blockquote>
+      <figcaption><span class="bola" aria-hidden="true">D</span><span><b>Daiana</b>Cliente e da família da editora<br>A preferida do marido: carne moída com abobrinha e arroz</span></figcaption></figure>
+    <figure class="rev"><blockquote>“Estou adorando! Confesso que fiquei com um pouco de receio de comprar pela internet, mas quando recebi o material fiquei surpresa com a qualidade. Tem muita receita boa e os bônus são maravilhosos. Com certeza recomendo!”</blockquote>
+      <figcaption><span class="bola" aria-hidden="true">I</span><span><b>Ivanilde</b>Cliente e da família da editora<br>Receita preferida: feijão com abóbora e carne moída</span></figcaption></figure>
+  </div>
 </div></section>
 
 <section class="sec escuro" id="comprar"><div class="wrap">
