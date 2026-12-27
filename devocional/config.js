@@ -2,7 +2,7 @@
    Tudo o que muda sem mexer no resto do site está aqui. Depois de alterar, troque o "?v=" deste arquivo no index.html. */
 window.CONFIG = {
   PRECO_PRODUTO: 49.90,        // preço em reais; aparece na oferta e na demonstração
-  LINK_CHECKOUT: "https://pay.hotmart.com/Y109211463A", // produto 9437223; link do checkout da Hotmart (ex.: "https://pay.hotmart.com/XXXXXXXX")
+  LINK_CHECKOUT: "https://pay.hotmart.com/Y109211463A?checkoutMode=10", // produto 9437223; link do checkout da Hotmart (ex.: "https://pay.hotmart.com/XXXXXXXX")
   MODO_DEMONSTRACAO: false,    // à venda desde 26/12/2026 (ordem do dono); true = os botões de compra abrem só um aviso; false = vão para o LINK_CHECKOUT
 
   LINK_AMOSTRA: "./assets/amostra.pdf",
