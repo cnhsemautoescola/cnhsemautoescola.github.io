@@ -375,5 +375,6 @@ zoom.onclick = () => zoom.close();
 const visto = {}, io = new IntersectionObserver(es => { es.forEach(x => visto[x.target.id || 'topo'] = x.isIntersecting); document.querySelector('#barra').classList.toggle('on', !visto.topo && !visto.planos); });
 io.observe(document.querySelector('.topo')); io.observe(document.querySelector('#planos'));
 </script>
+<script defer src="/editora/visitas.js" data-ns="liberna-anotacao"></script>
 </body>
 </html>
