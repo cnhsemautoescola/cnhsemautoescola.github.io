@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F3EEF8">
 <title>81 Anotações de Enfermagem Prontas para Cada Situação do Plantão | Enfermagem Full</title>
 <link rel="icon" type="image/png" href="../img/icone.png"><link rel="apple-touch-icon" href="../img/icone.png">
-<meta name="description" content="Para técnico e auxiliar de enfermagem: o que o Guia do Cofen manda anotar em 66 situações do plantão e 81 anotações prontas para adaptar. PDF de 74 páginas, a partir de R$ 10, com 15 dias de garantia.">
+<meta name="description" content="Para técnico e auxiliar de enfermagem: o que o Guia do Cofen manda anotar em 66 situações do plantão e 81 anotações prontas para adaptar. Vem com Dicionário de Termos e Contas do Plantão, em PDF, com 15 dias de garantia.">
 <meta property="og:title" content="81 anotações de enfermagem prontas para cada situação do plantão">
 <meta property="og:description" content="A lista do Guia do Cofen e 81 anotações prontas para 66 situações do plantão.">
 <meta property="og:image" content="https://edicoesliberna.com.br/enfermagem/anotacao/img/capa.jpg">
@@ -17,10 +17,10 @@
 <!-- Página de venda do "Anotação de Enfermagem do Técnico", 2ª versão (20/12/2026, pedido do dono: a 1ª estava simples demais).
      MOLDE: a ordem e o tipo de cada seção seguem a página visita-domiciliar-acs.lovable.app (anunciada desde 24/09/2026; capturas em
      produto/anotacao/modelo-pagina/). Texto, imagens e código são nossos: nada foi copiado dela. Versão anterior em antigo-2026-12-20-antes-modelo/.
-     Só o que é verdade: sem "mais escolhido", sem preço riscado, sem depoimento. Números (66, 81, 74, 410, 226) = os dos livros.
-     Imagens: produto/anotacao/imagens_pagina.py. Contador: "anot-pagina" (abrir), "anot-basico" e "anot-completo" (cliques). -->
+     Só o que é verdade: sem "mais escolhido" e sem depoimento. Números (66, 81, 410, 226) = os dos livros; 328 páginas = 74 + 106 + 148.
+     Imagens: produto/anotacao/imagens_pagina.py. Contador: "anot-pagina" (abrir), "anot-completo" (botão vermelho) e "anot-verde" (botão com desconto). -->
 <style>
-:root{--am:#F4B92F;--vi:#3B1F5B;--es:#2A1543;--li:#F3EEF8;--bo:#E2D8EE;--ink:#1E1528;--mu:#5E5468;--ok:#15803D;
+:root{--am:#F4B92F;--vi:#3B1F5B;--es:#2A1543;--li:#F3EEF8;--bo:#E2D8EE;--ink:#1E1528;--mu:#5E5468;--ok:#15803D;--vm:#C81B3C;
   --t:"Bricolage Grotesque",system-ui,sans-serif;--s:Figtree,system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}img{display:block;max-width:100%;height:auto}
 body{font:500 18px/1.5 var(--s);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -47,13 +47,6 @@ section{padding:clamp(52px,9vw,84px) 0}
 .topo .mock{width:min(100%,560px);margin:10px auto 0}
 .topo .ck{display:grid;gap:14px;text-align:left;max-width:460px;margin:6px auto 28px}
 
-/* 2. páginas */
-.pags{display:flex;gap:14px;margin:28px -20px 0;padding:0 20px 12px;overflow-x:auto;scroll-snap-type:x mandatory}
-.pags button{flex:0 0 min(78%,330px);border:0;padding:0;background:none;cursor:zoom-in;scroll-snap-align:center}
-.pags img{width:100%;border-radius:10px;border:1.5px solid var(--bo);box-shadow:0 18px 30px -22px rgba(42,21,67,.7)}
-.mini{text-align:center;font-size:15px;color:var(--mu);margin-top:10px}
-#zoom{border:0;padding:0;background:none;max-width:min(96vw,900px);max-height:96dvh;margin:auto;overflow:auto}#zoom::backdrop{background:rgba(30,21,40,.86)}#zoom img{width:100%;cursor:zoom-out}
-
 /* 3. para quem */
 .quad{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#fff;border-radius:26px;padding:14px;margin-top:28px;box-shadow:0 26px 44px -34px rgba(42,21,67,.7)}
 .quad article{background:#fff;border:1.5px solid var(--bo);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
@@ -67,28 +60,15 @@ section{padding:clamp(52px,9vw,84px) 0}
 .quad .liv{grid-column:1/-1;width:min(74%,360px);margin:4px auto -6px}
 
 /* 4. o que recebe */
-.recebe .leq{margin:18px auto 6px}
-.itens{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:n;margin:10px 0 30px}
-.itens li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--bo);border-radius:14px;padding:13px 11px;font-weight:700;font-size:clamp(15px,3.9vw,17px);line-height:1.2}
-.itens li::before{content:counter(n,decimal-leading-zero);width:40px;height:40px;border-radius:10px;background:var(--vi);color:#fff;display:grid;place-items:center;font:800 15px var(--t)}
 .sit{background:#fff;border:1.5px solid var(--bo);border-radius:14px;margin:-12px 0 30px;padding:0 16px}
 .sit summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:700;padding:15px 0}
 .sit summary::-webkit-details-marker{display:none}.sit summary::after{content:"+";font:500 28px/.6 var(--t);color:var(--vi)}.sit[open] summary::after{content:"\2013"}
 .sit p{font-size:16px;line-height:1.45;padding-bottom:12px}.sit b{color:var(--vi)}
 
-/* 5. bônus */
-.bonus h2 u,.planos h2 u{text-decoration:none;color:var(--vi)}
-.traco{width:70px;height:5px;border-radius:5px;background:var(--am);margin:16px auto 0}
-.bo{display:grid;grid-template-columns:38% 1fr;gap:16px;align-items:center;background:#fff;border:1.5px solid var(--bo);border-radius:22px;padding:18px 16px;margin-top:18px;box-shadow:0 22px 36px -32px rgba(42,21,67,.7)}
-.bo small{font:800 14px var(--t);letter-spacing:.1em;color:var(--ok)}
-.bo h3{font-size:clamp(21px,5.4vw,26px);margin:4px 0 8px}.bo p{font-size:16px;line-height:1.4;color:var(--mu)}
-.bo em{display:block;font-style:normal;font-weight:700;font-size:15px;line-height:1.2;color:var(--ok);background:#E4F3E9;border-radius:10px;padding:10px 12px;margin-top:12px}
-
-/* 6. planos */
+/* 6. oferta */
 .preco{font:800 clamp(64px,19vw,92px)/.95 var(--t);letter-spacing:-.05em;margin-top:16px;white-space:nowrap}
 .preco small{font-size:.3em;letter-spacing:-.02em;vertical-align:1.15em;margin-right:.15em}
 .unico{color:var(--mu);font-size:16px}
-.veja{display:block;text-decoration:none;text-align:left;background:var(--li);border:1.5px solid var(--bo);border-radius:14px;padding:14px 16px;margin-top:16px;font-weight:700}.veja small{display:block;font-weight:500;color:var(--mu);font-size:15px}
 .selos{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:28px;font-size:15px;font-weight:600}.selos li{display:flex;gap:8px;align-items:center}
 .selos svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -109,7 +89,7 @@ section{padding:clamp(52px,9vw,84px) 0}
 .fim{background:linear-gradient(170deg,#4A2A72,#2A1543);color:#fff;text-align:center}
 .fim h2{font-size:clamp(30px,7.6vw,46px)}.fim p{margin:14px auto 26px;max-width:30em;color:#E6DCF1}
 footer{background:#1C0E2E;color:#CFC3DC;padding:34px 0;font-size:14.5px;text-align:center}footer p{margin-top:12px}footer .marca{color:#fff}
-@media(min-width:760px){.itens{grid-template-columns:repeat(2,1fr)}.pags button{flex-basis:300px}.papel{height:190px}.papel div{font-size:14px}}
+@media(min-width:760px){.papel{height:190px}.papel div{font-size:14px}}
 /* 24/12/2026, pedido do dono: mesma estrutura das páginas da proteína, CNH e temperos (faixa no topo, computador em duas colunas,
    "Você recebe" ao lado do preço, garantia junto do botão, "Antes de clicar" logo abaixo). Anterior em antigo-2026-12-24-antes-remodelacao/ */
 .w{max-width:1120px}.w.e{max-width:760px}
@@ -134,7 +114,6 @@ h2{text-transform:none;font-size:clamp(30px,7.2vw,50px)}
 .quad{background:none;box-shadow:none;padding:0;border-radius:0}.quad article{box-shadow:0 22px 36px -32px rgba(42,21,67,.7)}
 .quad .liv{display:none}
 .voce{border:0;background:none;padding:10px 0 0}
-.bos{display:grid;gap:18px;margin-top:28px}.bo{margin:0}
 .of4{background:#fff;border-radius:28px;overflow:hidden;margin-top:22px;box-shadow:0 40px 70px -44px rgba(42,21,67,.9);border:1.5px solid var(--bo)}
 .of4 .lado{background:radial-gradient(90% 50% at 50% 12%,#7B53AC 0,rgba(123,83,172,0) 75%),linear-gradient(170deg,#4A2A72,#2A1543);color:#fff;padding:26px 20px 28px}
 .of4 .tag{display:inline-block;font:800 14px var(--t);background:var(--am);color:var(--es);border-radius:999px;padding:9px 16px}
@@ -144,15 +123,11 @@ h2{text-transform:none;font-size:clamp(30px,7.2vw,50px)}
 .rec li{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 14px 10px 10px}
 .rec span{font-size:13.5px;font-weight:700;color:var(--am)}.rec b{display:block;font:800 18px/1.15 var(--t);letter-spacing:-.02em}.rec p{font-size:14.5px;line-height:1.35;color:#DCD0E9;margin-top:2px}
 .of4 .cx{padding:28px 20px 30px}
-.of4 .ck,.so .ck{display:grid;gap:12px;margin:18px 0 0}.of4 .ck li,.so .ck li{font-size:17px}
-.preco{margin:20px 0 0;text-align:left}.of4 .unico,.so .unico{margin:6px 0 18px}
+.of4 .ck{display:grid;gap:12px;margin:18px 0 0}.of4 .ck li{font-size:17px}
+.preco{margin:20px 0 0;text-align:left}
 .dv{padding:26px 20px 28px;border-top:1.5px solid var(--bo);background:#FBF9FD}
 .dv h4{font:800 21px var(--t);letter-spacing:-.02em;margin-bottom:14px}.dv dl{display:grid;gap:16px}.dv dt{font-weight:700;font-size:16.5px;line-height:1.3}.dv dd{margin:3px 0 0;font-size:16px;line-height:1.45;color:var(--mu)}
 .dv a{display:inline-block;margin-top:18px;font-weight:700}
-.so{background:#fff;border:1.5px solid var(--bo);border-radius:28px;padding:26px 20px 28px;margin-top:30px;box-shadow:0 26px 44px -38px rgba(42,21,67,.7)}
-.so h3{font-size:clamp(23px,6vw,28px)}.so p.d{color:var(--mu);margin-top:6px;font-size:16.5px}
-.veja{text-align:center;background:none;border:0;padding:6px;margin-top:14px;color:var(--vi);text-decoration:underline;text-underline-offset:4px}
-.planos .preco{font-size:clamp(60px,17vw,84px)}
 .gar{background:linear-gradient(120deg,#FBE3A6,#F4B92F);border:0;color:var(--es);display:grid;gap:20px;justify-items:center;align-items:center}
 .gar p{color:#4A3714}.gar h2{margin:0 0 8px}.gar .selo{width:132px;height:132px;border-radius:50%;background:var(--es);color:#fff;display:grid;place-content:center;font:800 58px/.9 var(--t);letter-spacing:-.04em;box-shadow:0 0 0 6px #FBE3A6,0 0 0 8px var(--es)}.gar .selo small{all:unset;font:700 15px var(--s);text-align:center;letter-spacing:.02em}
 .fim h2{color:#fff}.fim .btn{max-width:460px;margin:0 auto}
@@ -164,20 +139,61 @@ h2{text-transform:none;font-size:clamp(30px,7.2vw,50px)}
  .topo .lead{text-align:left}.topo .ck{margin:26px 0 30px}.topo .mock{width:100%;margin:0;grid-column:2;grid-row:1}.topo .btn{display:inline-flex;padding:22px 40px}.topo .garmini{justify-content:flex-start}
  .fatos ul{grid-template-columns:repeat(4,1fr)}.fatos li{padding:24px 10px}
  .quad{grid-template-columns:repeat(4,1fr);gap:18px}.papel{height:236px}
- .recebe .duo{display:grid;grid-template-columns:.95fr 1.05fr;gap:0 48px;align-items:center}.recebe .btn{max-width:460px;margin:0 auto}
- .bos{grid-template-columns:1fr 1fr}
- .so{display:grid;grid-template-columns:1.2fr .8fr;gap:0 48px;align-items:center;padding:34px 42px}.so .preco{margin-top:0}
  .of4{display:grid;grid-template-columns:1.12fr .88fr}.of4 .lado{padding:38px 40px}.of4 .cx{padding:40px 42px;align-self:center}.dv{grid-column:1/-1;padding:34px 42px 36px}.dv dl{grid-template-columns:1fr 1fr;gap:20px 48px}
  .gar{grid-template-columns:auto 1fr;justify-items:start;text-align:left;gap:36px;padding:40px 48px}.gar h2{text-align:left}.barra{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 27/12/2026, pedidos do dono: sem "o que cada página mostra", sem planos; o que a pessoa recebe com imagens e a oferta única no molde da proteína.
+   Anterior em antigo-2026-12-27-antes-kit-unico/ */
+#comprar{scroll-margin-top:36px}
+.kt{display:grid;gap:22px;align-items:center;margin-top:34px}
+.ft{border-radius:28px;padding:16px 10px;background:radial-gradient(80% 70% at 50% 45%,#8A62BC 0,rgba(138,98,188,0) 75%),linear-gradient(160deg,#4A2A72,#2A1543)}
+.ft.az{background:radial-gradient(80% 70% at 50% 45%,#FFE9B0 0,rgba(255,233,176,0) 75%),linear-gradient(160deg,#F9CF66,#F4B92F)}
+.ft.vd{background:radial-gradient(80% 70% at 50% 45%,#fff 0,rgba(255,255,255,0) 75%),linear-gradient(160deg,#E7DBF5,#CDB8E6)}
+.ft img{width:min(100%,460px);margin:0 auto}
+.kt small{display:inline-block;font:800 15px var(--t);background:var(--am);color:var(--es);border-radius:999px;padding:8px 16px}
+.kt h3{font-size:clamp(28px,7vw,42px);margin:14px 0 10px;color:var(--vi)}.kt .tx>p{color:var(--mu)}.kt .ck{display:grid;gap:12px;margin-top:20px}
+.am{margin-top:20px;background:var(--li);border:1.5px solid var(--bo);border-radius:16px;padding:16px 18px;font-size:16.5px;line-height:1.42}
+.am span{display:block;font-size:14px;font-weight:600;color:var(--mu)}.am b{display:block;font:800 21px/1.2 var(--t);letter-spacing:-.02em;color:var(--vi);margin:3px 0 5px}
+.fotos{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 16px}
+.fotos li{background:#fff;border:1.5px solid var(--bo);border-radius:16px;overflow:hidden;padding-bottom:14px}.fotos img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.fotos b{display:block;font:800 clamp(17px,4.5vw,20px)/1.15 var(--t);letter-spacing:-.02em;padding:12px 12px 0;color:var(--vi)}.fotos p{font-size:15px;line-height:1.35;color:var(--mu);padding:4px 12px 0}
+.sit{margin:0 0 28px}
+.of4 .leq{display:none}.of4 .mais{font-weight:700;color:var(--am);margin-top:24px}.of4 .lado .ck{margin-top:12px}
+.soma{display:grid;gap:9px;padding:14px 16px;border:1.5px solid var(--bo);border-radius:14px;background:#FBF9FD;font-size:16px;color:var(--mu)}
+.soma p{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.soma s{font-weight:600;white-space:nowrap}
+.soma .tot{border-top:1.5px solid var(--bo);padding-top:10px;font-weight:700;color:var(--ink)}.soma .tot s{font-size:19px}
+.nutri{margin:18px 0 0;padding:20px 18px 16px;border-radius:16px;background:var(--es);color:#fff}
+.nutri h4{margin:0 0 16px;font:800 25px/1.12 var(--t);letter-spacing:-.02em;text-wrap:balance}.nutri h4 em{font-style:normal;color:var(--am)}
+.nutri dl{display:grid;gap:12px}.nutri dt{font:600 15px/1.3 var(--s);margin-bottom:5px}.nutri dd{margin:0;display:flex;align-items:center;gap:10px;font:800 19px/1 var(--s);white-space:nowrap}
+.nutri dd i{height:34px;border-radius:7px;background:#F0586A;width:calc(100% - 108px);transform-origin:left;animation:cresce 4s cubic-bezier(.3,.8,.3,1) infinite}
+.nutri .kit i{width:calc((100% - 108px)*.4);background:var(--am);animation:none}.nutri .kit dd{color:var(--am);font-size:24px}
+.nutri .vz{display:block;width:fit-content;margin:16px auto 12px;padding:11px 14px;border-radius:10px;background:var(--am);color:var(--es);font:800 clamp(17px,4.6vw,20px)/1.15 var(--s);text-align:center;animation:pulsa 1.1s ease-in-out infinite alternate}
+.nutri small{display:block;font:500 13px/1.4 var(--s);color:#DCD0E9;text-align:center}
+.por{margin-top:22px;font-size:19px;font-weight:700}
+.lp{display:flex;align-items:center;gap:18px}.lp .preco{margin:4px 0 0;font-size:clamp(56px,16.5vw,84px)}
+.balao{position:relative;flex:none;padding:9px 12px 10px;border-radius:14px;background:var(--vm);color:#fff;font:800 25px/1 var(--s);letter-spacing:-.02em;text-align:center;animation:balanca 1.5s ease-in-out infinite}
+.balao em{display:block;margin-top:3px;font:700 12px/1 var(--s);letter-spacing:0;white-space:nowrap}.balao::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right:10px solid var(--vm)}
+.pgv{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px;font-weight:700;font-size:17px;line-height:1.2}
+.pgv b{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--ok);color:#fff;font-size:20px;font-weight:800;animation:brilha 1.6s ease-out infinite}.pgv .i{stroke-width:3}
+.of4 .unico{margin:10px 0 14px}.of4 .unico.c{text-align:center;margin:16px 0 0}
+.btn.vm{background:var(--vm);box-shadow:0 20px 34px -18px rgba(140,16,38,.85)}.btn.vm:hover{background:#A9142F}
+.btn small{display:block;font:600 15px/1.2 var(--s);letter-spacing:0;margin-top:5px}.of4 .btn{padding:22px 12px;text-wrap:balance}.of4 .btn+.btn{margin-top:14px}
+.fim{padding:0;background:var(--es)}.fim .w{display:grid;max-width:none;padding:0}.fim .tx{padding:clamp(40px,7vw,76px) 24px}.fim img{width:100%;height:100%;min-height:240px;max-height:460px;object-fit:cover}
+@keyframes cresce{0%{transform:scaleX(.4)}35%,100%{transform:none}}@keyframes pulsa{to{transform:scale(1.05)}}@keyframes balanca{50%{transform:rotate(-4deg) scale(1.05)}}@keyframes brilha{0%{box-shadow:0 0 0 0 rgba(21,128,61,.5)}100%{box-shadow:0 0 0 14px rgba(21,128,61,0)}}
+@media(min-width:900px){
+ .kt{grid-template-columns:1fr 1fr;gap:0 56px;margin-top:44px}.kt.b .ft{order:2}.fotos{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+ .topo .w{grid-template-columns:1fr 1.02fr;gap:0 24px}.topo .mock{width:112%;max-width:none}
+ .of4 .lado{display:flex;flex-direction:column}.of4 .leq{display:block;width:100%;height:230px;object-fit:cover;object-position:top;margin:auto 0 -38px;padding-top:14px}
+ .cl>.w>.btn{max-width:460px;margin:0 auto}.of4 .cx{padding:34px 36px;align-self:start}.fim .w{grid-template-columns:1fr 1fr;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="escudo" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.9 8 7 10 4.1-2 7-5.4 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="escudo" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.9 8 7 10 4.1-2 7-5.4 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol><symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol></svg>
 <div class="tb"><span>Garantia de 15 dias</span><span>Pagamento pela Hotmart</span><span class="s">Chega no seu e-mail</span></div>
-<div class="nav"><div class="w"><div class="marca">Enfermagem Full</div><a href="#planos">Ver os planos</a></div></div>
+<div class="nav"><div class="w"><div class="marca">Enfermagem Full</div><a href="#comprar">Quero o kit</a></div></div>
 
 <header class="topo"><div class="w">
   <div>
@@ -186,32 +202,18 @@ h2{text-transform:none;font-size:clamp(30px,7.2vw,50px)}
     <p class="lead">Admissão, medicação, curativo, sinais vitais, alta e óbito: o que o Guia do Cofen manda anotar e um modelo para adaptar ao seu paciente.</p>
     <ul class="ck">
       <li>81 anotações prontas em 66 situações</li>
-      <li>A lista do Guia do Cofen em cada situação</li>
-      <li>PDF no seu e-mail, para abrir no celular</li>
+      <li>Dicionário com 410 termos e 226 contas do plantão</li>
+      <li>3 livros em PDF, para abrir no celular</li>
     </ul>
-    <a class="btn" href="#planos">Quero as 81 anotações</a>
+    <a class="btn" href="#comprar">Quero as 81 anotações</a>
     <p class="garmini"><svg class="i"><use href="#escudo"/></svg>Não gostou? Em até 15 dias você pede o dinheiro de volta.</p>
   </div>
-  <img class="mock" src="img/topo.webp" width="1200" height="1180" alt="Livro Anotação de Enfermagem do Técnico, com 81 anotações prontas, sobre páginas abertas do livro" fetchpriority="high">
+  <img class="mock" src="img/kit.webp" width="1640" height="1212" alt="Os três livros do kit, 81 Anotações Prontas, Dicionário de Termos e Contas do Plantão, com páginas abertas e o livro no celular" fetchpriority="high">
 </div></header>
 
-<section class="fatos" aria-label="O livro em números"><div class="w"><ul>
-  <li><b>66</b>situações do plantão</li><li><b>81</b>anotações prontas</li><li><b>74</b>páginas em PDF</li><li><b>15 dias</b>de garantia</li>
+<section class="fatos" aria-label="O kit em números"><div class="w"><ul>
+  <li><b>66</b>situações do plantão</li><li><b>81</b>anotações prontas</li><li><b>410</b>termos explicados</li><li><b>226</b>contas para treinar</li>
 </ul></div></section>
-
-<section><div class="w">
-  <h2>Veja o que cada página mostra</h2>
-  <div class="pags">
-    <button><img src="img/pag-acesso.jpg" width="900" height="1273" loading="lazy" alt="Página de acesso venoso, com a lista do Guia do Cofen e dois modelos de anotação"></button>
-    <button><img src="img/pag-medicamentos.jpg" width="900" height="1273" loading="lazy" alt="Página de administração de medicamentos, com a lista do Guia e os modelos"></button>
-    <button><img src="img/pag-sinais.jpg" width="900" height="1273" loading="lazy" alt="Página de sinais vitais, com modelo de rotina e modelo de valor alterado"></button>
-    <button><img src="img/pag-curativos.jpg" width="900" height="1273" loading="lazy" alt="Página de curativos, com a lista do Guia e o modelo de ferida operatória"></button>
-    <button><img src="img/pag-obito.jpg" width="900" height="1273" loading="lazy" alt="Página de óbito, com a lista do Guia e o modelo de óbito no setor"></button>
-    <button><img src="img/pag-regras.jpg" width="900" height="1273" loading="lazy" alt="Página As regras de toda anotação, com a tabela de palavras de valor"></button>
-    <button><img src="img/pag-evolucao.jpg" width="900" height="1273" loading="lazy" alt="Página Anotação não é evolução, com o quadro do Guia do Cofen"></button>
-  </div>
-  <p class="mini">Páginas reais do livro. Arraste para o lado e toque para ampliar.</p>
-</div></section>
 
 <section class="cl"><div class="w">
   <h2>Para quem é este livro</h2>
@@ -226,22 +228,47 @@ h2{text-transform:none;font-size:clamp(30px,7.2vw,50px)}
   </div>
 </div></section>
 
-<section class="recebe"><div class="w">
+<section class="recebe" id="recebe"><div class="w">
   <h2>Tudo o que você vai receber</h2>
-  <p class="lead">74 páginas em PDF, com uma situação do plantão em cada página.</p>
-  <div class="duo"><img class="leq" src="img/leque.webp" width="1300" height="900" loading="lazy" alt="Cinco páginas do livro abertas em leque">
-  <ol class="itens">
-    <li>81 anotações prontas</li>
-    <li>66 situações do plantão</li>
-    <li>A lista do Guia em cada situação</li>
-    <li>As regras de toda anotação</li>
-    <li>Anotação não é evolução</li>
-    <li>O ponto que mais se esquece</li>
-    <li>Palavra de valor: o que escrever no lugar</li>
-    <li>Sumário por situação</li>
-    <li>74 páginas em PDF</li>
-    <li>Abre no celular</li>
-  </ol></div>
+  <p class="lead">Três livros em PDF, com 328 páginas no total, para usar no plantão e no estudo.</p>
+  <article class="kt">
+    <div class="ft"><img src="img/topo.webp" width="1200" height="1180" loading="lazy" alt="Livro 81 Anotações Prontas sobre páginas do próprio livro"></div>
+    <div class="tx"><small>Livro principal</small><h3>81 Anotações de Enfermagem Prontas</h3>
+      <p>Abra na situação do seu paciente, veja o que o Guia do Cofen manda anotar e adapte o modelo.</p>
+      <ul class="ck">
+        <li>66 situações do plantão, da admissão ao óbito</li>
+        <li>A lista do Guia do Cofen em cada situação</li>
+        <li>O que escrever no lugar de “paciente bem”</li>
+        <li>O ponto que mais se esquece em cada anotação</li>
+      </ul></div>
+  </article>
+  <article class="kt b">
+    <div class="ft az"><img src="img/cena-dicionario.webp" width="1200" height="1180" loading="lazy" alt="Livro Dicionário de Termos de Enfermagem sobre páginas do próprio livro"></div>
+    <div class="tx"><small>Bônus 1</small><h3>Dicionário de Termos</h3>
+      <p>410 termos de enfermagem em palavras simples, separados por assunto, para você escrever o termo certo.</p>
+      <div class="am"><span>Exemplo do livro</span><b>Dispneia</b>Respiração com dificuldade ou com esforço. É o nome técnico da falta de ar.</div></div>
+  </article>
+  <article class="kt">
+    <div class="ft vd"><img src="img/cena-contas.webp" width="1200" height="1180" loading="lazy" alt="Livro Contas do Plantão sobre páginas do próprio livro"></div>
+    <div class="tx"><small>Bônus 2</small><h3>Contas do Plantão</h3>
+      <p>226 contas de medicação e gotejamento para treinar, com a fórmula e o passo a passo de cada uma.</p>
+      <div class="am"><span>Exemplo do livro</span><b>Gotas por minuto = V ÷ (T × 3)</b>V é o volume em mL e T é o tempo em horas inteiras.</div></div>
+  </article>
+</div></section>
+
+<section class="cl"><div class="w">
+  <h2>O plantão inteiro em um livro só</h2>
+  <p class="lead">Ache a situação pelo sumário e veja o que não pode faltar na anotação.</p>
+  <ul class="fotos">
+    <li><img src="img/foto-entrada.webp" width="720" height="480" loading="lazy" alt=""><b>Entrada e saída</b><p>Admissão, transferência, alta e óbito</p></li>
+    <li><img src="img/foto-medicacao.webp" width="720" height="480" loading="lazy" alt=""><b>Medicação e acesso</b><p>Veia, músculo, boca, recusa e vacina</p></li>
+    <li><img src="img/foto-sinais.webp" width="720" height="480" loading="lazy" alt=""><b>Controles</b><p>Sinais vitais, glicemia e controle hídrico</p></li>
+    <li><img src="img/foto-curativos.webp" width="720" height="480" loading="lazy" alt=""><b>Pele e curativos</b><p>Curativos, drenos, estomas e pontos</p></li>
+    <li><img src="img/foto-conforto.webp" width="720" height="480" loading="lazy" alt=""><b>Higiene e conforto</b><p>Banho, mudança de decúbito e deambulação</p></li>
+    <li><img src="img/foto-cirurgia.webp" width="720" height="480" loading="lazy" alt=""><b>Cirurgia</b><p>Do pré-operatório ao pós-operatório</p></li>
+    <li><img src="img/foto-bebe.webp" width="720" height="480" loading="lazy" alt=""><b>Mãe e bebê</b><p>Parto, fototerapia e teste do pezinho</p></li>
+    <li><img src="img/foto-exames.webp" width="720" height="480" loading="lazy" alt=""><b>Exames e testes</b><p>Coleta de material, testes rápidos e PPD</p></li>
+  </ul>
   <details class="sit"><summary>Ver as 66 situações</summary>
     <p><b>Entrada e saída:</b> Admissão · Alta · Transferência interna · Transferência externa · Encaminhamento para exames e centro cirúrgico · Óbito</p>
     <p><b>Medicação e acesso:</b> Medicamento pela veia, no músculo, pela boca e por via retal · Recusa do medicamento · Acesso venoso · Inalação · Vacina</p>
@@ -256,65 +283,54 @@ h2{text-transform:none;font-size:clamp(30px,7.2vw,50px)}
     <p><b>Exames e testes:</b> Coleta de material · Teste de gravidez · Testes rápidos de HIV, sífilis e hepatite · PPD · Exame de Montenegro · Coleta de linfa</p>
     <p><b>Central de material:</b> Expurgo · Preparo · Esterilização · Armazenagem e distribuição</p>
   </details>
-  <a class="btn" href="#planos">Quero o livro do técnico</a>
+  <a class="btn" href="#comprar">Quero o kit com os 3 livros</a>
 </div></section>
 
-<section class="cl bonus"><div class="w">
-  <h2>E você ainda recebe <u>2 bônus</u></h2>
-  <div class="traco"></div>
-  <div class="bos">
-  <article class="bo">
-    <img src="img/3d-dicionario.webp" width="750" height="900" loading="lazy" alt="Livro Dicionário de Termos de Enfermagem, 410 termos">
-    <div><small>BÔNUS 01</small><h3>Dicionário de Termos</h3><p>410 termos de enfermagem explicados em palavras simples e separados por assunto, para você escrever o termo certo.</p><em>Incluso no Plano Completo</em></div>
-  </article>
-  <article class="bo">
-    <img src="img/3d-contas.webp" width="750" height="900" loading="lazy" alt="Livro Contas do Plantão, 226 contas">
-    <div><small>BÔNUS 02</small><h3>Contas do Plantão</h3><p>226 contas de medicação e gotejamento, com a fórmula e o passo a passo de cada uma.</p><em>Incluso no Plano Completo</em></div>
-  </article>
-  </div>
-</div></section>
-
-<section class="planos" id="planos"><div class="w">
-  <h2>Escolha seu plano</h2>
-  <article class="so">
-    <div>
-      <h3>Plano básico</h3>
-      <p class="d">Só o livro das anotações.</p>
-      <ul class="ck">
-        <li>As 81 anotações prontas</li>
-        <li>66 situações, com a lista do Guia do Cofen</li>
-        <li>15 dias de garantia</li>
-      </ul>
-    </div>
-    <div>
-      <div class="preco"><small>R$</small>10,00</div>
-      <p class="unico">Pagamento único</p>
-      <a class="btn" data-plano="basico" href="https://pay.hotmart.com/M109084827E?checkoutMode=10">Quero o plano básico</a>
-      <a class="veja" href="#completo">Ver o plano completo, com 3 livros</a>
-    </div>
-  </article>
-  <article class="of4" id="completo">
+<!-- OFERTA (27/12/2026, dono: "tirar aquele negócio de plano", igual à da proteína). Kit = Hotmart 9346931, R$ 27,97. Botão vermelho = preço cheio, SEM cupom;
+     botão verde = cupom ANOTA1997 (28,60%, cobra R$ 19,97), sem escrever o valor na página.
+     R$ 56,00 = 10,00 + 17,00 + 29,00: os três à venda sozinhos na Hotmart (9346855, 9251336 e 9251281). Balão: 1 - 27,97/56 = 50%. Mudou ou saiu do ar um deles = refazer aqui.
+     Comparação: Sanar Note Técnico de Enfermagem, R$ 69,90 em sanarsaude.com (lido em 27/12/2026); barra = 27,97/69,90 = 40%. Há concorrente mais barato (PDF de R$ 10),
+     por isso a frase fala de UM livro impresso, com a fonte, e não de "toda a concorrência". Reler o preço de vez em quando. -->
+<section class="comprar" id="comprar"><div class="w">
+  <h2>Leve os 3 livros em um pagamento só</h2>
+  <article class="of4">
     <div class="lado">
-      <b class="tag">3 livros</b>
-      <h3>Plano completo: você recebe</h3>
+      <h3>Você recebe tudo isso</h3>
       <img class="trio" src="img/3d-trio.webp" width="1500" height="760" loading="lazy" alt="Os três livros: Anotação de Enfermagem do Técnico, Dicionário de Termos e Contas do Plantão">
       <ul class="rec">
-        <li><img src="img/3d-anotacao.webp" alt="" width="750" height="900" loading="lazy"><div><span>Livro principal</span><b>81 Anotações Prontas</b><p>66 situações do plantão, com a lista do Guia.</p></div></li>
+        <li><img src="img/3d-anotacao.webp" alt="" width="750" height="900" loading="lazy"><div><span>Livro principal</span><b>81 Anotações Prontas</b><p>66 situações do plantão, com a lista do Guia do Cofen.</p></div></li>
         <li><img src="img/3d-dicionario.webp" alt="" width="750" height="900" loading="lazy"><div><span>Bônus 1</span><b>Dicionário de Termos</b><p>410 termos em palavras simples.</p></div></li>
-        <li><img src="img/3d-contas.webp" alt="" width="750" height="900" loading="lazy"><div><span>Bônus 2</span><b>Contas do Plantão</b><p>226 contas com o passo a passo.</p></div></li>
+        <li><img src="img/3d-contas.webp" alt="" width="750" height="900" loading="lazy"><div><span>Bônus 2</span><b>Contas do Plantão</b><p>226 contas com a fórmula e o passo a passo.</p></div></li>
       </ul>
+      <p class="mais">E dentro do livro principal</p>
+      <ul class="ck">
+        <li>As regras de toda anotação</li>
+        <li>Anotação não é evolução: o que é seu e o que é do enfermeiro</li>
+        <li>Tabela do que escrever no lugar da palavra vaga</li>
+        <li>Sumário por situação, para achar rápido</li>
+      </ul>
+      <img class="leq" src="img/leque.webp" width="1300" height="900" loading="lazy" alt="">
     </div>
     <div class="cx">
-      <h3>Os três em um pagamento só</h3>
-      <ul class="ck">
-        <li>1 livro e 2 bônus em PDF</li>
-        <li>Chega no seu e-mail</li>
-        <li>Garantia de 15 dias</li>
-      </ul>
-      <div class="preco"><small>R$</small>27,90</div>
-      <p class="unico">Pagamento único, sem mensalidade</p>
+      <div class="soma">
+        <p><span>81 Anotações Prontas</span><s>R$ 10,00</s></p>
+        <p><span>Dicionário de Termos</span><s>R$ 17,00</s></p>
+        <p><span>Contas do Plantão</span><s>R$ 29,00</s></p>
+        <p class="tot"><span>Os três, vendidos separadamente</span><s>R$ 56,00</s></p>
+      </div>
+      <div class="nutri"><h4>Mais barato que <em>um livro só</em> da concorrência</h4>
+        <dl><div><dt>1 guia de bolso impresso para técnico</dt><dd><i aria-hidden="true"></i>R$ 69,90*</dd></div>
+          <div class="kit"><dt>O nosso kit, com 3 livros em PDF</dt><dd><i aria-hidden="true"></i>R$ 27,97</dd></div></dl>
+        <b class="vz">Menos da metade do preço</b>
+        <small>*Sanar Note Técnico de Enfermagem, na loja da editora, em 27/12/2026.</small></div>
+      <p class="por">Os 3 livros por apenas</p>
+      <div class="lp"><div class="preco"><small>R$</small>27,97</div><b class="balao">50%<em>de desconto</em></b></div>
+      <p class="pgv"><span>Pagamento único</span><b><svg class="i"><use href="#ok"/></svg>Acesso vitalício</b></p>
+      <p class="unico">Pague uma vez e o material é seu para sempre.</p>
       <p class="garmini"><svg class="i"><use href="#escudo"/></svg>Não gostou? Em até 15 dias você pede o dinheiro de volta.</p>
-      <a class="btn" data-plano="completo" href="https://pay.hotmart.com/L109084929F?checkoutMode=10">Quero o plano completo</a>
+      <a class="btn vm" data-k="completo" href="https://pay.hotmart.com/L109084929F?checkoutMode=10">Quero os 3 livros por R$&nbsp;27,97</a>
+      <a class="btn" id="desconto" data-k="verde" href="https://pay.hotmart.com/L109084929F?checkoutMode=10&amp;offDiscount=ANOTA1997"><span>Quero comprar com desconto<small>O desconto já entra no pagamento</small></span></a>
+      <p class="unico c">Compra segura pela Hotmart, no Pix, cartão ou boleto. Chega no seu e-mail.</p>
     </div>
     <div class="dv"><h4>Antes de clicar</h4><dl>
       <div><dt>Posso copiar o modelo no prontuário?</dt><dd>Você adapta. O modelo mostra a ordem e o que não pode faltar; os dados são os do seu paciente.</dd></div>
@@ -325,7 +341,7 @@ h2{text-transform:none;font-size:clamp(30px,7.2vw,50px)}
   </article>
   <ul class="selos">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro pela Hotmart</li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pix ou cartão</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pix, cartão ou boleto</li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Chega no seu e-mail</li>
   </ul>
 </div></section>
@@ -337,7 +353,8 @@ h2{text-transform:none;font-size:clamp(30px,7.2vw,50px)}
 <section class="duv"><div class="w e">
   <h2>Outras dúvidas</h2>
   <div class="lista">
-    <details><summary>Qual a diferença dos planos?</summary><p>O básico traz o livro das 81 anotações. O completo traz o mesmo livro e mais dois: o Dicionário de Termos e o Contas do Plantão.</p></details>
+    <details><summary>O que vem no kit?</summary><p>Três livros em PDF: as 81 Anotações Prontas (74 páginas), o Dicionário de Termos (106 páginas) e o Contas do Plantão (148 páginas).</p></details>
+    <details><summary>Por quanto tempo terei acesso?</summary><p>O acesso é vitalício e o pagamento é um só. Você baixa os 3 PDFs e eles ficam com você.</p></details>
     <details><summary>Tem modelo de evolução de enfermagem?</summary><p>Não. O Guia do Cofen diz que a evolução é privativa do enfermeiro. O técnico e o auxiliar fazem a anotação, e é dela que o livro trata.</p></details>
     <details><summary>De onde vêm as listas e os modelos?</summary><p>A lista de cada página é cópia do Guia de Recomendações do Cofen (Resolução 514/2016), conferida por programa, linha por linha, contra o texto lido no site do Cofen em 20/12/2026. Os modelos são exemplos escritos pela editora e ainda não passaram pela revisão de um enfermeiro.</p></details>
     <details><summary>Vale para o meu hospital?</summary><p>O Guia vale para toda a enfermagem do país. O impresso, o prontuário eletrônico e o protocolo do seu serviço vêm primeiro. Na dúvida, pergunte ao enfermeiro do setor.</p></details>
@@ -347,9 +364,10 @@ h2{text-transform:none;font-size:clamp(30px,7.2vw,50px)}
 </div></section>
 
 <section class="fim"><div class="w">
-  <h2>Travou na hora de escrever a anotação?</h2>
+  <img src="img/foto-anotando.webp" width="720" height="480" loading="lazy" alt="Profissional escrevendo em uma prancheta">
+  <div class="tx"><h2>Travou na hora de escrever a anotação?</h2>
   <p>Abra o livro na situação, veja o que o Guia do Cofen manda anotar e adapte o modelo ao seu paciente.</p>
-  <a class="btn" href="#planos">Quero as 81 anotações</a>
+  <a class="btn" href="#comprar">Quero o kit com os 3 livros</a></div>
 </div></section>
 
 <footer><div class="w">
@@ -359,21 +377,17 @@ h2{text-transform:none;font-size:clamp(30px,7.2vw,50px)}
   <p>Este site não é afiliado ao Facebook, ao Instagram nem à Meta, e não é endossado por eles.</p>
 </div></footer>
 
-<div class="barra" id="barra"><div><b>81 anotações prontas</b>a partir de R$ 10,00</div><a class="btn" href="#planos">Ver os planos</a></div>
+<div class="barra" id="barra"><div><b>Kit com 3 livros</b>em um pagamento só</div><a class="btn" href="#comprar">Quero o kit</a></div>
 
-<dialog id="zoom"><img alt=""></dialog>
 <script>
 // Contador anônimo (só conta no site publicado). A origem vai junto para a Hotmart em "src" (ad = anúncio).
 const origem = (location.search.match(/[?&]o=(ig|zap|dest|ad)\b/) || [])[1] || (/instagram/i.test(document.referrer) ? 'ig' : 'org');
 const conta = k => location.hostname.endsWith('edicoesliberna.com.br') && fetch(`https://abacus.jasoncameron.dev/hit/plantao-de-estudo/${origem}-anot-${k}`, { keepalive: true, mode: 'no-cors' }).catch(() => {});
 conta('pagina');
-document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(a => { const u = new URL(a.href); u.searchParams.set('src', origem); a.href = u; a.addEventListener('click', () => conta(a.dataset.plano)); });
-const zoom = document.querySelector('#zoom');
-document.querySelectorAll('.pags button').forEach(b => b.onclick = () => { zoom.firstChild.src = b.firstChild.src; zoom.showModal(); });
-zoom.onclick = () => zoom.close();
-// barra do celular: aparece depois do topo e some nos planos
-const visto = {}, io = new IntersectionObserver(es => { es.forEach(x => visto[x.target.id || 'topo'] = x.isIntersecting); document.querySelector('#barra').classList.toggle('on', !visto.topo && !visto.planos); });
-io.observe(document.querySelector('.topo')); io.observe(document.querySelector('#planos'));
+document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(a => { const u = new URL(a.href); u.searchParams.set('src', origem); a.href = u; a.addEventListener('click', () => conta(a.dataset.k)); });
+// barra do celular: aparece depois do topo e some na oferta
+const visto = {}, io = new IntersectionObserver(es => { es.forEach(x => visto[x.target.id || 'topo'] = x.isIntersecting); document.querySelector('#barra').classList.toggle('on', !visto.topo && !visto.comprar); });
+io.observe(document.querySelector('.topo')); io.observe(document.querySelector('#comprar'));
 </script>
 <script defer src="/editora/visitas.js" data-ns="liberna-anotacao"></script>
 </body>
