@@ -155,7 +155,7 @@
 
   /* ---------- Leitor de páginas (páginas reais do PDF) ---------- */
   var PAGINAS = [
-    [1, "Capa"], [4, "Uma carta para você"], [6, "Índice por situação"], [8, "Sumário da semana 1"],
+    [1, "Capa"], [2, "Uma carta para você"], [6, "Índice por situação"], [8, "Sumário da semana 1"],
     [16, "Página de respiro"], [17, "Abertura da semana 1"],
     [18, "Dia 1: versículo e leitura"], [19, "Dia 1: reflexão"], [20, "Dia 1: oração e escrita"],
     [39, "Espaço de escrita da semana 1"],

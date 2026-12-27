@@ -1,9 +1,9 @@
 /* Entre o Luto e a Saudade: configuração única da página.
    Tudo o que muda sem mexer no resto do site está aqui. Depois de alterar, troque o "?v=" deste arquivo no index.html. */
 window.CONFIG = {
-  PRECO_PRODUTO: 29.90,        // preço em reais; aparece na oferta e na demonstração
-  LINK_CHECKOUT: "",           // link do checkout da Hotmart (ex.: "https://pay.hotmart.com/XXXXXXXX")
-  MODO_DEMONSTRACAO: true,     // true = os botões de compra abrem só um aviso; false = vão para o LINK_CHECKOUT
+  PRECO_PRODUTO: 49.90,        // preço em reais; aparece na oferta e na demonstração
+  LINK_CHECKOUT: "https://pay.hotmart.com/Y109211463A", // produto 9437223; link do checkout da Hotmart (ex.: "https://pay.hotmart.com/XXXXXXXX")
+  MODO_DEMONSTRACAO: false,    // à venda desde 26/12/2026 (ordem do dono); true = os botões de compra abrem só um aviso; false = vão para o LINK_CHECKOUT
 
   LINK_AMOSTRA: "./assets/amostra.pdf",
   LINK_VIDEO: "",              // arquivo .mp4 do vídeo de apresentação; vazio = a seção do vídeo não aparece
@@ -13,8 +13,8 @@ window.CONFIG = {
   EMAIL_SUPORTE: "contato@edicoesliberna.com.br",
 
   // Só preencha depois de configurar na Hotmart. Vazio ou zero = não aparece na página.
-  GARANTIA_DIAS: 0,            // prazo de garantia (dias)
-  PAGAMENTO: "",               // ex.: "Pix, cartão ou boleto. Pagamento processado pela Hotmart."
+  GARANTIA_DIAS: 15,           // configurado na Hotmart em 26/12/2026; prazo de garantia (dias)
+  PAGAMENTO: "Pix, cartão ou boleto. Pagamento processado pela Hotmart.", // ex.: "Pix, cartão ou boleto. Pagamento processado pela Hotmart."
   ENTREGA: "",                 // ex.: "O acesso chega no seu e-mail assim que o pagamento é aprovado."
   FORNECEDOR: "",              // razão social e CNPJ de quem vende
 
