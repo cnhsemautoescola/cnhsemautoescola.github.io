@@ -16,6 +16,7 @@ section{min-width:0}h1{font-size:1.15em;margin:0 0 8px;min-height:2.7em;display:
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}th,td{padding:8px 9px;text-align:right;border-bottom:1px solid #E7DDCF;font-variant-numeric:tabular-nums}
 th:first-child,td:first-child{text-align:left}thead th{font-size:.85em;color:#6B625A;vertical-align:bottom}tfoot td{font-weight:700;border:0;background:var(--f)}
 p{font-size:.9em;color:#6B625A;margin:8px 0}.erro{color:#B3200F;font-weight:700}
+.ir{display:block;padding:12px 6px;border:2px solid var(--c);border-radius:10px;color:var(--c);background:#fff;font-weight:700;text-align:center;text-decoration:none}.ir:hover,.ir:focus-visible{background:var(--f)}
 @media(max-width:700px){body{font-size:12px}main{padding:10px 6px 24px}.grade{grid-template-columns:1fr 1fr;gap:26px 7px}th,td{padding:6px 4px}.on{padding:10px 4px}}
 </style>
 </head>
@@ -28,16 +29,16 @@ p{font-size:.9em;color:#6B625A;margin:8px 0}.erro{color:#B3200F;font-weight:700}
 try { localStorage.nossa = 1; } catch (e) {}
 const LIVROS = [['receitas-proteicas', '100 Receitas'], ['cnh', 'CNH'], ['enfermagem-banco', 'Super Manual'], ['enfermagem-anotacao', 'Anotação'], ['temperos', 'Temperos'], ['devocional', 'Devocional']],
   PAGINAS = [
-    { ns: 'proteina-na-medida', nome: '100 Receitas Proteicas', desde: '22/12', c: '#8E1A3F', f: '#FFE2A0' },
-    { ns: 'tempero-caseiro', nome: 'Tempero Caseiro que Vende', desde: '24/12', c: '#B4441E', f: '#F5E6DA' },
-    { ns: 'liberna-cnh', nome: 'CNH: Manual da Primeira Habilitação', desde: '27/12', c: '#1A3FA0', f: '#DCE6FA' },
-    { ns: 'liberna-enfermagem', nome: 'Enfermagem: Super Manual', desde: '27/12', c: '#5C1029', f: '#F3DDE3' },
-    { ns: 'liberna-anotacao', nome: 'Enfermagem: Anotação do Técnico', desde: '27/12', c: '#4B2A73', f: '#E8DEF3' },
-    { ns: 'liberna-devocional', nome: 'Devocional: Entre o Luto e a Saudade', desde: '27/12', c: '#1F5A47', f: '#DCEBE4' },
-    { ns: 'liberna-editora', nome: 'Página da editora', desde: '27/12', c: '#33413C', f: '#DDE6E1', livros: LIVROS }],
+    { ns: 'proteina-na-medida', url: '/receitas-proteicas/', nome: '100 Receitas Proteicas', desde: '22/12', c: '#8E1A3F', f: '#FFE2A0' },
+    { ns: 'tempero-caseiro', url: '/temperos/', nome: 'Tempero Caseiro que Vende', desde: '24/12', c: '#B4441E', f: '#F5E6DA' },
+    { ns: 'liberna-cnh', url: '/cnh/', nome: 'CNH: Manual da Primeira Habilitação', desde: '27/12', c: '#1A3FA0', f: '#DCE6FA' },
+    { ns: 'liberna-enfermagem', url: '/enfermagem/banco/', nome: 'Enfermagem: Super Manual', desde: '27/12', c: '#5C1029', f: '#F3DDE3' },
+    { ns: 'liberna-anotacao', url: '/enfermagem/anotacao/', nome: 'Enfermagem: Anotação do Técnico', desde: '27/12', c: '#4B2A73', f: '#E8DEF3' },
+    { ns: 'liberna-devocional', url: '/devocional/', nome: 'Devocional: Entre o Luto e a Saudade', desde: '27/12', c: '#1F5A47', f: '#DCEBE4' },
+    { ns: 'liberna-editora', url: '/', nome: 'Página da editora', desde: '27/12', c: '#33413C', f: '#DDE6E1', livros: LIVROS }],
   ORIGENS = [['ig', 'Instagram'], ['fb', 'Facebook'], ['zap', 'WhatsApp'], ['org', 'Direto e outros']], MARCAS = [0, 10, 20, 40, 60, 120];
 document.getElementById('grade').innerHTML = PAGINAS.map((l, i) => `<section id="s${i}" style="--c:${l.c};--f:${l.f}"><h1>${l.nome}</h1><div class="on" role="status"><b data-on>–</b><span data-onl>no site agora</span></div>
-  <p data-hora>Carregando…</p><h2>Hoje</h2><table data-hoje></table><h2>Desde ${l.desde}</h2><table data-total></table>${l.livros ? '<h2>Qual livro abriram</h2><table data-livros></table>' : ''}<h2>Tempo na página</h2><table data-tempo></table></section>`).join('');
+  <p data-hora>Carregando…</p><a class="ir" href="${l.url}" target="_blank" rel="noopener" aria-label="Abrir o site: ${l.nome}">Abrir o site</a><h2>Hoje</h2><table data-hoje></table><h2>Desde ${l.desde}</h2><table data-total></table>${l.livros ? '<h2>Qual livro abriram</h2><table data-livros></table>' : ''}<h2>Tempo na página</h2><table data-tempo></table></section>`).join('');
 const dorme = ms => new Promise(r => setTimeout(r, ms));
 let fila = Promise.resolve();
 // Uma leitura por vez, no mínimo 0,38 s cada. 429 = limite gasto (painel aberto em outro aparelho da mesma internet): espera 2 s e repete a mesma.
