@@ -17,7 +17,7 @@
 <script>
 // Links antigos da raiz (bio, anúncios, e-mails com ?src= ou #ancora) eram do site da CNH: continuam indo para /cnh/. Só ?src= conta: o Instagram põe ?fbclid= e utm em todo link.
 if (new URLSearchParams(location.search).has("src") || (location.hash && !["#catalogo", "#sobre", "#contato"].includes(location.hash)))
-  location.replace("/cnh/" + location.search + location.hash);
+  window.saindo = 1, location.replace("/cnh/" + location.search + location.hash);  // saindo: visitas.js não conta quem só passa por aqui
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -191,5 +191,6 @@ footer ul{list-style:none;display:grid;gap:4px}footer li a{text-decoration:none;
   </div>
   <div class="w"><div class="fimr">© 2026 Edições Liberna</div></div>
 </footer>
+<script defer src="/editora/visitas.js" data-ns="liberna-editora"></script>
 </body>
 </html>
