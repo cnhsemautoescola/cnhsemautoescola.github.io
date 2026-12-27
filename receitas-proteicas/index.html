@@ -357,7 +357,8 @@ main{padding-top:32px}
 .dep blockquote{margin:0 0 20px;font-size:17px;line-height:1.6}
 .dep figcaption{display:flex;gap:14px;align-items:center;font-size:14.5px;line-height:1.45;color:var(--mu)}
 .dep .bola{font:700 20px var(--serif);width:46px;height:46px;border-radius:50%;background:#FFE2A0}.dep figcaption b{display:block;font-size:16.5px;color:var(--f)}
-.dep .cheio{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}.dep .cheio blockquote{margin:0;font:800 clamp(27px,3.4vw,38px)/1.15 var(--serif);color:var(--f)}
+.dep .perg{display:block;font-size:14.5px;line-height:1.45;color:var(--mu)}.dep .perg+.resp{display:block;margin:2px 0 14px}.dep blockquote .resp:last-child{margin-bottom:0}
+@media(min-width:901px){.dep{grid-template-columns:repeat(3,1fr);align-items:stretch}.dep figure{display:flex;flex-direction:column}.dep figcaption{margin-top:auto;align-items:flex-start;min-height:86px}}
 @media(max-width:900px){.dep{grid-template-columns:1fr}}
 /* 26/12/2026: ganho rápido, comparação e para quem é (método em MARKETING_INTELLIGENCE/10_INTEGRACAO_ESTRATEGICA/finch_ladeira.md) */
 #compara{background:#FFEDC4}
@@ -526,9 +527,9 @@ main{padding-top:32px}
 </div></section>
 
 <section class="sec branco" id="depoimentos"><div class="wrap">
-  <div class="centro"><p class="eye rev">Mensagens do WhatsApp</p><h2 class="rev">Quem já está <em>cozinhando com o livro.</em></h2></div>
+  <div class="centro"><p class="eye rev">Olha o que as nossas clientes dizem</p><h2 class="rev">Quem já está <em>cozinhando com o livro.</em></h2></div>
   <div class="dep">
-    <figure class="rev cheio"><blockquote>“Receitas maravilhosas!!”</blockquote>
+    <figure class="rev"><blockquote><span class="perg">Conseguiu abrir as 100 Receitas direitinho? Já fez alguma?</span><span class="resp">“Oie sim obrigada!”</span><span class="perg">O que você está achando das 100 Receitas?</span><span class="resp">“Receitas maravilhosas!!”</span></blockquote>
       <figcaption><span class="bola" aria-hidden="true">V</span><span><b>Viviane</b>Cliente que comprou as 100 Receitas pela internet<br>Recebeu um brinde da editora</span></figcaption></figure>
     <figure class="rev"><blockquote>“Então, eu comprei sem muita expectativa, mas confesso que me surpreendi. Eu já estava enjoada de comer ovo e frango praticamente todos os dias kkkk. O que mais gostei foi que tem várias receitas diferentes e com ingredientes simples, que a gente já tem em casa. Já fiz algumas e até meu marido gostou. Agora ficou bem mais fácil variar minha alimentação. Estou muito satisfeita com a compra.”</blockquote>
       <figcaption><span class="bola" aria-hidden="true">D</span><span><b>Daiana</b>Cliente e da família da editora<br>A preferida do marido: carne moída com abobrinha e arroz</span></figcaption></figure>
