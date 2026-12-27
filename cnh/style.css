@@ -790,3 +790,16 @@ body::before{display:none}
 /* 27/12/2026: botão de preço cheio em azul; o verde é o do desconto (igual à página das receitas). */
 .btn.compra.cheio{background:linear-gradient(180deg,#2A6BEA,#1457D6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 34px -12px rgba(20,87,214,.7)}
 .of4 .btn.cheio{margin-bottom:12px}.of4 .btn small{display:block;margin-top:5px;font-size:14px;font-weight:600}
+
+/* 27/12/2026: página no esqueleto da proteína: "você não está só" e selos em uma linha */
+.dor{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;max-width:860px;margin:0 auto;padding:0}
+.dor li{display:flex;align-items:center;gap:14px;padding:17px 2px;border-top:1.5px solid var(--txt);font:600 18px/1.35 var(--sans)}
+.dor .i{width:24px;height:24px;margin:0;flex:none;color:var(--gold)}
+.fecho{text-wrap:balance;max-width:620px;margin:26px auto 0;font:500 20px/1.45 var(--sans);text-align:center}
+.fecho b{color:var(--gold)}
+.selos-l{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin:28px 0 0;padding:0}
+.selos-l a{display:flex;align-items:center;gap:7px;color:var(--mut);font:600 14px/1.3 var(--sans);text-decoration:none}
+.selos-l a:hover,.selos-l a:focus-visible{color:var(--gold);text-decoration:underline}
+.selos-l .i{width:18px;height:18px;margin:0;flex:none;color:var(--ok)}
+@media(max-width:640px){.dor{grid-template-columns:1fr}.dor li{padding:13px 2px;font-size:17px}.fecho{margin-top:18px;font-size:18px}.selos-l{display:grid;grid-template-columns:auto auto;gap:14px 16px}.selos-l a{font-size:13px}}
+#identificacao{padding-top:20px}
