@@ -130,6 +130,33 @@
   $$(".nav a").forEach(function (a) { a.addEventListener("click", function () { menu(false); }); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") menu(false); });
 
+  /* ---------- Música de fundo ---------- */
+  /* Nenhum navegador deixa o som começar sozinho: tenta ao abrir e, se for barrado, começa no primeiro toque na página.
+     Quem desliga no botão não ouve de novo (a escolha fica guardada). */
+  var musica = $("#musica"), som = $("#som"), querSom = true;
+  try { querSom = localStorage.getItem("musica") !== "nao"; } catch (e) {}
+  musica.volume = 0.35;
+  function toca() { var p = musica.play(); if (p) p.catch(function () {}); }
+  function pintaSom() {
+    var t = !musica.paused;
+    som.setAttribute("aria-pressed", t);
+    som.setAttribute("aria-label", t ? "Pausar a música de fundo" : "Tocar a música de fundo");
+    $("span", som).textContent = t ? "Pausar música" : "Tocar música";
+  }
+  musica.addEventListener("play", pintaSom);
+  musica.addEventListener("pause", pintaSom);
+  som.addEventListener("click", function () {
+    querSom = musica.paused;
+    try { localStorage.setItem("musica", querSom ? "sim" : "nao"); } catch (e) {}
+    if (querSom) toca(); else musica.pause();
+  });
+  function primeiroToque(e) { if (querSom && musica.paused && !som.contains(e.target)) toca(); }
+  ["pointerup", "touchend", "keydown"].forEach(function (ev) { document.addEventListener(ev, primeiroToque, { passive: true }); });
+  document.addEventListener("visibilitychange", function () {  // aba escondida não fica tocando
+    if (document.hidden) musica.pause(); else if (querSom) toca();
+  });
+  if (querSom) toca();
+
   /* ---------- Entrada suave ao rolar ---------- */
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {

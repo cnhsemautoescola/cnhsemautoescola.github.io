@@ -91,9 +91,15 @@ h3{font:600 1.02rem/1.3 var(--sans)}
 .nav a{font-size:.9rem;text-decoration:none;color:#DDE3DC;padding:10px 0;border-bottom:1px solid transparent}
 .nav a:hover{color:var(--ouro2);border-color:var(--ouro)}
 .menu-bt{display:none;width:44px;height:44px;margin-left:auto;place-content:center;gap:6px}
+.som{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 16px;border:1px solid rgba(216,181,116,.5);border-radius:999px;color:var(--ouro2);font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.som:hover{background:rgba(216,181,116,.12)}
+.som svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.som[aria-pressed="true"] .som-off,.som[aria-pressed="false"] .som-on{display:none}
+@media (max-width:519px),(min-width:1020px) and (max-width:1199px){.som{padding:0;width:44px}.som span{display:none}}
 .menu-bt i{display:block;width:24px;height:1.5px;background:var(--ouro2);transition:transform .25s,opacity .25s}
 @media (max-width:1019px){
-  .menu-bt{display:grid}
+  .menu-bt{display:grid;margin-left:0}
+  .som{margin-left:auto}
   .topo .bt.pq{display:none}
   .nav{position:absolute;inset:var(--topo) 0 auto;flex-direction:column;gap:0;margin:0;background:rgba(11,33,26,.98);padding:6px 22px 20px;border-bottom:1px solid rgba(216,181,116,.25);display:none}
   .topo.aberto .nav{display:flex}
