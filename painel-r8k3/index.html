@@ -7,7 +7,7 @@
 <title>Painel da editora</title>
 <!-- Painel só do dono. Lê os contadores anônimos (abacus) das páginas de venda e da página da editora.
      Limite do serviço: 30 leituras a cada 10 s por internet. Todas as leituras passam por uma fila de 1 a cada 0,38 s (26 a cada 10 s);
-     a volta completa leva cerca de 1 minuto. Página nova no painel = uma linha em PAGINAS + o visitas.js nela. -->
+     a volta completa leva pouco mais de 1 minuto. Página nova no painel = uma linha em PAGINAS + o visitas.js nela. -->
 <style>
 *{box-sizing:border-box}body{margin:0;background:#FAF6EF;color:#1E1A17;font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1200px;margin:0 auto;padding:14px 10px 30px}.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 14px;align-items:start}
@@ -21,8 +21,8 @@ p{font-size:.9em;color:#6B625A;margin:8px 0}.erro{color:#B3200F;font-weight:700}
 </head>
 <body><main>
 <div class="grade" id="grade"></div>
-<p>Os números se atualizam sozinhos, um grupo por vez; a volta completa leva cerca de 1 minuto (com o painel aberto em dois aparelhos, uns 2 ou 3). Quem fecha a página some do “agora” em até 3 minutos. “Clique em comprar” é clique no botão, não é venda: a venda aparece na Hotmart.</p>
-<p>Este aparelho não entra na contagem. Proteína: visitas desde 22/12, soma por dia e tempo desde 24/12. Temperos: tudo desde 24/12 à noite. CNH, enfermagem e editora: tudo desde 27/12.</p>
+<p>Os números se atualizam sozinhos, um grupo por vez; a volta completa leva pouco mais de 1 minuto (com o painel aberto em dois aparelhos, uns 2 ou 3). Quem fecha a página some do “agora” em até 3 minutos. “Clique em comprar” é clique no botão, não é venda: a venda aparece na Hotmart.</p>
+<p>Este aparelho não entra na contagem. Proteína: visitas desde 22/12, soma por dia e tempo desde 24/12. Temperos: tudo desde 24/12 à noite. CNH, enfermagem, devocional e editora: tudo desde 27/12.</p>
 </main>
 <script>
 try { localStorage.nossa = 1; } catch (e) {}
@@ -33,6 +33,7 @@ const LIVROS = [['receitas-proteicas', '100 Receitas'], ['cnh', 'CNH'], ['enferm
     { ns: 'liberna-cnh', nome: 'CNH: Manual da Primeira Habilitação', desde: '27/12', c: '#1A3FA0', f: '#DCE6FA' },
     { ns: 'liberna-enfermagem', nome: 'Enfermagem: Super Manual', desde: '27/12', c: '#5C1029', f: '#F3DDE3' },
     { ns: 'liberna-anotacao', nome: 'Enfermagem: Anotação do Técnico', desde: '27/12', c: '#4B2A73', f: '#E8DEF3' },
+    { ns: 'liberna-devocional', nome: 'Devocional: Entre o Luto e a Saudade', desde: '27/12', c: '#1F5A47', f: '#DCEBE4' },
     { ns: 'liberna-editora', nome: 'Página da editora', desde: '27/12', c: '#33413C', f: '#DDE6E1', livros: LIVROS }],
   ORIGENS = [['ig', 'Instagram'], ['fb', 'Facebook'], ['zap', 'WhatsApp'], ['org', 'Direto e outros']], MARCAS = [0, 10, 20, 40, 60, 120];
 document.getElementById('grade').innerHTML = PAGINAS.map((l, i) => `<section id="s${i}" style="--c:${l.c};--f:${l.f}"><h1>${l.nome}</h1><div class="on" role="status"><b data-on>–</b><span data-onl>no site agora</span></div>
