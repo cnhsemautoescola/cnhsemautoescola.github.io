@@ -787,3 +787,6 @@ body::before{display:none}
 }
 @media(max-width:640px){.tb{font-size:12.5px}.tb .so{display:none}}
 @media(max-width:520px){.of4 .btn{padding-inline:12px;font-size:16px;white-space:nowrap}}
+/* 27/12/2026: botão de preço cheio em azul; o verde é o do desconto (igual à página das receitas). */
+.btn.compra.cheio{background:linear-gradient(180deg,#2A6BEA,#1457D6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 34px -12px rgba(20,87,214,.7)}
+.of4 .btn.cheio{margin-bottom:12px}.of4 .btn small{display:block;margin-top:5px;font-size:14px;font-weight:600}

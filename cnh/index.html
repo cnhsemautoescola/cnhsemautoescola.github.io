@@ -13,9 +13,9 @@
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261223b">
+<link rel="stylesheet" href="style.css?v=20261227">
 <!-- Meta Pixel -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2790073064724013');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Manual da Primeira Habilitação',value:9.90,currency:'BRL'});</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2790073064724013');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Manual da Primeira Habilitação',value:27.00,currency:'BRL'});</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2790073064724013&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
@@ -25,12 +25,14 @@
      07/12/2026: o produto virou o "Manual da Primeira Habilitação" (119 p.), sem complementos; página, selos e vídeo adaptados.
      07/12/2026 (tarde): o usuário tirou o prazo de tudo; o preço fica em R$ 19,90, sem contador nem data.
      23/12/2026: teste de preço do usuário: R$ 9,90 e sem pop-up de saída (antes: antigo-2026-12-23-preco-1990/).
+     27/12/2026 (usuário): R$ 27,00 e botão verde com o cupom MANUAL1997 (26,04% = R$ 19,97), igual à página das receitas. O valor com desconto NÃO aparece na página, só no checkout.
+     Só o botão azul da oferta (data-cheio) cobra R$ 27,00; todos os outros levam o cupom. Antes (R$ 9,90): antigo-2026-12-27-antes-27-1997/.
      Versões anteriores: antigo-2026-12-06-venda-direta-reprova/ e antigo-2026-12-07-guia/. -->
 <p class="tb"><span>15 dias de garantia</span><span>Acesso na hora pelo e-mail</span><span class="so">Pagamento seguro pela Hotmart</span></p>
 <header class="topo"><div class="wrap topo-in">
   <a class="marca" href="./"><b>CNH</b><span>Sem Autoescola</span></a>
   <nav class="menu"><a href="#guia">O que tem dentro</a><a href="#folhear">Por dentro</a><a href="#duvidas">Dúvidas</a>
-    <a class="btn mini compra" href="#" data-o="site-topo" data-e="compra-topo">Comprar<span class="so-g"> · R$ <span class="preco-txt">9,90</span></span></a></nav>
+    <a class="btn mini compra" href="#" data-o="site-topo" data-e="compra-topo"><span>Comprar<span class="so-g"> com desconto</span></span></a></nav>
 </div></header>
 
 <section class="abre vsl" id="vsl"><div class="wrap estreito">
@@ -139,10 +141,11 @@
       <h3>Tudo em um só pacote</h3>
       <ul class="ok4"><li>1 manual e 3 bônus</li><li>Plano de estudo de 14 dias</li><li>Acesso na hora, pelo e-mail</li><li>Garantia de 15 dias</li></ul>
       <p class="por">Você leva tudo por</p>
-      <p class="preco"><small>R$</small><span class="preco-txt">9,90</span></p>
+      <p class="preco"><small>R$</small><span class="preco-txt">27,00</span></p>
       <p class="pg">Pagamento único, sem mensalidade.</p>
       <p class="garmini"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 8-8 9-4.800-1-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>Não gostou? Em até 15 dias você pede o dinheiro de volta.</p>
-      <a class="btn grande compra" href="#">Quero o Manual completo →</a>
+      <a class="btn grande compra cheio" data-cheio href="#">Quero o Manual completo →</a>
+      <a class="btn grande compra" id="desconto" href="#" data-o="site-verde" data-e="compra-verde"><span>Comprar com desconto<small>O desconto já entra no pagamento</small></span></a>
       <p class="nota-pag">Pix, cartão ou boleto. No Pix, o CPF é só para gerar o código.</p>
     </div>
       <div class="dv"><h4>Antes de clicar</h4><dl>
@@ -185,7 +188,7 @@
 <!-- WhatsApp de suporte da editora (trocado em 10/12/2026): (67) 98101-6297. -->
 <a class="zap" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Manual%20da%20Primeira%20Habilita%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Tirar dúvidas pelo WhatsApp" onclick="registra('whatsapp')"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.3z"/></svg><span>Dúvidas? Chame no WhatsApp</span></a>
 
-<div class="fixo" id="fixo"><a class="btn compra" href="#"><span>Quero o manual por R$ <span class="preco-txt">9,90</span> →</span></a></div>
+<div class="fixo" id="fixo"><a class="btn compra" href="#" data-o="site-barra" data-e="compra-barra"><span>Quero o manual com desconto →</span></a></div>
 
 <footer><div class="wrap">
   <p><b>CNH Sem Autoescola</b> · Material de estudo independente, sem vínculo com o DETRAN, a Senatran ou o Contran.</p>
@@ -193,12 +196,12 @@
   <p>Autor: <a href="https://www.instagram.com/ricardofreiitas.adv/" target="_blank" rel="noopener">Ricardo de Freitas, advogado (OAB/MS 31.927)</a> · Venda e entrega pela Hotmart · Contato: WhatsApp (67) 98101-6297</p>
   <p>Site particular de material de estudo. Não é o DETRAN nem um site do governo. Este site não pede senha, CPF nem dados de cartão: o pagamento (e o CPF, exigido para gerar o Pix) fica no checkout seguro da Hotmart.</p>
 </div></footer>
-<script src="config.js?v=20261223"></script><script src="dados.js"></script><script src="fx.js"></script>
+<script src="config.js?v=20261227"></script><script src="dados.js"></script><script src="fx.js"></script>
 <script>
 registra("pagina");
 document.querySelectorAll("a.compra").forEach(a => {
   a.addEventListener("click", () => registra(a.dataset.e || "compra-oferta"));
-  if (CHECKOUT) a.href = CHECKOUT + (CHECKOUT.includes("?") ? "&" : "?") + "src=" + origem() + "-" + (a.dataset.o || "site-oferta");
+  if (CHECKOUT) a.href = CHECKOUT + (CHECKOUT.includes("?") ? "&" : "?") + "src=" + origem() + "-" + (a.dataset.o || "site-oferta") + ("cheio" in a.dataset ? "" : "&offDiscount=" + CUPOM);
   else if (a.getAttribute("href") === "#") a.href = "#comprar";
 });
 // Barra de compra fixa: aparece depois que a pessoa passou do vídeo do topo e some quando a caixa de compra está na tela.
