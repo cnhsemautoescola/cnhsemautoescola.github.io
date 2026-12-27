@@ -20,7 +20,6 @@
   if (C.GARANTIA_DIAS > 0) { $("#garantia").hidden = false; $("[data-garantia]").textContent = C.GARANTIA_DIAS; }
   if (C.WHATSAPP_SUPORTE) $$("[data-zap]").forEach(function (a) { a.href = "https://wa.me/" + C.WHATSAPP_SUPORTE; a.target = "_blank"; a.rel = "noopener"; });
   if (C.EMAIL_SUPORTE) $$("[data-email]").forEach(function (a) { a.href = "mailto:" + C.EMAIL_SUPORTE; a.textContent = C.EMAIL_SUPORTE; });
-  if (C.LINK_AMOSTRA) $$("[data-amostra]").forEach(function (a) { a.href = C.LINK_AMOSTRA; });
 
   /* Vídeo: só existe na página se o arquivo foi informado; nada carrega antes do toque no play */
   if (C.LINK_VIDEO) {
@@ -43,8 +42,6 @@
   var temRastreio = !!(C.META_PIXEL_ID || C.GOOGLE_ANALYTICS_ID || C.TIKTOK_PIXEL_ID), ligado = false;
   var NOMES = {  // só o nome do evento sai daqui: nunca a leitura aberta, a situação escolhida ou qualquer dado da pessoa
     ver_produto: ["ViewContent", "view_item", "ViewContent"],
-    abrir_amostra: ["AbrirAmostra", "abrir_amostra", "ClickButton"],
-    baixar_amostra: ["BaixarAmostra", "baixar_amostra", "Download"],
     inicio_checkout: ["InitiateCheckout", "begin_checkout", "InitiateCheckout"]
     // compra confirmada: quem avisa é a Hotmart (integração da plataforma), nunca um clique nesta página
   };
@@ -100,22 +97,20 @@
     PERMITIDOS.forEach(function (k) { if (q.get(k) && !u.searchParams.has(k)) u.searchParams.set(k, q.get(k)); });
     return u.href;
   }
-  var dDemo = $("#demo"), leitor = $("#leitor");
+  var dDemo = $("#demo");
   $$("[data-comprar]").forEach(function (a) {
     if (!demo) a.href = linkCheckout();
     a.addEventListener("click", function (e) {
       evento("inicio_checkout");
       if (!demo) return;           // segue para o checkout
       e.preventDefault();
-      if (leitor.open) leitor.close();
       if (!dDemo.open) dDemo.showModal();
     });
   });
   $$("[data-fecha]").forEach(function (b) { b.addEventListener("click", function () { dDemo.close(); }); });
   $$("dialog").forEach(function (d) {  // toque fora da caixa fecha
-    d.addEventListener("click", function (e) { if (e.target === d && d !== leitor) d.close(); });
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
   });
-  $$("[data-amostra]").forEach(function (a) { a.addEventListener("click", function () { evento("baixar_amostra"); }); });
 
   /* ---------- Cabeçalho e menu do celular ---------- */
   var topo = $("#topo"), menuBt = $(".menu-bt");
@@ -180,73 +175,6 @@
     document.body.classList.add("com-fixo");
   }
 
-  /* ---------- Leitor de páginas (páginas reais do PDF) ---------- */
-  var PAGINAS = [
-    [1, "Capa"], [2, "Uma carta para você"], [6, "Índice por situação"], [8, "Sumário da semana 1"],
-    [16, "Página de respiro"], [17, "Abertura da semana 1"],
-    [18, "Dia 1: versículo e leitura"], [19, "Dia 1: reflexão"], [20, "Dia 1: oração e escrita"],
-    [39, "Espaço de escrita da semana 1"],
-    [72, "Dia 17: versículo e leitura"], [73, "Dia 17: reflexão"], [74, "Dia 17: oração e escrita"]
-  ];
-  var img = $("#leitor-img"), palco = $("#leitor-palco"), atual = 0, quemAbriu = null;
-  var arq = function (i) { return "assets/paginas/p" + ("00" + PAGINAS[i][0]).slice(-3) + ".webp"; };
-  $("#leitor-t").textContent = PAGINAS.length;
-  function vai(i) {
-    atual = Math.max(0, Math.min(PAGINAS.length - 1, i));
-    img.style.opacity = 0;
-    img.onload = function () { img.style.opacity = 1; };
-    img.src = arq(atual);
-    img.alt = "Página " + PAGINAS[atual][0] + " do devocional: " + PAGINAS[atual][1] + ".";
-    $("#leitor-n").textContent = atual + 1;
-    $("#leitor-leg").textContent = PAGINAS[atual][1];
-    $("#leitor-ant").disabled = atual === 0;
-    $("#leitor-prox").disabled = atual === PAGINAS.length - 1;
-    palco.scrollTop = 0; palco.scrollLeft = 0;
-    if (atual < PAGINAS.length - 1) new Image().src = arq(atual + 1);  // adianta a próxima
-  }
-  function zoom(liga) {
-    leitor.classList.toggle("zoom", liga);
-    $("#leitor-zoom").setAttribute("aria-pressed", liga);
-    $("#leitor-zoom").setAttribute("aria-label", liga ? "Voltar à página inteira" : "Ampliar para leitura");
-    if (liga) palco.scrollLeft = (palco.scrollWidth - palco.clientWidth) / 2;
-  }
-  function abre(pg, quem) {
-    var i = PAGINAS.findIndex(function (p) { return p[0] === pg; });
-    quemAbriu = quem || null;
-    zoom(false);
-    vai(i < 0 ? 0 : i);
-    leitor.showModal();
-    document.body.classList.add("lendo");
-    fixo.style.display = "none";  // o botão fixo nunca fica por cima da leitura
-  }
-  leitor.addEventListener("close", function () {
-    document.body.classList.remove("lendo");
-    fixo.style.display = "";
-    if (document.fullscreenElement) document.exitFullscreen();
-    if (quemAbriu) quemAbriu.focus();
-  });
-  $$("[data-pg]").forEach(function (b) {
-    b.addEventListener("click", function () { evento("abrir_amostra"); abre(+b.dataset.pg, b); });
-  });
-  $("#leitor-fecha").addEventListener("click", function () { leitor.close(); });
-  $("#leitor-ant").addEventListener("click", function () { vai(atual - 1); });
-  $("#leitor-prox").addEventListener("click", function () { vai(atual + 1); });
-  $("#leitor-zoom").addEventListener("click", function () { zoom(!leitor.classList.contains("zoom")); });
-  img.addEventListener("dblclick", function () { zoom(!leitor.classList.contains("zoom")); });
-  var cheia = $("#leitor-cheia");
-  if (!leitor.requestFullscreen) cheia.hidden = true;  // iPhone: o leitor já ocupa a tela toda
-  else cheia.addEventListener("click", function () { document.fullscreenElement ? document.exitFullscreen() : leitor.requestFullscreen(); });
-  leitor.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowLeft") vai(atual - 1);
-    if (e.key === "ArrowRight") vai(atual + 1);
-  });
-  /* gestos: arrastar para os lados troca a página (com a página inteira à vista) */
-  var x0 = null, y0 = 0;
-  palco.addEventListener("touchstart", function (e) { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } else x0 = null; }, { passive: true });
-  palco.addEventListener("touchend", function (e) {
-    if (x0 === null || leitor.classList.contains("zoom")) return;
-    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) vai(atual + (dx < 0 ? 1 : -1));
-    x0 = null;
-  }, { passive: true });
+  /* ---------- Vídeo do mar: quem pediu menos movimento ao aparelho vê só a imagem parada ---------- */
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) $$("video[autoplay]").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
 })();

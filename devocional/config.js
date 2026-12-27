@@ -5,7 +5,6 @@ window.CONFIG = {
   LINK_CHECKOUT: "https://pay.hotmart.com/Y109211463A?checkoutMode=10", // produto 9437223; link do checkout da Hotmart (ex.: "https://pay.hotmart.com/XXXXXXXX")
   MODO_DEMONSTRACAO: false,    // à venda desde 26/12/2026 (ordem do dono); true = os botões de compra abrem só um aviso; false = vão para o LINK_CHECKOUT
 
-  LINK_AMOSTRA: "./assets/amostra.pdf",
   LINK_VIDEO: "",              // arquivo .mp4 do vídeo de apresentação; vazio = a seção do vídeo não aparece
   CAPA_VIDEO: "",              // imagem de capa do vídeo
 

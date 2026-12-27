@@ -73,7 +73,7 @@ h3{font:600 1.02rem/1.3 var(--sans)}
 .escuro{background:var(--v1);color:#EEF0E9}
 .duas{display:grid;gap:clamp(26px,5vw,68px);align-items:center}
 @media (min-width:900px){.duas{grid-template-columns:1fr 1fr}}
-.foto img{width:100%;border-radius:4px;box-shadow:0 30px 60px -30px rgba(80,53,34,.45)}
+.foto img,.foto video{display:block;height:auto;width:100%;border-radius:4px;box-shadow:0 30px 60px -30px rgba(80,53,34,.45)}
 .foto{position:relative}
 .foto::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--ouro);border-radius:4px;z-index:-1;opacity:.7}
 .duas>*{position:relative;z-index:0}
@@ -187,36 +187,12 @@ h3{font:600 1.02rem/1.3 var(--sans)}
   .leque button:hover{z-index:3}
 }
 
-/* 07 Índice por situação e amostra */
-@media (min-width:900px){
-  .dentro{grid-template-columns:minmax(0,370px) 1fr;grid-template-rows:auto auto;row-gap:22px}
-  .dentro .pagina-ind{grid-column:1;grid-row:1/3}
-  .dentro>div{grid-column:2}
-  .dentro>div:first-child{align-self:end}
-  .dentro>div:last-child{align-self:start}
-}
-.pagina-ind{width:100%;max-width:370px;margin-inline:auto}
-.pagina-ind button,.folha{display:block;position:relative;width:100%}
-/* no celular, só o miolo do índice, em tamanho que dá para ler */
-@media (max-width:899px){
-  .pagina-ind button{height:250px;overflow:hidden;border-radius:4px;box-shadow:0 22px 40px -22px rgba(34,48,42,.55),0 0 0 1px var(--linha)}
-  .folha{margin-top:-52%}
-  .dentro{gap:20px}
-}
-.sub-t{font:500 1.42rem/1.2 var(--serifa);margin:0 0 12px}
-@media (min-width:900px){.sub-t{padding-top:20px;border-top:1px solid var(--linha)}}
-.marca-linha{position:absolute;left:5.6%;right:5.6%;top:62.4%;height:4.3%;border:1.5px solid #B08A3E;border-radius:4px;background:rgba(216,181,116,.16);box-shadow:0 0 0 6px rgba(216,181,116,.14)}
-
-.leituras{display:grid;gap:12px}
-@media (min-width:620px){.leituras{grid-template-columns:1fr 1fr}}
-.leitura{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;padding:14px;background:var(--marfim);border:1px solid var(--linha);border-radius:6px}
-.leitura .sobre{font-size:.7rem;letter-spacing:.1em}
-.leitura h4{font:500 1.2rem/1.15 var(--serifa);margin:8px 0 2px}
-.ler{min-height:44px;font-weight:600;font-size:.92rem;color:#7A5A1E;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.ler:hover{color:var(--v3)}
-.baixar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:18px}
-.baixar .obs{margin:0}
-@media (max-width:520px){.baixar .bt{width:100%}}
+/* 07 As oito semanas */
+.semanas{counter-reset:s;margin:18px 0 26px;padding:0;list-style:none;display:grid}
+.semanas li{counter-increment:s;display:flex;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--linha);font:500 1.22rem/1.25 var(--serifa)}
+.semanas li::before{content:counter(s);flex:none;width:1.2em;font:600 .78rem/1 var(--sans);color:#8A6A2A}
+@media (min-width:620px){.semanas{grid-template-columns:1fr 1fr;column-gap:30px}}
+@media (max-width:520px){#semanas .bt{width:100%}}
 
 /* 10 Vídeo */
 .video{max-width:900px;margin-inline:auto;border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(34,48,42,.5);background:#000}
@@ -312,29 +288,9 @@ h3{font:600 1.02rem/1.3 var(--sans)}
 @media (min-width:900px){.fixo{display:none}}
 body.com-fixo .rodape{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 
-/* Leitor de páginas */
+/* Janelas */
 dialog{border:0;padding:0;color:inherit}
 dialog::backdrop{background:rgba(6,18,14,.82)}
-.leitor{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;background:#081812;color:var(--marfim);overflow:hidden}
-.leitor[open]{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
-.leitor-topo{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 18px;border-bottom:1px solid rgba(216,181,116,.2)}
-.leitor-topo p:first-child{flex:1;min-width:0;font-size:.82rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.leitor-topo b{font:500 1.12rem/1.2 var(--serifa);display:block;overflow:hidden;text-overflow:ellipsis}
-.leitor-topo span{color:#AEBAB1}
-.leitor-n{font-size:.86rem;letter-spacing:.08em;color:var(--ouro2);padding:0 8px;white-space:nowrap}
-.leitor button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;flex:none}
-.leitor button:hover{background:rgba(216,181,116,.14)}
-.leitor svg{width:22px;height:22px;fill:none;stroke:var(--ouro2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.leitor-palco{overflow:auto;display:grid;place-items:center;padding:14px;touch-action:pan-y;overscroll-behavior:contain}
-.leitor-palco img{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);max-width:100%;width:auto;border-radius:3px;box-shadow:0 30px 60px -20px #000;transition:opacity .2s;user-select:none;-webkit-user-drag:none}
-.leitor.zoom .leitor-palco{place-items:start center;touch-action:pan-x pan-y}
-.leitor.zoom .leitor-palco img{max-height:none;max-width:none;width:min(1000px,175vw)}
-.leitor-seta{position:absolute;top:50%;margin-top:-23px;background:rgba(11,33,26,.78)!important;border:1px solid rgba(216,181,116,.4)}
-.leitor-seta.ant{left:10px}.leitor-seta.prox{right:10px}
-.leitor-seta[disabled]{opacity:.25;cursor:default}
-@media (max-width:700px){.leitor .leitor-seta{width:34px;height:64px;margin-top:-32px;border-radius:0 10px 10px 0}.leitor .leitor-seta.ant{left:0;border-left:0}.leitor .leitor-seta.prox{right:0;border-right:0;border-radius:10px 0 0 10px}.leitor.zoom .leitor-seta{opacity:.5}.leitor-palco{padding:14px 38px}.leitor.zoom .leitor-palco{padding:14px}}
-.leitor-pe{padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:.84rem;color:#AEBAB1;border-top:1px solid rgba(216,181,116,.2)}
-.leitor-pe a{color:var(--ouro2);white-space:nowrap}
 
 /* Demonstração da oferta */
 .demo{width:min(720px,100% - 32px);border-radius:10px;background:var(--branco);color:var(--tinta);box-shadow:0 40px 80px -20px #000;overflow:hidden}
