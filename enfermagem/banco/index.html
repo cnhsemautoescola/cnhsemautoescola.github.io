@@ -35,7 +35,7 @@ section{padding:clamp(72px,9vw,128px) 0}
 .mt{background:linear-gradient(100deg,transparent 1%,var(--c,#fff) 2.5%,var(--c,#fff) 97%,transparent 99%) 0 58%/100% .78em no-repeat;padding:0 .12em;margin:0 -.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* topo: manchete + palco (o vídeo entra aqui) */
-.topo{padding:26px 0 0;background:var(--pa)}
+.topo{padding:0;background:var(--pa)}
 .marca{font:800 21px var(--t);letter-spacing:-.03em}
 .topo h1{font-size:clamp(41px,7.1vw,94px);margin:18px 0 0}
 .topo h1 span{display:block}
@@ -115,7 +115,7 @@ section{padding:clamp(72px,9vw,128px) 0}
 .dv{grid-column:1/-1;padding:clamp(26px,3.4vw,40px) clamp(20px,3.6vw,46px);border-top:1.5px solid #E9E2D6}
 @media(min-width:861px){.dv{}.dv dl{grid-template-columns:1fr 1fr;gap:18px 44px}}.dv h4{font:700 20px/1 var(--t);letter-spacing:-.02em;margin-bottom:14px}
 @media(max-width:860px){.dv dl{gap:13px}}.dv dl{display:grid}.dv dt{font-weight:700;font-size:16.5px;line-height:1.3}.dv dd{margin:2px 0 0;font-size:16px;line-height:1.45;color:var(--mu)}
-.dv a{display:inline-block;margin-top:14px;padding:6px 0;font-weight:700;font-size:16.5px;color:#075E54}
+.dv dd a{color:#075E54;font-weight:700}.dv>a{display:inline-block;margin-top:14px;padding:6px 0;font-weight:700;font-size:16.5px;color:#075E54}
 .tb{background:var(--vi);color:#FBE7B8;font-weight:600;font-size:14px;line-height:36px;text-align:center;white-space:nowrap;overflow:hidden}
 .tb span+span::before{content:"\00B7";margin:0 10px;opacity:.6}@media(max-width:640px){.tb{font-size:13px}.tb .so{display:none}}
 .conta{padding:clamp(26px,3.6vw,46px)}.conta .tem{grid-template-columns:1fr;margin:16px 0 14px}
@@ -132,11 +132,20 @@ section{padding:clamp(72px,9vw,128px) 0}
 .balao em{display:block;margin-top:4px;font:700 12px/1 var(--s);letter-spacing:0;white-space:nowrap}
 .balao::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right:10px solid var(--no)}
 @keyframes balanca{from{transform:translateX(-4px) rotate(-3deg)}to{transform:translateX(6px) rotate(3deg)}}
-@media(prefers-reduced-motion:reduce){.balao{animation:none}}
+.pgv{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 12px;font-weight:700;font-size:17px;line-height:1.2}
+.pgv b{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--ok);color:#fff;font-size:20px;font-weight:800;animation:brilha 1.6s ease-out infinite}.pgv svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@keyframes brilha{from{box-shadow:0 0 0 0 rgba(21,128,61,.5)}to{box-shadow:0 0 0 15px rgba(21,128,61,0)}}
+@media(prefers-reduced-motion:reduce){.balao,.pgv b{animation:none}}
 .preco small{font-size:.32em;letter-spacing:-.02em;vertical-align:.95em;margin-right:.12em}
 .btn{display:flex;align-items:center;justify-content:center;background:var(--ok);color:#fff;text-decoration:none;font:700 clamp(19px,2vw,22px)/1.15 var(--s);text-align:center;padding:23px 28px;border-radius:20px;box-shadow:0 7px 0 #0B4D24;transition:transform .12s,box-shadow .12s}
 .btn small{display:block;margin-top:5px;font-size:15px;font-weight:600}
 .btn.cheio{background:var(--vi);box-shadow:0 7px 0 #3F0719;margin-bottom:20px}.btn.cheio:hover{box-shadow:0 5px 0 #3F0719}
+.btn.mini{flex:none;padding:13px 18px;font-size:16px;border-radius:12px;box-shadow:0 3px 0 #0B4D24}
+.barra{position:sticky;top:0;z-index:20;background:var(--pa);box-shadow:0 1px 0 #DDD3C3}html{scroll-padding-top:118px}
+.barra .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}.barra .marca{text-decoration:none}
+.barra nav{display:flex;align-items:center;gap:26px}.barra .tx{padding:8px 0;font-weight:700;font-size:16px;text-decoration:none}.barra .tx:hover{color:var(--vi)}
+@media(max-width:860px){.barra .tx{display:none}.barra .w{height:62px;padding:0 16px}.barra .marca{font-size:19px}.btn.mini{max-width:138px;padding:7px 12px;font-size:14.5px;line-height:1.12}}
+@media(max-width:640px){.tb{font-size:12px}.tb span+span::before{margin:0 6px}}@media(max-width:380px){.tb{font-size:11px}}
 .btn:hover{transform:translateY(2px);box-shadow:0 5px 0 #0B4D24}.btn:active{transform:translateY(7px);box-shadow:none}
 
 .gar{display:flex;align-items:center;gap:clamp(20px,3vw,34px);max-width:780px;margin:34px auto 0;background:#fff;border:1.5px solid #E4DCCE;border-radius:24px;padding:26px clamp(20px,3vw,36px)}
@@ -185,10 +194,12 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
 </style>
 </head>
 <body>
-<p class="tb"><span>15 dias de garantia</span><span>Acesso na hora pelo e-mail</span><span class="so">Pagamento seguro pela Hotmart</span></p>
+<div class="barra"><p class="tb"><span>15 dias de garantia</span><span>Receba seu kit pelo e-mail ou pelo WhatsApp</span><span class="so">Pagamento seguro pela Hotmart</span></p>
+  <div class="w"><a class="marca" href="#">Enfermagem Full</a>
+  <nav aria-label="Seções da página"><a class="tx" href="#manual">Super Manual</a><a class="tx" href="#simulador">Simulador</a><a class="tx" href="#duvidas">Dúvidas</a><a class="btn mini" href="https://pay.hotmart.com/C108949413W?offDiscount=SUPER1997">Quero meu kit completo</a></nav></div>
+</div>
 
 <header class="topo"><div class="w">
-  <div class="marca">Enfermagem Full</div>
   <p class="para">Para técnico e enfermeiro</p>
   <h1><span>Seu material para o</span><span><i class="mt" style="font-style:normal">concurso de enfermagem</i></span></h1>
   <p class="sub">O <b>Super Manual de Estudos</b> explica o SUS, a legislação, as técnicas e a clínica que caem na prova. Junto vêm <b>5 bônus</b>: 592 questões comentadas, contas resolvidas, dicionário, plano de 60 dias e simulador no celular.</p>
@@ -210,7 +221,7 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
   <div class="peso"><b>15 editais</b><p>de concurso de enfermagem, de 2024 a 2026, foram comparados para montar os capítulos. <strong>O que eles mais pedem está aqui: ética, vigilância, urgência, mulher, criança, idoso, infecção, medicamentos e vacinas.</strong></p></div>
 </div></section>
 
-<section class="banco"><div class="w">
+<section class="banco" id="manual"><div class="w">
   <div class="dois">
     <div class="livro"><img src="img/3d-manual.webp" width="1100" height="1320" loading="lazy" alt="Super Manual de Estudos em 3D, com uma profissional medindo a pressão de um paciente na capa"></div>
     <div>
@@ -304,9 +315,10 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
       </ul>
       <p class="por">Você leva tudo por</p>
       <div class="preco"><small>R$</small>27<i>,00</i><b class="balao">86%<em>de desconto</em></b></div>
-      <p class="pq">Pagamento único. Sem mensalidade.</p>
+      <p class="pgv"><span>Pagamento único</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Acesso vitalício</b></p>
+      <p class="pq">Pague uma vez e o material é seu para sempre.</p>
       <p class="garmini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6zM9 12l2 2 4-4"/></svg>Não gostou? Em até 15 dias você pede o dinheiro de volta.</p>
-      <a class="btn cheio" href="https://pay.hotmart.com/C108949413W">Quero o Super Manual</a>
+      <a class="btn cheio" href="https://pay.hotmart.com/C108949413W">Quero receber meu kit completo</a>
       <a class="btn" id="desconto" href="https://pay.hotmart.com/C108949413W?offDiscount=SUPER1997"><span>Comprar com desconto<small>O desconto já entra no pagamento</small></span></a>
       <ul class="selos">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro pela Hotmart</li>
@@ -317,22 +329,23 @@ footer{background:var(--ink);color:#E6D9DC;padding:44px 0;font-size:15px}footer 
       <div class="dv"><h4>Antes de clicar</h4><dl>
         <div><dt>Serve para o meu concurso?</dt><dd>Serve para a parte de enfermagem e de SUS, técnico ou enfermeiro. Não traz português, informática, raciocínio lógico nem teorias de enfermagem. Confira o que o seu edital cobra.</dd></div>
         <div><dt>E se eu não gostar?</dt><dd>Você tem 15 dias para pedir o dinheiro de volta, direto na Hotmart.</dd></div>
-        <div><dt>Como eu recebo?</dt><dd>O acesso chega no seu e-mail assim que o pagamento é aprovado: cinco livros em PDF e o simulador.</dd></div>
+        <div><dt>Como eu recebo?</dt><dd>O acesso chega no seu e-mail assim que o pagamento é aprovado: cinco livros em PDF e o simulador. Prefere pelo WhatsApp? <a href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Comprei%20o%20Super%20Manual%20de%20Enfermagem%20e%20quero%20receber%20pelo%20WhatsApp." target="_blank" rel="noopener">Chame a editora</a> depois da compra e enviamos os arquivos por lá.</dd></div>
         <div><dt>É seguro pagar?</dt><dd>O pagamento é feito na Hotmart. Os dados do seu cartão ficam com a Hotmart, não com a gente.</dd></div>
       </dl><a href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Super%20Manual%20de%20Enfermagem." target="_blank" rel="noopener">Dúvida? Chame no WhatsApp</a></div>
   </div>
   <div class="gar"><b>15<small>DIAS</small></b><div><h3>Garantia de 15 dias</h3><p>Não gostou? Peça o reembolso pela Hotmart em até 15 dias e receba <strong>100% do valor de volta</strong>.</p></div></div>
 </div></section>
 
-<section class="duv"><div class="w">
+<section class="duv" id="duvidas"><div class="w">
   <h2>Outras dúvidas</h2>
   <div class="lista">
     <details><summary>O Super Manual traz a lei inteira?</summary><p>Não. Traz os pontos das leis e normas que a prova cobra, cada um com o artigo indicado. O texto completo é gratuito no site oficial.</p></details>
     <details><summary>Ensina a cuidar do paciente?</summary><p>É estudo para a prova. Traz as técnicas e a clínica como estão nos guias oficiais, com a fonte. No trabalho, vale o protocolo do serviço e a orientação do enfermeiro.</p></details>
+    <details><summary>Por quanto tempo terei acesso?</summary><p>O acesso é vitalício. Os PDFs são seus: baixe e guarde no celular ou no computador. O simulador abre no navegador, pelo endereço que vem junto com o material.</p></details>
     <details><summary>De onde vêm as respostas?</summary><p>Das leis e dos guias do Planalto, do Ministério da Saúde, da Anvisa, do Cofen, do Coren-SP, do DeCS/BVS e, na instrumentação cirúrgica, da USP e da UFSC. Lidos em dezembro de 2026.</p></details>
   </div>
   <p class="fala">Ficou com dúvida? <a href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Super%20Manual%20de%20Enfermagem." target="_blank" rel="noopener">Pergunte à editora no WhatsApp</a> antes de comprar.</p>
-  <div class="fim"><a class="btn" href="https://pay.hotmart.com/C108949413W?offDiscount=SUPER1997">Quero o Super Manual com desconto</a></div>
+  <div class="fim"><a class="btn" href="https://pay.hotmart.com/C108949413W?offDiscount=SUPER1997">Quero receber meu kit completo com desconto</a></div>
 </div></section>
 
 <section class="zap"><div class="w">
