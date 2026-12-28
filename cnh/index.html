@@ -79,61 +79,49 @@ mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 94%,transp
 .vsl-box video{display:block;width:100%;height:100%;object-fit:cover}
 .vsl-som{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:0;border-radius:999px;padding:12px 18px;font:700 15px/1 var(--sans);color:var(--n);background:var(--y);box-shadow:0 8px 22px rgba(7,27,61,.45);cursor:pointer;animation:chama 1.5s ease-in-out infinite}
 @keyframes chama{50%{transform:translateX(-50%) scale(1.06)}}
-.gancho{max-width:480px;margin:22px auto 18px;font:500 17px/1.45 var(--sans)}
-.gancho b{color:var(--az)}
-.abre .btn{width:min(100%,440px)}
-.mini3{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:18px 0 0;padding:0;font:600 13.5px/1.3 var(--sans);color:var(--mu)}
-.mini3 li{display:flex;align-items:center;gap:6px}
-.mini3 .i{color:var(--ok)}
-.zapc{display:inline-flex;align-items:center;gap:12px;margin-top:20px;padding:9px 20px 9px 9px;border:1px solid var(--li);border-radius:999px;background:#fff;text-decoration:none;text-align:left;font:500 13px/1.3 var(--sans);color:var(--mu);box-shadow:0 14px 30px -18px rgba(7,27,61,.5)}
-.zapc b{display:block;color:var(--n);font-size:15px}
 .zb{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#25D366}
 .zb svg{width:23px;height:23px;fill:#fff}
 
-/* faixa "quem responde por esta página" */
-.conf{background:var(--n);color:#fff;padding:26px 0}
-.conf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.conf li{display:flex;align-items:center;gap:13px}
-.conf .i{width:42px;height:42px;padding:9px;border-radius:11px;background:rgba(255,194,14,.16);color:var(--y)}
-.conf b{display:block;font:700 15.5px/1.25 var(--sans)}
-.conf small{display:block;margin-top:2px;font-size:13px;line-height:1.3;color:#C7D5EE}
+/* comparação */
+.vs{display:grid;grid-template-columns:1fr 1.12fr;gap:18px;max-width:980px;margin:0 auto;align-items:stretch}
+.vs>div{padding:28px 28px 30px;border-radius:22px}
+.vs h3{font-size:21px;margin-bottom:16px}
+.vs ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font:500 16.5px/1.42 var(--sans)}
+.vs li{position:relative;padding-left:32px}
+.vs li::before{content:"";position:absolute;left:0;top:.08em;width:21px;height:21px;border-radius:50%}
+.ruim{background:var(--bg);color:var(--mu)}.ruim h3{color:var(--mu)}
+.ruim li::before{background:linear-gradient(#fff,#fff) center/11px 2.5px no-repeat #B9C3D4}
+.bom{background:var(--n);color:#DCE5F5;box-shadow:0 30px 60px -34px rgba(7,27,61,.8),0 0 0 4px var(--y)}.bom h3{color:var(--y)}.bom b{color:#fff}
+.bom li::before{background:#1FAE55}
+.bom li::after{content:"";position:absolute;left:6px;top:.42em;width:9px;height:5px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
 
-/* você não está só */
-.dois{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:end;margin-bottom:36px}
-.dois .lead{font-size:18px;line-height:1.55;color:var(--mu)}
-.dores{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.dores li{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--li);border-radius:16px;background:var(--bg);font:600 16px/1.35 var(--sans)}
-.dores .i{width:44px;height:44px;padding:10px;border-radius:12px;background:#fff;color:var(--az);box-shadow:0 0 0 1px var(--li)}
-.fecho{max-width:680px;margin:34px auto 0;text-align:center;font:800 clamp(20px,2.5vw,27px)/1.3 var(--tit);letter-spacing:-.015em}
-.fecho span{display:block;color:var(--az)}
+/* uma questão para responder na hora */
+.qz{max-width:680px;margin:0 auto;padding:28px;border-radius:22px;background:#fff;box-shadow:0 30px 60px -40px rgba(7,27,61,.6),0 0 0 1px var(--li)}
+.qp{font:700 20px/1.35 var(--sans)}
+.qo{display:grid;gap:10px;margin-top:18px}
+.qo button{padding:15px 18px;border:2px solid var(--li);border-radius:13px;background:#fff;color:var(--n);font:600 16.5px/1.3 var(--sans);text-align:left;cursor:pointer}
+.qo button:hover:enabled,.qo button:focus-visible{border-color:var(--az)}
+.qo .certa{border-color:var(--ok);background:#E9F8EF}.qo .errada{border-color:#D92D20;background:#FDEDEB}
+.qr{margin-top:18px;font-size:16px;line-height:1.5}.qr>b{font:800 22px/1.2 var(--tit)}.qr p{margin-top:6px}.qr .qm{font-weight:700}
+.qr .btn{width:100%;margin-top:16px}
 
-/* como funciona */
-.como{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
-.como>img{display:block;width:100%;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent)}
-.passos{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.passos li{display:grid;grid-template-columns:auto 1fr;column-gap:24px;align-items:center;padding:22px 24px 22px 26px;border-radius:20px;background:#fff;box-shadow:0 24px 50px -38px rgba(7,27,61,.55),0 0 0 1px var(--li)}
-.placa{grid-row:span 2;display:grid;place-items:center;width:48px;height:48px;margin:5px;border-radius:10px;background:var(--y);border:3px solid var(--n);transform:rotate(45deg)}
-.placa b{font:800 22px/1 var(--tit);transform:rotate(-45deg)}
-.passos h3{font-size:19.5px;align-self:end}
-.passos p{margin-top:5px;align-self:start;font-size:15.5px;line-height:1.5;color:var(--mu)}
-.nums{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:20px;background:#fff;box-shadow:0 24px 50px -38px rgba(7,27,61,.55),0 0 0 1px var(--li)}
-.nums li{padding:24px 10px 22px;text-align:center;border-left:1px solid var(--li)}
-.nums li:first-child{border-left:0}
-.nums b{display:block;font:800 clamp(28px,3.4vw,42px)/1 var(--tit);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.nums b::after{content:"";display:block;width:28px;height:4px;margin:10px auto 8px;border-radius:2px;background:var(--y)}
-.nums span{font-size:13.5px;line-height:1.3;color:var(--mu)}
+/* plano de 14 dias */
+.pl{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:stretch}
+.pl figure{position:relative;margin:0;min-height:420px;border-radius:24px;overflow:hidden}
+.pl figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 40%}
+.pl figcaption{position:absolute;inset:auto 0 0;padding:90px 26px 24px;background:linear-gradient(transparent,rgba(7,27,61,.94));color:#fff;font:600 17px/1.35 var(--sans)}
+.pl figcaption b{display:block;font:800 24px/1.2 var(--tit);color:var(--y)}
+.pl ol{list-style:none;margin:0;padding:0}
+.pl li{position:relative;display:grid;grid-template-columns:128px 1fr;gap:18px;align-items:center;padding:11px 0}
+.pl li>b{padding:10px 8px;border-radius:10px;background:var(--y);text-align:center;font:800 15px/1.2 var(--tit);white-space:nowrap}
+.pl li:not(.ult)::after{content:"";position:absolute;left:63px;top:calc(50% + 22px);bottom:calc(-50% + 22px);width:3px;background:var(--y2)}
+.pl .ult>b{background:var(--n);color:#fff}
+.pl h3{font-size:18.5px}.pl p{margin-top:2px;font-size:15.5px;line-height:1.42;color:var(--mu)}
+.folga{max-width:760px;margin:28px auto 0;text-align:center;font:700 17px/1.45 var(--sans)}
 
-/* quem está por trás */
-.quem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.quem article{padding:28px 26px;border-radius:20px;background:#fff;border:1px solid var(--li);box-shadow:0 24px 50px -40px rgba(7,27,61,.5)}
-.quem .i{width:48px;height:48px;padding:11px;margin-bottom:18px;border-radius:13px;background:var(--y2);color:var(--n)}
-.quem h3{font-size:19px}
-.quem p{margin-top:8px;font-size:15.5px;line-height:1.55;color:var(--mu)}
-.quem p b{color:var(--n)}
-.lk{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font:700 14.5px/1.3 var(--sans);color:var(--az);text-decoration:none}
-.lk:hover,.lk:focus-visible{text-decoration:underline}
+/* segurança, no fim da página */
+.seg{padding:46px 0}.seg h2{margin-bottom:22px;text-align:center;font-size:24px}
 .franco{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 0;padding:15px 20px;border-radius:14px;background:var(--y2);font:600 15px/1.4 var(--sans)}
-.confira{margin:40px 0 16px;text-align:center;font:700 16px/1.4 var(--sans)}
 .verif{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .verif a{display:flex;align-items:center;gap:12px;height:100%;padding:15px 16px;border:1px solid var(--li);border-radius:14px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s}
 .verif a:hover,.verif a:focus-visible{transform:translateY(-3px);border-color:var(--ok)}
@@ -228,14 +216,9 @@ mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 94%,transp
 
 @media(max-width:900px){
   .menu a:not(.btn){display:none}
-  .conf ul{grid-template-columns:1fr 1fr;gap:18px 14px}
-  .dois{grid-template-columns:1fr;gap:14px;margin-bottom:26px}
-  .dores,.quem,.como{grid-template-columns:1fr}
-  .como>img{display:none}
-  .dores{gap:8px}.dores li{padding:12px 14px;font-size:15.5px}.dores .i{width:40px;height:40px;padding:9px}
-  .passos{gap:10px}.passos li{column-gap:20px;padding:18px 18px 18px 20px}
-  .placa{width:44px;height:44px;margin:4px}.placa b{font-size:20px}.passos h3{font-size:18.5px}
-  .quem{gap:12px}.quem article{display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding:20px}.quem .i{grid-row:span 3;width:44px;height:44px;padding:10px;margin:0}
+  .vs{grid-template-columns:1fr;gap:12px}.vs>div{padding:22px 20px 24px}
+  .pl{grid-template-columns:1fr;gap:20px}.pl figure{min-height:0;aspect-ratio:16/11}.pl figure img{object-position:50% 38%}.pl figcaption{padding:60px 18px 16px;font-size:15.5px}.pl figcaption b{font-size:20px}
+  .pl li{grid-template-columns:104px 1fr;gap:14px}.pl li>b{font-size:13.5px}.pl li:not(.ult)::after{left:51px}
   .verif{grid-template-columns:1fr 1fr}
   .of4{grid-template-columns:minmax(0,1fr);border-radius:22px}
   .lado{padding:26px 14px 18px}.lado>img{width:calc(100% + 28px);margin-inline:-14px}
@@ -253,15 +236,13 @@ mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 94%,transp
   .tb{font-size:11.5px}.tb .so{display:none}.tb span+span::before{margin:0 8px 1px}
   .topo-in{height:58px}.marca svg{width:36px;height:36px}.marca span{font-size:13.5px}.marca small{font-size:9.5px}
   .abre{padding:22px 0 40px}
-  .conf{padding:22px 0}.conf .i{width:36px;height:36px;padding:8px}.conf b{font-size:14px}.conf small{font-size:12px}.conf li{gap:10px}
-  .nums{grid-template-columns:repeat(6,minmax(0,1fr))}.nums li{grid-column:span 2;padding:18px 6px 16px}
-  .nums li:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--li)}.nums li:nth-child(4){border-left:0}
   .franco{align-items:flex-start;text-align:left;padding:14px 16px;font-size:14.5px}
   .verif a{padding:13px 12px;gap:9px}.verif b{font-size:13.5px}
   .of4 .btn{padding-inline:12px;font-size:16.5px}
   .preco{font-size:68px}
   .zap{padding:0;right:14px;bottom:14px}.zap span{display:none}.zap .zb{width:54px;height:54px}.zap .zb svg{width:29px;height:29px}
   .barra .zap{bottom:84px}
+  .qz{padding:20px 16px}.qp{font-size:18.5px}
 }
 @media(max-width:379px){.tb{font-size:10.5px}.marca small{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vsl-som,.balao,#desconto::before{animation:none}.btn,.verif a{transition:none}}
@@ -302,15 +283,15 @@ mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 94%,transp
   <a class="marca" href="./" aria-label="Manual da Primeira Habilitação, Edições Liberna: início">
     <svg viewBox="0 0 40 40" aria-hidden="true"><g id="logo"><rect x="7.200" y="7.200" width="25.600" height="25.600" rx="4.500" transform="rotate(45 20 20)" fill="#FFC20E" stroke="#0B2A5B" stroke-width="2.600"/><path d="M14.500 25V15.500l5.500 6.500 5.500-6.500V25" fill="none" stroke="#0B2A5B" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
     <span><small>Edições Liberna</small>Manual da <span class="so-g">Primeira</span><span class="so-p">1ª</span> Habilitação</span></a>
-  <nav class="menu"><a href="#como">Como funciona</a><a href="#quem">Quem faz</a><a href="#duvidas">Dúvidas</a>
+  <nav class="menu"><a href="#plano">Plano de 14 dias</a><a href="#comprar">O que vem no pacote</a><a href="#duvidas">Dúvidas</a>
     <a class="btn mini compra" href="#" data-o="site-topo" data-e="compra-topo"><span>Comprar<span class="so-g"> com desconto</span></span></a></nav>
 </div></header>
 
 <main>
 <section class="abre" id="vsl"><div class="wrap">
-  <p class="selo-ed">Edição 2027 · regra nova</p>
-  <h1>Estude para passar na <mark>prova teórica do DETRAN</mark> de primeira</h1>
-  <p class="sub">O manual é o seu material de estudo. O resto continua igual: DETRAN, exames, aulas práticas e prova.</p>
+  <p class="selo-ed">Primeira CNH · Edição 2027</p>
+  <h1>Estude toda a matéria da prova do DETRAN <mark>em 14 dias</mark>, com 1 hora por dia</h1>
+  <p class="sub">Do zero, sozinho e pelo celular. É só seguir o plano do dia.</p>
   <div class="vsl-box">
     <video id="vsl-video" autoplay muted playsinline loop preload="auto"></video>
     <button class="vsl-som" id="vsl-som" type="button"><svg class="i"><use href="#som"/></svg><span id="vsl-som-t">Toque para ouvir</span></button>
@@ -319,80 +300,51 @@ mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 94%,transp
   (() => { const h = matchMedia("(min-width: 900px)").matches, v = document.getElementById("vsl-video");
     if (h) { v.parentElement.classList.add("h"); document.getElementById("vsl-som-t").textContent = "Clique para ouvir"; }
     v.poster = h ? "apresentacao-h-capa.jpg" : "apresentacao-capa.jpg"; v.src = h ? "apresentacao-h.mp4" : "apresentacao.mp4"; })();</script>
-  <ul class="mini3">
-    <li><svg class="i"><use href="#raio"/></svg>Acesso na hora pelo e-mail</li>
-    <li><svg class="i"><use href="#escudo"/></svg>15 dias de garantia</li>
-    <li><svg class="i"><use href="#cadeado"/></svg>Pagamento pela Hotmart</li>
-  </ul>
 </div></section>
 
-<section class="conf" aria-label="Quem responde por esta página"><div class="wrap">
-  <ul>
-    <li><svg class="i"><use href="#livro"/></svg><span><b>Edições Liberna</b><small>Editora do manual</small></span></li>
-    <li><svg class="i"><use href="#balanca"/></svg><span><b>Escrito por advogado</b><small>OAB/MS 31.927</small></span></li>
-    <li><svg class="i"><use href="#cartao"/></svg><span><b>Compra pela Hotmart</b><small>Pix, cartão ou boleto</small></span></li>
-    <li><svg class="i"><use href="#escudo"/></svg><span><b>15 dias de garantia</b><small>Não gostou, devolvemos</small></span></li>
-  </ul>
-</div></section>
-
-<section class="sec" id="identificacao"><div class="wrap">
-  <div class="dois">
-    <div class="rev"><p class="eye">Você não está só</p><h2>Vai tirar a primeira CNH e <mark>não sabe por onde começar?</mark></h2></div>
-    <p class="lead rev">São seis matérias, dezenas de assuntos e mais de cem placas. Sem um caminho, a pessoa lê um pouco de tudo e chega na prova insegura.</p>
+<!-- Ordem de 28/12/2026 (Nômade: vídeo, dor, produto, oferta, acordo, dúvidas; Ladeira: comparação, ganho rápido, método). Segurança e pagamento só no fim da página. -->
+<section class="sec" id="comparacao"><div class="wrap">
+  <div class="sec-h rev"><p class="eye">Vai tirar a primeira CNH?</p><h2>O difícil não é estudar. <mark>É não saber por onde começar.</mark></h2>
+    <p>A prova tem 30 questões e você precisa acertar 20. Veja a diferença entre estudar solto e estudar com um caminho.</p></div>
+  <div class="vs rev">
+    <div class="ruim"><h3>Estudando solto</h3><ul>
+      <li>Lê um pouco de tudo e não sabe o que falta.</li>
+      <li>Decora a resposta e erra quando a pergunta muda.</li>
+      <li>Confunde uma placa com a outra.</li>
+      <li>Marca a prova sem saber se está pronto.</li></ul></div>
+    <div class="bom"><h3>Com o manual</h3><ul>
+      <li>Abre no dia e sabe <b>o que ler e o que treinar</b>.</li>
+      <li>Entende a regra: são <b>225 questões com a resposta explicada</b>.</li>
+      <li>Vê <b>120 placas com imagem</b>, uma por uma.</li>
+      <li>Faz <b>3 simulados de 30 questões</b> e mede seus acertos antes de marcar.</li></ul></div>
   </div>
-  <ul class="dores rev">
-    <li><svg class="i"><use href="#lei"/></svg>Nunca estudou as leis de trânsito.</li>
-    <li><svg class="i"><use href="#placa"/></svg>Acha as placas muito parecidas.</li>
-    <li><svg class="i"><use href="#relogio"/></svg>Tem pouco tempo para estudar.</li>
-    <li><svg class="i"><use href="#duvida"/></svg>Não sabe o que mais cai na prova.</li>
-    <li><svg class="i"><use href="#repete"/></svg>Decora respostas sem entender a regra.</li>
-    <li><svg class="i"><use href="#agenda"/></svg>Tem medo de reprovar e ter de remarcar.</li>
-  </ul>
-  <p class="fecho rev">Não é falta de capacidade.<span>É falta de um caminho organizado.</span></p>
 </div></section>
 
-<section class="sec cinza" id="como"><div class="wrap">
-  <div class="sec-h rev"><p class="eye">Como funciona</p><h2>Do zero até o dia da prova, <mark>em três passos</mark></h2></div>
-  <div class="como rev">
-  <img src="kit-passos.jpg?v=3" width="1200" height="720" loading="lazy" alt="O Manual da Primeira Habilitação com os cinco bônus: Guia do Instrutor, Mecânica Sem Mistério, Placas na Mão, Simulador e Resumão em Áudio no celular">
-  <ol class="passos">
-    <li><i class="placa"><b>1</b></i><h3>Receba na hora</h3><p>No Pix e no cartão, o acesso chega no seu e-mail em seguida. Prefere o WhatsApp? A editora envia por lá.</p></li>
-    <li><i class="placa"><b>2</b></i><h3>Siga o plano de 14 dias</h3><p>Uma hora por dia, uma matéria por vez, começando do zero.</p></li>
-    <li><i class="placa"><b>3</b></i><h3>Treine no formato da prova</h3><p>Simulados de 30 questões, com tempo, até você acertar 20 ou mais.</p></li>
-  </ol>
+<section class="sec cinza" id="teste"><div class="wrap">
+  <div class="sec-h rev"><p class="eye">Faça uma agora</p><h2>Você acerta esta?</h2></div>
+  <div class="qz rev" id="qz">
+    <p class="qp">Dirigir usando fones nos ouvidos, ligados ao som ou ao celular, é infração:</p>
+    <div class="qo"><button type="button">Leve</button><button type="button" data-ok>Média</button><button type="button">Gravíssima</button><button type="button">Não é infração, se o volume for baixo</button></div>
+    <div class="qr" id="qr" aria-live="polite" hidden><b id="qv"></b><p>É infração <b>média</b>, com multa. O fone atrapalha você a ouvir buzina e sirene. Está no art. 252, VI, do Código de Trânsito.</p>
+      <p class="qm">No manual são 225 questões assim: pergunta, resposta certa e o porquê.</p>
+      <a class="btn" href="#comprar">Quero as 225 questões →</a></div>
   </div>
-  <ul class="nums rev">
-    <li><b data-n="119">119</b><span>páginas</span></li>
-    <li><b data-n="6">6</b><span>matérias explicadas</span></li>
-    <li><b data-n="225">225</b><span>questões comentadas</span></li>
-    <li><b data-n="120">120</b><span>placas com imagem</span></li>
-    <li><b data-n="3">3</b><span>simulados completos</span></li>
-  </ul>
 </div></section>
 
-<section class="sec" id="quem"><div class="wrap">
-  <div class="sec-h rev"><p class="eye">Quem está por trás</p><h2>Material de editora, <mark>conferido na lei</mark></h2></div>
-  <div class="quem rev">
-    <!-- Autoria aprovada pelo usuário em 12/12/2026: "atuação em Direito de Trânsito", e não "especialista", que na OAB pede título. -->
-    <article><svg class="i"><use href="#balanca"/></svg><h3>Escrito por advogado</h3>
-      <p><b>Ricardo de Freitas, advogado (OAB/MS 31.927)</b>, com atuação em Direito de Trânsito. Cada resposta traz o artigo do Código de Trânsito.</p>
-      <a class="lk" href="https://www.instagram.com/ricardofreiitas.adv/" target="_blank" rel="noopener">Ver o perfil do autor →</a></article>
-    <article><svg class="i"><use href="#livro"/></svg><h3>Publicado pela Edições Liberna</h3>
-      <p>Editora digital com catálogo próprio e atendimento por WhatsApp e e-mail. Você fala com gente de verdade.</p>
-      <a class="lk" href="https://edicoesliberna.com.br/" target="_blank" rel="noopener">Conhecer a editora →</a></article>
-    <article><svg class="i"><use href="#lei"/></svg><h3>Baseado na regra oficial</h3>
-      <p>Código de Trânsito Brasileiro e Resolução nº 1.020/2025 do Contran, a regra nova da primeira habilitação.</p>
-      <a class="lk" href="https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao10202025.pdf" target="_blank" rel="noopener">Ler a resolução no gov.br →</a></article>
+<section class="sec" id="plano"><div class="wrap">
+  <div class="sec-h rev"><p class="eye">O plano de 14 dias</p><h2>Você abre o manual e <mark>já sabe o que fazer hoje</mark></h2></div>
+  <div class="pl rev">
+    <figure><img src="hero.jpg" width="1000" height="1198" loading="lazy" alt="Mulher sorrindo ao volante de um carro"><figcaption>Primeiro a prova.<b>Depois, o seu lugar ao volante.</b></figcaption></figure>
+    <ol>
+      <li><b>Dias 1 a 3</b><div><h3>Leis de trânsito</h3><p>Velocidade, ultrapassagem, infrações e pontos.</p></div></li>
+      <li><b>Dias 4 e 5</b><div><h3>Sinalização e placas</h3><p>As 120 placas com imagem e 40 questões só delas.</p></div></li>
+      <li><b>Dias 6 a 9</b><div><h3>As outras matérias</h3><p>Direção defensiva, primeiros socorros, meio ambiente e mecânica básica.</p></div></li>
+      <li><b>Dia 10</b><div><h3>Revisão</h3><p>Você refaz só as questões que errou.</p></div></li>
+      <li><b>Dias 11 a 13</b><div><h3>Um simulado por dia</h3><p>30 questões, como na prova. A meta é acertar 24.</p></div></li>
+      <li class="ult"><b>Dia 14</b><div><h3>Resumão e descanso</h3><p>A lista do dia da prova, para não esquecer nada.</p></div></li>
+    </ol>
   </div>
-  <p class="franco rev"><svg class="i"><use href="#placa"/></svg><span>Site particular de material de estudo. Não é o DETRAN nem um site do governo.</span></p>
-  <!-- Selos só com link que a pessoa confere sozinha (12/12/2026). "Site Blindado" NÃO entra: é serviço pago de terceiro, e usar a marca sem contrato seria selo falso. -->
-  <p class="confira rev">Não precisa acreditar só na nossa palavra. Confira você mesmo:</p>
-  <ul class="verif rev">
-    <li><a href="https://transparencyreport.google.com/safe-browsing/search?url=edicoesliberna.com.br" target="_blank" rel="noopener"><svg class="i"><use href="#escudo"/></svg><span><b>Google Navegação Segura</b><em>Conferir no Google →</em></span></a></li>
-    <li><a href="https://www.ssllabs.com/ssltest/analyze.html?d=edicoesliberna.com.br" target="_blank" rel="noopener"><svg class="i"><use href="#cadeado"/></svg><span><b>Conexão criptografada</b><em>Testar o certificado →</em></span></a></li>
-    <li><a href="https://hotmart.com/pt-br" target="_blank" rel="noopener"><svg class="i"><use href="#cartao"/></svg><span><b>Pagamento pela Hotmart</b><em>Conhecer a Hotmart →</em></span></a></li>
-    <li><a href="https://refund.hotmart.com/" target="_blank" rel="noopener"><svg class="i"><use href="#selo"/></svg><span><b>Garantia de 15 dias</b><em>Ver onde pedir →</em></span></a></li>
-  </ul>
+  <p class="folga rev">Tem pressa? Faça dois dias do plano por dia e termine em uma semana.</p>
 </div></section>
 
 <section class="sec" id="comprar"><div class="wrap">
@@ -454,6 +406,18 @@ mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 94%,transp
   <a class="btn grande compra rev" href="#" data-o="site-final" data-e="compra-final">Quero começar hoje com desconto →</a>
   <p class="micro">Acesso na hora pelo e-mail · Pagamento único · 15 dias de garantia</p>
 </div></section>
+
+<section class="sec seg" id="seguranca"><div class="wrap">
+  <h2 class="rev">Compra segura</h2>
+  <!-- Selos só com link que a pessoa confere sozinha (12/12/2026). "Site Blindado" NÃO entra: é serviço pago de terceiro, e usar a marca sem contrato seria selo falso. -->
+  <ul class="verif rev">
+    <li><a href="https://hotmart.com/pt-br" target="_blank" rel="noopener"><svg class="i"><use href="#cartao"/></svg><span><b>Pagamento pela Hotmart</b><em>Pix, cartão ou boleto →</em></span></a></li>
+    <li><a href="https://refund.hotmart.com/" target="_blank" rel="noopener"><svg class="i"><use href="#selo"/></svg><span><b>15 dias de garantia</b><em>Ver onde pedir →</em></span></a></li>
+    <li><a href="https://transparencyreport.google.com/safe-browsing/search?url=edicoesliberna.com.br" target="_blank" rel="noopener"><svg class="i"><use href="#escudo"/></svg><span><b>Google Navegação Segura</b><em>Conferir no Google →</em></span></a></li>
+    <li><a href="https://www.ssllabs.com/ssltest/analyze.html?d=edicoesliberna.com.br" target="_blank" rel="noopener"><svg class="i"><use href="#cadeado"/></svg><span><b>Conexão criptografada</b><em>Testar o certificado →</em></span></a></li>
+  </ul>
+  <p class="franco rev"><svg class="i"><use href="#placa"/></svg><span>Site particular de material de estudo. Não é o DETRAN nem um site do governo. O conteúdo segue o Código de Trânsito e a <a href="https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao10202025.pdf" target="_blank" rel="noopener">Resolução 1.020/2025 do Contran</a>.</span></p>
+</div></section>
 </main>
 
 <footer class="rodape"><div class="wrap">
@@ -489,7 +453,7 @@ document.querySelectorAll("a.compra").forEach(a => {
   else if (a.getAttribute("href") === "#") a.href = "#comprar";
 });
 // Barra de compra fixa: aparece depois do vídeo do topo e some quando a oferta ou a chamada final estão na tela. O WhatsApp flutuante sobe para não ficar
-// embaixo dela e some enquanto o vídeo do topo está na tela (ali já existe o cartão do WhatsApp, e o botão cobriria o texto).
+// embaixo dela e some enquanto o vídeo do topo está na tela (dono, 28/12/2026: no vídeo, nada de botão nem WhatsApp).
 const fixo = document.getElementById("fixo"), alvos = [document.getElementById("comprar"), document.getElementById("final")], vsl = document.getElementById("vsl");
 const naTela = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
 const barras = () => {
@@ -517,6 +481,15 @@ if (matchMedia("(min-width: 900px)").matches) {
   vv.muted = false;
   vv.play().then(() => { somLigado = true; vv.loop = false; vv.controls = true; vs.remove(); registra("vsl-som-auto"); }).catch(mudo);
 }
+// Uma questão da prova: marca a certa, mostra o porquê e conta uma resposta por visita.
+document.querySelectorAll("#qz button").forEach((b, _, todas) => b.onclick = () => {
+  todas.forEach(o => { o.disabled = true; if ("ok" in o.dataset) o.classList.add("certa"); });
+  const acertou = "ok" in b.dataset;
+  if (!acertou) b.classList.add("errada");
+  document.getElementById("qv").textContent = acertou ? "Certo!" : "Quase. A certa é média.";
+  document.getElementById("qr").hidden = false;
+  registra("q1");
+});
 // Tempo na página (só com a aba à vista): o contador mostra quantos chegam a 10, 20, 40 e 90 s.
 let seg = 0;
 setInterval(() => {
