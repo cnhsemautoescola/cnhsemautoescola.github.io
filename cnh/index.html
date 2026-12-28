@@ -49,6 +49,10 @@ mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 94%,transp
 .btn.grande{width:100%;padding:19px 18px;font-size:17.5px}
 .btn.cheio{background:linear-gradient(#2E6BEA,#1A56DB);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 28px -12px rgba(26,86,219,.75)}
 .btn small{display:block;margin-top:4px;font-size:13.5px;font-weight:600}
+/* bolinha amarela neon que chama para o botão verde (dono, 28/12/2026) */
+#desconto{gap:18px}
+#desconto::before{content:"";flex:none;width:15px;height:15px;border-radius:50%;background:#FFF04D;box-shadow:0 0 6px 2px #FFE100,0 0 20px 8px rgba(255,225,0,.75);animation:neon .8s ease-in-out infinite alternate}
+@keyframes neon{from{transform:scale(.8);box-shadow:0 0 3px 1px #FFE100,0 0 6px 2px rgba(255,225,0,.35)}to{transform:scale(1.15)}}
 
 /* barra de confiança e topo */
 .tb{background:var(--n2);color:#fff;font:600 12.5px/34px var(--sans);text-align:center;white-space:nowrap;overflow:hidden}
@@ -258,17 +262,17 @@ mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 94%,transp
   .barra .zap{bottom:84px}
 }
 @media(max-width:379px){.tb{font-size:10.5px}.marca small{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vsl-som,.balao{animation:none}.btn,.verif a{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vsl-som,.balao,#desconto::before{animation:none}.btn,.verif a{transition:none}}
 </style>
 <!-- Meta Pixel -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2790073064724013');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Manual da Primeira Habilitação',value:57.00,currency:'BRL'});</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2790073064724013');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Manual da Primeira Habilitação',value:37.00,currency:'BRL'});</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2790073064724013&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 <!-- REGRAS DESTA PÁGINA (histórico completo em regras/cnh-vendas.md; versões anteriores em antigo-*/):
      - Público: quem vai tirar a PRIMEIRA habilitação. O Manual é o material de estudo da prova teórica; a autoescola e o DETRAN continuam. Nunca prometer aprovação.
-     - Sem preço debaixo do vídeo. R$ 57,00 só na oferta; o valor com desconto (cupom, config.js) NÃO aparece na página. Só o botão azul (data-cheio) vai sem cupom.
-     - Sem "Grátis". Preço riscado só na soma da oferta, com balão (dono, 28/12/2026): R$ 106,70 = 57,00 + 19,90 + 14,90 + 14,90, preço de cada um na Hotmart (9152592, 9179743, 9239725, 9239760); balão = 1 - 57/106,70 = 46% (para baixo). Mudou um preço lá = refazer aqui. Sem páginas de dentro do Manual, sem lista das partes e sem repetir os bônus fora da oferta (dono, 27/12/2026).
+     - Sem preço debaixo do vídeo. R$ 37,00 só na oferta; o valor com desconto (cupom, config.js) NÃO aparece na página. Só o botão azul (data-cheio) vai sem cupom.
+     - Sem "Grátis". Preço riscado só na soma da oferta, com balão (dono, 28/12/2026): R$ 86,70 = 37,00 + 19,90 + 14,90 + 14,90, preço de cada um na Hotmart (9152592, 9179743, 9239725, 9239760); balão = 1 - 37/86,70 = 57% (para baixo). Mudou um preço lá = refazer aqui. Sem páginas de dentro do Manual, sem lista das partes e sem repetir os bônus fora da oferta (dono, 27/12/2026).
      - Sem emoji; sem depoimento enquanto não houver comprador real com autorização; selos só com link que a pessoa confere sozinha.
      - Entrega pelo WhatsApp é feita à mão pela editora: não escrever "na hora" para o WhatsApp.
      - Não tirar o visitas.js (painel do dono) nem o pixel. -->
@@ -409,9 +413,9 @@ mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 94%,transp
       <div class="cab"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><p><b>Sua CNH começa pela <em>prova teórica</em></b>Estude do zero, no seu tempo, pelo celular ou computador.</p></div>
       <h3>Tudo em um só pacote</h3>
       <ul class="ok4"><li>1 manual e 3 bônus</li><li>Plano de estudo de 14 dias</li><li>Acesso na hora, pelo e-mail</li><li>Garantia de 15 dias</li></ul>
-      <div class="soma"><p><span>Comprando cada um separado</span><s>R$ 106,70</s></p><small>Manual R$ 57,00 + Simulador R$ 19,90 + Áudios R$ 14,90 + Guia R$ 14,90</small></div>
+      <div class="soma"><p><span>Comprando cada um separado</span><s>R$ 86,70</s></p><small>Manual R$ 37,00 + Simulador R$ 19,90 + Áudios R$ 14,90 + Guia R$ 14,90</small></div>
       <p class="por">Você leva tudo por</p>
-      <p class="preco"><small>R$</small><span>57<i>,00</i></span><b class="balao">46%<em>de desconto</em></b></p>
+      <p class="preco"><small>R$</small><span>37<i>,00</i></span><b class="balao">57%<em>de desconto</em></b></p>
       <p class="pgv"><span>Pagamento único</span><b><svg class="i"><use href="#infinito"/></svg>Acesso vitalício</b></p>
       <p class="garmini"><svg class="i"><use href="#escudo"/></svg>Não gostou? Em até 15 dias você pede o dinheiro de volta.</p>
       <a class="btn grande compra cheio" data-cheio href="#">Quero o Manual completo →</a>
