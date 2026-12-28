@@ -318,15 +318,12 @@ mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 94%,transp
   <script>// computador (tela larga) = vídeo horizontal grande; celular = vertical. Escolhido antes de baixar qualquer um.
   (() => { const h = matchMedia("(min-width: 900px)").matches, v = document.getElementById("vsl-video");
     if (h) { v.parentElement.classList.add("h"); document.getElementById("vsl-som-t").textContent = "Clique para ouvir"; }
-    v.poster = h ? "vsl-nomade-h-capa.jpg" : "vsl-nomade-capa.jpg"; v.src = h ? "vsl-nomade-h.mp4?v=20261224" : "vsl-nomade.mp4?v=20261224"; })();</script>
-  <p class="gancho">A prova tem <b>30 questões</b> e você precisa acertar <b>20</b>. Assista e veja como estudar do jeito certo em <b>14 dias</b>.</p>
-  <a class="btn grande compra" href="#" data-o="site-vsl" data-e="compra-vsl">Quero começar a estudar hoje →</a>
+    v.poster = h ? "apresentacao-h-capa.jpg" : "apresentacao-capa.jpg"; v.src = h ? "apresentacao-h.mp4" : "apresentacao.mp4"; })();</script>
   <ul class="mini3">
     <li><svg class="i"><use href="#raio"/></svg>Acesso na hora pelo e-mail</li>
     <li><svg class="i"><use href="#escudo"/></svg>15 dias de garantia</li>
     <li><svg class="i"><use href="#cadeado"/></svg>Pagamento pela Hotmart</li>
   </ul>
-  <a class="zapc" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Manual%20da%20Primeira%20Habilita%C3%A7%C3%A3o." target="_blank" rel="noopener" onclick="registra('whatsapp')"><i class="zb"><svg aria-hidden="true"><use href="#zap"/></svg></i><span>Dúvida antes de comprar?<b>WhatsApp (67) 98101-6297</b></span></a>
 </div></section>
 
 <section class="conf" aria-label="Quem responde por esta página"><div class="wrap">
