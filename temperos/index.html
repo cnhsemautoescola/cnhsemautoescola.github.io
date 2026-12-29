@@ -99,13 +99,18 @@ section{padding:34px 0}
 .linhas h4{font:700 19px/1.2 Fraunces,Georgia,serif;margin:4px 0 6px}
 .linhas p{font-size:14px;line-height:1.45;color:var(--mut)}
 .desliza{font:500 13px Inter;color:var(--mut);text-align:center;margin-top:10px}
-.passos{list-style:none;padding:0;counter-reset:p;max-width:760px}
-.passos li{counter-increment:p;position:relative;padding:0 0 20px 54px}
-.passos li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--pap2);color:var(--pap);font:700 16px/36px Inter;text-align:center}
-.passos li::after{content:"";position:absolute;left:17px;top:40px;bottom:4px;width:2px;background:var(--line)}
-.passos li:last-child{padding-bottom:0}.passos li:last-child::after{display:none}
-.passos b{display:block;font:700 17px/1.3 Inter;padding-top:6px}
-.passos span{display:block;font-size:15px;line-height:1.5;color:#3d3630;margin-top:2px}
+/* 7 passos (29/12/2026, dono pediu melhorar): painel verde, um cartão com ícone por passo, o 1º em destaque */
+.passos{list-style:none;padding:12px;counter-reset:p;display:grid;gap:8px;background:#16382C;border-radius:24px;box-shadow:0 24px 48px -30px rgba(22,56,44,.9)}
+.passos li{counter-increment:p;display:grid;grid-template-columns:46px 1fr;gap:13px;align-items:center;padding:13px 14px;border-radius:15px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#fff}
+.passos li>.i{box-sizing:content-box;width:24px;height:24px;padding:11px;border-radius:13px;background:#F4B92F;color:#16382C;stroke-width:2}
+.passos small{display:block;font:700 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:#F4B92F}
+.passos small::before{content:"Passo " counter(p)}
+.passos b{display:block;font:700 16.5px/1.25 Inter;margin-top:2px}
+.passos span{display:block;font-size:14px;line-height:1.45;color:#CFE0D6;margin-top:3px}
+.passos li:first-child{background:#F4B92F;border-color:#F4B92F;color:var(--ink)}
+.passos li:first-child>.i{background:#16382C;color:#F4B92F}
+.passos li:first-child small{color:#7A2B0E}.passos li:first-child small::after{content:" · comece aqui"}
+.passos li:first-child span{color:#3d3630}
 .nota{font-size:13px;color:var(--mut);text-align:center}
 
 /* conta */
@@ -134,23 +139,38 @@ section{padding:34px 0}
 .ok4{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:9px}
 .ok4 li{display:flex;gap:10px;align-items:center;font:500 15.5px/1.35 Inter}
 .ok4 .i{color:var(--ver)}
-.preco{margin:20px 0 14px}
-.preco small{display:block;font:700 16px Inter;margin-bottom:6px}
-.preco b{font:700 clamp(62px,17vw,84px)/1 Fraunces,serif;color:var(--ver);letter-spacing:-.03em;display:block}
-.preco b sup{font-size:.36em;vertical-align:top;position:relative;top:.5em;margin-right:4px}
-.preco span{font-size:14px;color:var(--mut)}
+/* preço menor (dono, 29/12/2026: "o 5,90 tá muito grande"). O riscado é o preço cobrado de 21 a 29/12/2026: se ficar velho, tirar. */
+.preco{margin:18px 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.preco small{flex:0 0 100%;font:700 15.5px Inter}
+.preco small s{color:var(--mut);font-weight:500}
+.preco b{font:700 clamp(44px,12vw,56px)/1 Fraunces,serif;color:var(--ver);letter-spacing:-.03em}
+.preco b sup{font-size:.4em;vertical-align:top;position:relative;top:.42em;margin-right:4px}
+.preco em{padding:5px 11px;border-radius:99px;background:var(--pap);color:#fff;font:700 13px/1.3 Inter}
+.pgv{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px;font:700 15.5px/1.2 Inter}
+.pgv b{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:99px;background:#F4B92F;font-size:17px}
+.pgv .i{width:23px;height:23px;stroke-width:2.3}
+.um{display:flex;gap:12px;align-items:center;background:var(--pap2);border-radius:14px;padding:12px 14px;margin-bottom:20px;font-size:13.5px;line-height:1.4;color:#3d3630}
+.um b{display:block;font:700 16.5px/1.25 Inter;color:var(--ink)}
+.um .i{width:32px;height:32px;color:var(--pap)}
+.num3{list-style:none;padding:0;margin:10px 0 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font:500 12.5px/1.3 Inter;color:#CFE0D6}
+.num3 li{padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.07)}
+.num3 b{display:block;font:700 30px/1 Fraunces,Georgia,serif;color:#F4B92F;margin-bottom:3px}
+/* bolinha amarela neon no botão de compra, igual à da proteína e da CNH (dono, 29/12/2026) */
+#desconto{gap:16px}
+#desconto::before{content:"";flex:none;width:15px;height:15px;border-radius:50%;background:#FFF04D;box-shadow:0 0 6px 2px #FFE100,0 0 20px 8px rgba(255,225,0,.75);animation:neon .8s ease-in-out infinite alternate}
+@keyframes neon{from{transform:scale(.8);box-shadow:0 0 3px 1px #FFE100,0 0 6px 2px rgba(255,225,0,.35)}to{transform:scale(1.15)}}
 .garmini{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:500 14.5px/1.4 Inter}
 .garmini .i{color:var(--ver);width:22px;height:22px}
 .oferta .btn{font-size:17.5px;padding:20px 16px;text-transform:uppercase;letter-spacing:.01em;animation:pulsa 1.6s ease-in-out infinite}
 @keyframes pulsa{0%,100%{transform:scale(1);box-shadow:0 10px 24px -10px rgba(27,122,67,.7)}50%{transform:scale(1.025);box-shadow:0 16px 34px -8px rgba(27,122,67,.85)}}
-@media (prefers-reduced-motion:reduce){.oferta .btn{animation:none}}
+@media (prefers-reduced-motion:reduce){.oferta .btn,#desconto::before{animation:none}}
 .pag{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;list-style:none;padding:0}
 .pag li{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font:500 13px Inter;color:#3d3630}
 .pag .i{width:17px;height:17px}
 .dv{grid-column:1/-1;padding:24px 20px 26px;border-top:1px solid var(--line)}
 .dv h4{font:700 17px Inter;margin-bottom:12px}
 .dv dl{display:grid;gap:12px}
-@media(min-width:861px){.dv{padding:32px 42px 34px}.dv dl{grid-template-columns:1fr 1fr;gap:18px 44px}}
+@media(min-width:861px){.lado{grid-row:1/3}.dv{grid-column:2;padding:26px 42px 30px}}
 .dv dt{font:700 15px/1.35 Inter}
 .dv dd{margin:2px 0 0;font-size:14.5px;line-height:1.5;color:var(--mut)}
 .dv a{display:inline-block;margin-top:14px;padding:6px 0;font:700 14.5px Inter;color:#075E54}
@@ -162,7 +182,8 @@ section{padding:34px 0}
 /* barra de confiança */
 .tb{background:#16382C;color:#FBE7B8;font:500 13px/34px Inter;text-align:center;white-space:nowrap;overflow:hidden}
 .tb span+span::before{content:"\00B7";margin:0 10px;opacity:.6}
-@media(max-width:640px){.tb{font-size:12px}.tb .so{display:none}}
+@media(max-width:640px){.tb{font-size:11.5px}.tb .so{display:none}.tb span+span::before{margin:0 7px}}
+@media(max-width:379px){.tb{font-size:10.5px}}
 
 /* dúvidas */
 .duv{max-width:720px}
@@ -182,7 +203,18 @@ footer a{color:inherit}
 .barra div b{display:block;font:700 21px/1 Fraunces,serif;color:var(--ink)}
 .barra .btn{padding:13px 18px;font-size:15px;flex:1;max-width:320px}
 
+/* WhatsApp de suporte (dono, 29/12/2026): bola verde no celular, com o número escrito no computador; sobe quando a barra de compra aparece */
+.zap{position:fixed;right:14px;bottom:14px;z-index:8;display:flex;align-items:center;gap:11px;border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;font:700 14px/1.2 Inter;box-shadow:0 16px 36px -14px rgba(30,26,23,.6),0 0 0 1px var(--line);transition:bottom .3s}
+.zap i{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:50%;background:#25D366}
+.zap svg{width:29px;height:29px;fill:#fff}
+.zap span{display:none}
+.zap small{display:block;margin-top:2px;font-weight:500;font-size:12px;color:var(--mut)}
+.barra.on~.zap{bottom:86px}
+footer .at{margin-top:14px;font-size:13.5px;line-height:1.9}
+
+@media (min-width:1640px){.zap{padding:8px 18px 8px 8px}.zap i{width:42px;height:42px}.zap svg{width:23px;height:23px}.zap span{display:block}}
 @media (min-width:860px){
+ .zap{right:18px;bottom:18px}
  section{padding:72px 0}
  .heroi .w{max-width:800px;text-align:center}
  .heroi .btn{display:inline-flex}.heroi p.s{margin-left:auto;margin-right:auto}.chips{justify-content:center}
@@ -197,10 +229,10 @@ footer a{color:inherit}
  .linhas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;overflow:visible;margin:0;padding:0}
  .linhas li{max-width:none}
  .desliza{display:none}
- .passos{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-template-columns:1fr 1fr;gap:0 56px;max-width:none}
- .passos li:nth-child(4)::after{display:none}
+ .passos{grid-template-columns:1fr 1fr;gap:12px;padding:20px}
+ .passos li{padding:16px 18px}.passos li:first-child{grid-column:1/-1}
  .conta{grid-template-columns:1fr 1fr;gap:48px}
- .of2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lado{padding:38px 34px}.cx{padding:38px 42px;display:flex;flex-direction:column;justify-content:center}
+ .of2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lado{padding:38px 34px}.cx{padding:38px 42px 30px}
  body{padding-bottom:0}.barra{display:none}
 }
 </style>
@@ -219,9 +251,17 @@ footer a{color:inherit}
  <symbol id="cartao" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
  <symbol id="boleto" viewBox="0 0 24 24"><path d="M5 5v14M8 5v14M11 5v14M14 5v14M17 5v14M19.5 5v14"/></symbol>
  <symbol id="seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="infinito" viewBox="0 0 24 24"><path d="M12 12c-2-2.700-3.600-4-5.500-4a4 4 0 000 8c1.900 0 3.500-1.300 5.500-4zm0 0c2 2.700 3.600 4 5.500 4a4 4 0 000-8c-1.900 0-3.500 1.300-5.500 4z"/></symbol>
+ <symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8.500 15l2.500 2.500 4.500-4.500"/></symbol>
+ <symbol id="balanca" viewBox="0 0 24 24"><path d="M6 10h12l1.500 9a1.500 1.500 0 01-1.500 2H6a1.500 1.500 0 01-1.500-2zM8 10V7h8v3M5 7h14M12 17v-3.500"/><circle cx="12" cy="17" r=".6"/></symbol>
+ <symbol id="pote" viewBox="0 0 24 24"><path d="M8 3h8v3H8zM7.500 6h9a1.500 1.500 0 011.500 1.500V19a2 2 0 01-2 2H8a2 2 0 01-2-2V7.500A1.500 1.500 0 017.500 6zM9 11h6v5H9z"/></symbol>
+ <symbol id="gota" viewBox="0 0 24 24"><path d="M12 3c3.200 4 6 7 6 11a6 6 0 01-12 0c0-4 2.800-7 6-11zM9.500 14.500a2.500 2.500 0 002.500 2.500"/></symbol>
+ <symbol id="fala" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></symbol>
+ <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9.500 14.500l2 2 4-4"/></symbol>
+ <symbol id="zap" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.200 19.600L3 29l6.600-1.700A13 13 0 1 0 16 3zm0 23.700c-2 0-4-.600-5.700-1.600l-.400-.200-3.900 1 1-3.800-.300-.400A10.700 10.700 0 1 1 16 26.700zm5.900-8c-.300-.200-1.900-1-2.200-1-.300-.100-.500-.200-.700.200l-1 1.200c-.200.200-.400.200-.700.100a8.800 8.800 0 0 1-4.400-3.800c-.300-.600.300-.500 1-1.700.100-.200 0-.400 0-.600l-1-2.400c-.300-.600-.500-.500-.700-.500h-.600c-.200 0-.600.100-.900.400-.300.300-1.100 1.100-1.100 2.700s1.200 3.200 1.300 3.400c.200.200 2.300 3.500 5.600 4.900 2.100.900 2.900 1 4 .800.600-.100 1.900-.800 2.200-1.500.300-.800.300-1.400.200-1.500l-.600-.300z"/></symbol>
 </svg>
 
-<p class="tb"><span>15 dias de garantia</span><span>Acesso na hora pelo e-mail</span><span class="so">Pagamento seguro pela Hotmart</span></p>
+<p class="tb"><span>15 dias de garantia</span><span>Receba na hora no e-mail ou pelo WhatsApp</span><span class="so">Pagamento seguro pela Hotmart</span></p>
 <header class="topo"><span>Edições Liberna</span><span>Manual digital · leitura no celular</span></header>
 
 <section class="heroi"><div class="w">
@@ -247,7 +287,7 @@ footer a{color:inherit}
    <li><svg class="i"><use href="#cel"/></svg>Lê no celular</li>
   </ul>
   <a class="btn" href="#oferta">Quero o manual por R$ 5,90 <svg class="i"><use href="#seta"/></svg></a>
-  <p class="sob"><svg class="i"><use href="#cad"/></svg>Pagamento único · acesso na hora, por e-mail</p>
+  <p class="sob"><svg class="i"><use href="#cad"/></svg>Pagamento único · receba no e-mail ou no WhatsApp</p>
  </div>
 </div></section>
 
@@ -272,7 +312,7 @@ footer a{color:inherit}
    <div><p class="k">Bônus 3</p><h3>30 Jeitos de Temperar Frango</h3><p>Para mostrar à cliente como usar o tempero que ela comprou.</p>
    <ul class="tem"><li><svg class="i"><use href="#ok"/></svg>Frigideira, forno, air fryer e churrasco</li><li><svg class="i"><use href="#ok"/></svg>Modo de preparo e ponto certo</li></ul></div></article>
  </div>
- <p class="pdf4"><svg class="i"><use href="#cel"/></svg><span><b>1 manual + 3 bônus = 4 livros em PDF</b>Chegam no seu e-mail quando o pagamento é aprovado. Abra no celular quantas vezes quiser.</span></p>
+ <p class="pdf4"><svg class="i"><use href="#cel"/></svg><span><b>1 manual + 3 bônus = 4 livros em PDF</b>Chegam no seu e-mail quando o pagamento é aprovado. Se preferir, a editora envia pelo WhatsApp. O acesso é vitalício.</span></p>
 </div></section>
 
 <section class="dentro"><div class="w">
@@ -295,13 +335,13 @@ footer a{color:inherit}
  <h3 class="pt"><i>2</i>O negócio, em 7 passos</h3>
  <p>O que fazer depois que o tempero está pronto.</p>
  <ol class="passos">
-  <li><b>Plano dos primeiros 7 dias</b><span>O que fazer em cada dia, até a primeira entrega.</span></li>
-  <li><b>Equipamentos</b><span>O essencial, o que ajuda e o que pode esperar, com preços.</span></li>
-  <li><b>Potes, lacre e rótulo</b><span>Qual embalagem usar em cada linha e o que escrever na etiqueta.</span></li>
-  <li><b>Higiene, conservação e validade</b><span>O que vai para a geladeira e o que nunca fazer.</span></li>
-  <li><b>Quanto cobrar</b><span>A conta do pote, com exemplo e ficha de custo.</span></li>
-  <li><b>Como vender</b><span>Mensagens prontas, amostra, kits, pontos de revenda e recompra.</span></li>
-  <li><b>Regularização</b><span>MEI e o que perguntar na vigilância sanitária da sua cidade.</span></li>
+  <li><svg class="i"><use href="#cal"/></svg><div><small></small><b>Plano dos primeiros 7 dias</b><span>O que fazer em cada dia, até a primeira entrega.</span></div></li>
+  <li><svg class="i"><use href="#balanca"/></svg><div><small></small><b>Equipamentos</b><span>O essencial, o que ajuda e o que pode esperar, com preços.</span></div></li>
+  <li><svg class="i"><use href="#pote"/></svg><div><small></small><b>Potes, lacre e rótulo</b><span>Qual embalagem usar em cada linha e o que escrever na etiqueta.</span></div></li>
+  <li><svg class="i"><use href="#gota"/></svg><div><small></small><b>Higiene, conservação e validade</b><span>O que vai para a geladeira e o que nunca fazer.</span></div></li>
+  <li><svg class="i"><use href="#calc"/></svg><div><small></small><b>Quanto cobrar</b><span>A conta do pote, com exemplo e ficha de custo.</span></div></li>
+  <li><svg class="i"><use href="#fala"/></svg><div><small></small><b>Como vender</b><span>Mensagens prontas, amostra, kits, pontos de revenda e recompra.</span></div></li>
+  <li><svg class="i"><use href="#doc"/></svg><div><small></small><b>Regularização</b><span>MEI e o que perguntar na vigilância sanitária da sua cidade.</span></div></li>
  </ol>
 </div></section>
 
@@ -323,10 +363,12 @@ footer a{color:inherit}
 <section class="oferta" id="oferta"><div class="w">
  <p class="k">O pacote completo</p>
  <h2>Um manual e três bônus, em um pagamento só.</h2>
+ <p class="lead">Você paga uma vez, recebe os 4 livros e fica com eles para sempre.</p>
  <div class="of2">
   <div class="lado">
    <h3>Você recebe</h3>
    <img class="kit" src="img/3d-kit.webp?v=2" alt="Os quatro livros: Tempero Caseiro que Vende, Chás e Infusões, Saladas no Pote e Jeitos de Temperar Frango" loading="lazy" width="1700" height="760">
+   <ul class="num3"><li><b>4</b>livros em PDF</li><li><b>200</b>receitas</li><li><b>284</b>páginas</li></ul>
    <ul class="rec">
     <li class="pri"><img src="img/3d-temperos.webp?v=2" alt="" loading="lazy" width="750" height="900"><div><span>Manual principal · 100 receitas</span><b>Tempero Caseiro que Vende</b><p>Receitas em gramas, pote, rótulo, validade, preço e venda.</p></div></li>
     <li><img src="img/3d-chas.webp?v=2" alt="" loading="lazy" width="750" height="900"><div><span>Bônus 1 · 40 chás</span><b>Chás e Infusões para Fazer e Vender</b><p>Saquinhos para vender junto.</p></div></li>
@@ -335,16 +377,18 @@ footer a{color:inherit}
    </ul>
   </div>
   <div class="cx">
+   <p class="um"><svg class="i"><use href="#pote"/></svg><span><b>Um pote vendido já paga o manual</b>No exemplo do livro, o pote custa R$ 5,55 para fazer e é vendido a R$ 12,00.</span></p>
    <h3>Tudo em um só pacote</h3>
    <ul class="ok4">
     <li><svg class="i"><use href="#ok"/></svg>1 manual e 3 bônus em PDF</li>
     <li><svg class="i"><use href="#ok"/></svg>200 receitas nos quatro livros</li>
-    <li><svg class="i"><use href="#ok"/></svg>Acesso na hora, pelo e-mail</li>
+    <li><svg class="i"><use href="#ok"/></svg>Receba no e-mail ou no WhatsApp</li>
     <li><svg class="i"><use href="#ok"/></svg>Garantia de 15 dias</li>
    </ul>
-   <p class="preco"><small>Você leva tudo por</small><b><sup>R$</sup>5,90</b><span>Pagamento único. Sem mensalidade.</span></p>
+   <p class="preco"><small>Você leva tudo de <s>R$ 9,99</s> por</small><b><sup>R$</sup>5,90</b><em>40% de desconto</em></p>
+   <p class="pgv"><span>Pagamento único</span><b><svg class="i"><use href="#infinito"/></svg>Acesso vitalício</b></p>
    <p class="garmini"><svg class="i"><use href="#escudo"/></svg>Não gostou? Em até 15 dias você pede o dinheiro de volta.</p>
-   <a class="btn compra" href="#oferta">Sim, quero garantir meu pacote agora!</a>
+   <a class="btn compra" id="desconto" href="#oferta"><span>Comprar com desconto agora</span></a>
    <ul class="pag">
     <li><svg class="i"><use href="#pix"/></svg>Pix</li>
     <li><svg class="i"><use href="#cartao"/></svg>Cartão de crédito</li>
@@ -354,7 +398,7 @@ footer a{color:inherit}
    <div class="dv"><h4>Antes de clicar</h4><dl>
     <div><dt>Nunca vendi nada. Serve para mim?</dt><dd>Serve. O manual começa do zero, com o que comprar, a primeira receita e o plano dos primeiros 7 dias.</dd></div>
     <div><dt>E se eu não gostar?</dt><dd>Você tem 15 dias para pedir o dinheiro de volta, direto na Hotmart.</dd></div>
-    <div><dt>Como eu recebo?</dt><dd>O acesso chega no seu e-mail depois do pagamento. No Pix e no cartão, costuma ser na hora. No boleto, depois que o banco confirma.</dd></div>
+    <div><dt>Como eu recebo?</dt><dd>O acesso chega no seu e-mail depois do pagamento. No Pix e no cartão, costuma ser na hora. No boleto, depois que o banco confirma. Prefere pelo WhatsApp? Chame a editora depois da compra.</dd></div>
     <div><dt>É seguro pagar?</dt><dd>O pagamento é feito na Hotmart. Os dados do seu cartão ficam com a Hotmart, não com a gente.</dd></div>
    </dl><a href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Tempero%20Caseiro%20que%20Vende." target="_blank" rel="noopener">Dúvida? Chame no WhatsApp</a></div>
  </div>
@@ -362,8 +406,8 @@ footer a{color:inherit}
  <ul class="selos">
   <li><a href="https://hotmart.com/pt-br/seguranca" target="_blank" rel="noopener"><svg class="i"><use href="#cad"/></svg>Pagamento processado pela Hotmart</a></li>
   <li><a href="https://refund.hotmart.com/" target="_blank" rel="noopener"><svg class="i"><use href="#escudo"/></svg>15 dias para pedir o reembolso</a></li>
-  <li><a href="#oferta"><svg class="i"><use href="#raio"/></svg>Acesso imediato por e-mail</a></li>
-  <li><a href="#oferta"><svg class="i"><use href="#cel"/></svg>PDF para ler no celular</a></li>
+  <li><a href="https://transparencyreport.google.com/safe-browsing/search?url=edicoesliberna.com.br" target="_blank" rel="noopener"><svg class="i"><use href="#ok"/></svg>Site conferido no Google Navegação Segura</a></li>
+  <li><a href="https://www.ssllabs.com/ssltest/analyze.html?d=edicoesliberna.com.br" target="_blank" rel="noopener"><svg class="i"><use href="#cad"/></svg>Conexão criptografada (teste o certificado)</a></li>
  </ul>
 </div></section>
 
@@ -371,6 +415,8 @@ footer a{color:inherit}
  <p class="k">Perguntas</p>
  <h2>Outras dúvidas</h2>
  <div style="margin-top:14px">
+ <details><summary>Não uso e-mail. Posso receber pelo WhatsApp?</summary><p>Pode. Depois da compra, chame a editora no <a href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Comprei%20o%20Tempero%20Caseiro%20que%20Vende%20e%20quero%20receber%20pelo%20WhatsApp." target="_blank" rel="noopener">WhatsApp (67) 98101-6297</a> e diga o nome usado na compra. Nós conferimos o pagamento e enviamos os 4 livros por lá.</p></details>
+ <details><summary>Por quanto tempo eu tenho acesso?</summary><p>Para sempre. O pagamento é único, sem mensalidade, e os 4 livros em PDF ficam com você.</p></details>
  <details><summary>Preciso de equipamento caro?</summary><p>Não. Para começar, uma balança de cozinha, um processador ou liquidificador, potes e etiquetas. O manual separa o que é essencial do que pode esperar.</p></details>
  <details><summary>Quanto eu vou ganhar?</summary><p>Depende do quanto você produz e vende, e ninguém pode prometer isso por você. O manual ensina a calcular o custo e a sobra de cada pote e mostra quantos potes você precisa vender para chegar à sua meta.</p></details>
  <details><summary>Posso vender tempero feito em casa?</summary><p>Muita gente começa assim. As regras de licença mudam de cidade para cidade, e o manual traz o que a norma da Anvisa para o pequeno produtor diz e a lista do que perguntar na vigilância sanitária do seu município.</p></details>
@@ -379,11 +425,13 @@ footer a{color:inherit}
 
 <footer>
  <p>Edições Liberna · <a href="https://edicoesliberna.com.br/">edicoesliberna.com.br</a></p>
+ <p class="at">Atendimento: <a href="https://wa.me/5567981016297" target="_blank" rel="noopener">WhatsApp (67) 98101-6297</a> · <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a><br><a href="https://refund.hotmart.com/" target="_blank" rel="noopener">Pedido de reembolso</a> · Venda, pagamento e entrega processados pela Hotmart.</p>
  <p style="margin-top:8px">Material de orientação. Não promete ganho e não substitui a vigilância sanitária do seu município. As fotos são ilustrativas.</p>
 <div class="siga-redes" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 12px;margin:24px auto 22px;color:inherit;text-align:center"><span style="font-size:14px;font-weight:600;margin-right:4px">Siga a gente</span><a href="https://www.instagram.com/edicoesliberna/" target="_blank" rel="noopener" aria-label="Instagram da Edições Liberna" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid currentColor;border-radius:50%;color:inherit;text-decoration:none;box-sizing:border-box"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a><a href="https://www.facebook.com/profile.php?id=61598025384938" target="_blank" rel="noopener" aria-label="Página do Tempero Caseiro no Facebook" title="Facebook" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid currentColor;border-radius:50%;color:inherit;text-decoration:none;box-sizing:border-box"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M13.2 21v-7.4h2.4l.4-2.9h-2.8V8.9c0-.8.3-1.4 1.4-1.4h1.5V5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.7v2.1H9.2v2.9h2.4V21z"/></svg></a></div>
 </footer>
 
-<div class="barra" id="barra"><div><b>R$ 5,90</b>100 receitas + 3 bônus</div><a class="btn compra" href="#oferta">Quero meu pacote</a></div>
+<div class="barra" id="barra"><div><b>R$ 5,90</b>100 receitas + 3 bônus</div><a class="btn compra" href="#oferta">Comprar com desconto</a></div>
+<a class="zap" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Tempero%20Caseiro%20que%20Vende." target="_blank" rel="noopener" aria-label="Suporte pelo WhatsApp" title="Suporte pelo WhatsApp: (67) 98101-6297"><i><svg aria-hidden="true"><use href="#zap"/></svg></i><span>Suporte pelo WhatsApp<small>(67) 98101-6297 · Edições Liberna</small></span></a>
 
 <script>
 // link do checkout da Hotmart: preencher quando o produto existir. Vazio = os botões levam até a oferta.
