@@ -114,10 +114,15 @@ section{padding:34px 0}
 .nota{font-size:13px;color:var(--mut);text-align:center}
 
 /* conta */
-.conta{display:grid;gap:20px;align-items:center}
-.conta p{color:#3d3630}
-.sim{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px 18px;text-align:center}
-.sim .sim-q{font:700 15.5px Inter;color:var(--ink);margin-bottom:12px}
+.conta{display:grid;gap:22px;align-items:center;background:#16382C;color:#fff;border-radius:24px;padding:28px 14px 14px;box-shadow:0 24px 48px -30px rgba(22,56,44,.9)}
+.conta>div:first-child{padding:0 8px}
+.conta .k{color:#F4B92F}
+.conta h2 em{font-style:normal;color:#F4B92F}
+.conta h2,.sim .sim-q{text-wrap:balance}
+.conta p{color:#DCE8E1}
+.sim{background:var(--card);color:var(--ink);border-radius:18px;padding:0 16px 18px;text-align:center;overflow:hidden}
+.sim .sim-t{margin:0 -16px 18px;padding:15px 14px 16px;background:#F4B92F;color:var(--ink);font:700 clamp(20px,5.6vw,25px)/1.15 Fraunces,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+.sim .sim-q{font:600 15px Inter;color:var(--ink);margin-bottom:12px}
 .sim-b{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .sim-b button{font:700 21px/1 Inter;padding:15px 0;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
 .sim-b button[aria-pressed=true]{background:var(--ver);border-color:var(--ver);color:#fff}
@@ -131,8 +136,8 @@ section{padding:34px 0}
 .sim-bar em{position:absolute;left:95.2%;top:-22px;transform:translateX(-100%);font:700 12px/1 Inter;font-style:normal;color:var(--pap);white-space:nowrap;padding-right:5px}
 .sim-bar em::after{content:"";position:absolute;right:-1px;top:-2px;width:2px;height:40px;background:var(--pap)}
 .sim .sim-m{font:600 15px Inter;color:var(--mut);margin-bottom:14px}
-.sim .sim-m.top{color:var(--pap);font-weight:700;font-size:17px}
-.sim .nota{font-size:12.5px;line-height:1.45}
+.sim .sim-m.top{display:inline-block;background:#F4B92F;color:var(--ink);font-weight:700;font-size:16.5px;padding:9px 18px;border-radius:99px}
+.sim .nota{font-size:12.5px;line-height:1.45;color:var(--mut)}
 
 /* oferta em duas colunas (23/12/2026, dono: igual à página da proteína): lado verde = o que recebe; lado branco = preço, garantia, botão e dúvidas */
 .of2{display:grid;grid-template-columns:minmax(0,1fr);border-radius:24px;overflow:hidden;background:var(--card);margin-top:22px;box-shadow:0 30px 60px -34px rgba(60,35,15,.55)}
@@ -244,7 +249,7 @@ footer .at{margin-top:14px;font-size:13.5px;line-height:1.9}
  .desliza{display:none}
  .passos{grid-template-columns:1fr 1fr;gap:12px;padding:20px}
  .passos li{padding:16px 18px}.passos li:first-child{grid-column:1/-1}
- .conta{grid-template-columns:1fr 1fr;gap:48px}
+ .conta{grid-template-columns:1fr 1fr;gap:48px;padding:44px 44px 44px 40px}
  .of2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lado{padding:38px 34px}.cx{padding:38px 42px 30px}
  body{padding-bottom:0}.barra{display:none}
 }
@@ -354,14 +359,15 @@ footer .at{margin-top:14px;font-size:13.5px;line-height:1.9}
  </ol>
 </div></section>
 
-<section><div class="w conta">
+<section><div class="w"><div class="conta">
  <div>
   <p class="k">Faça a conta</p>
-  <h2>Quanto mais kits você vende, mais entra no mês.</h2>
-  <p style="margin-top:14px">O kit tem três potes de tempero. Na conta, ele está a R$ 35. Toque no número de kits que você vende por dia e veja quanto dá em 30 dias.</p>
+  <h2>Quanto mais kits você vende, <em>mais entra no mês.</em></h2>
+  <p style="margin-top:14px">Cada kit tem três potes de tempero e, na conta, sai por R$ 35. Toque no número de kits e veja quanto dá em 30 dias.</p>
  </div>
  <div class="sim" id="sim">
-  <p class="sim-q">Quantos kits você vende por dia?</p>
+  <p class="sim-t">Olha quanto pode entrar no seu mês</p>
+  <p class="sim-q">Toque em quantos kits você vende por dia</p>
   <div class="sim-b" role="group" aria-label="Kits vendidos por dia">
    <button type="button" data-k="1" aria-pressed="false">1</button><button type="button" data-k="2" aria-pressed="false">2</button><button type="button" data-k="3" aria-pressed="false">3</button><button type="button" data-k="4" aria-pressed="false">4</button><button type="button" data-k="5" aria-pressed="true">5</button>
   </div>
@@ -370,7 +376,7 @@ footer .at{margin-top:14px;font-size:13.5px;line-height:1.9}
   <p class="sim-m top" id="simm">Passou de R$ 5.000 no mês.</p>
   <p class="nota">É o valor das vendas, antes de descontar ingredientes e potes. É uma conta, não uma promessa: depende de quanto você vende.</p>
  </div>
-</div></section>
+</div></div></section>
 
 <section class="oferta" id="oferta"><div class="w">
  <p class="k">O pacote completo</p>
