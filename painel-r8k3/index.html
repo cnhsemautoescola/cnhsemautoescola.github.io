@@ -7,12 +7,12 @@
 <title>Painel da editora</title>
 <!-- Painel só do dono. Lê os contadores anônimos (abacus) das páginas de venda e da página da editora.
      Limite do serviço: 30 leituras a cada 10 s por internet. Todas as leituras passam por uma fila de 1 a cada 0,38 s (26 a cada 10 s);
-     a volta completa leva pouco mais de 1 minuto. Página nova no painel = uma linha em PAGINAS + o visitas.js nela. -->
+     a volta completa leva cerca de 2 minutos. Página nova no painel = uma linha em PAGINAS + o visitas.js nela. -->
 <style>
 *{box-sizing:border-box}body{margin:0;background:#FAF6EF;color:#1E1A17;font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1200px;margin:0 auto;padding:14px 10px 30px}.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 14px;align-items:start}
 section{min-width:0}h1{font-size:1.15em;margin:0 0 8px;min-height:2.7em;display:flex;align-items:end}h2{font-size:1em;margin:16px 0 5px}
-.on{background:var(--c);color:#fff;border-radius:14px;padding:14px 6px;text-align:center}.on b{display:block;font-size:clamp(46px,8vw,72px);line-height:1}
+.on{background:var(--c);color:#fff;border-radius:14px;padding:14px 6px;text-align:center}.on small{display:block;min-height:1.35em;font-size:.95em;font-weight:700}.on b{display:block;font-size:clamp(46px,8vw,72px);line-height:1}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}th,td{padding:8px 9px;text-align:right;border-bottom:1px solid #E7DDCF;font-variant-numeric:tabular-nums}
 th:first-child,td:first-child{text-align:left}thead th{font-size:.85em;color:#6B625A;vertical-align:bottom}tfoot td{font-weight:700;border:0;background:var(--f)}
 p{font-size:.9em;color:#6B625A;margin:8px 0}.erro{color:#B3200F;font-weight:700}
@@ -22,8 +22,8 @@ p{font-size:.9em;color:#6B625A;margin:8px 0}.erro{color:#B3200F;font-weight:700}
 </head>
 <body><main>
 <div class="grade" id="grade"></div>
-<p>Os números se atualizam sozinhos, um grupo por vez; a volta completa leva cerca de 1 minuto e meio (com o painel aberto em dois aparelhos, uns 2 ou 3). Quem fecha a página some do “agora” em até 3 minutos. “Clique em comprar” é clique no botão, não é venda: a venda aparece na Hotmart.</p>
-<p>Este aparelho não entra na contagem. Proteína: visitas desde 22/12, soma por dia e tempo desde 24/12. Temperos: tudo desde 24/12 à noite. CNH, enfermagem, devocional e editora: tudo desde 27/12. Portão na Foto: tudo desde 29/12 à noite; no uso do aplicativo cada aparelho conta uma vez só, e “no site agora” soma a página e o aplicativo.</p>
+<p>Os números se atualizam sozinhos, um grupo por vez; a volta completa leva cerca de 2 minutos (com o painel aberto em dois aparelhos, uns 4). Quem fecha a página some do “agora” em até 3 minutos. “Clique em comprar” é clique no botão, não é venda: a venda aparece na Hotmart.</p>
+<p>Este aparelho não entra na contagem. TikTok e YouTube: separados desde 30/12; antes estavam em “Direto e outros”. Proteína: visitas desde 22/12, soma por dia e tempo desde 24/12. Temperos: tudo desde 24/12 à noite. CNH, enfermagem, devocional e editora: tudo desde 27/12. Portão na Foto: tudo desde 29/12 à noite; no uso do aplicativo cada aparelho conta uma vez só, e “no site agora” soma a página e o aplicativo.</p>
 </main>
 <script>
 try { localStorage.nossa = 1; } catch (e) {}
@@ -38,8 +38,8 @@ const LIVROS = [['receitas-proteicas', '100 Receitas'], ['cnh', 'CNH'], ['enferm
     { ns: 'liberna-devocional', url: '/devocional/', nome: 'Devocional: Entre o Luto e a Saudade', desde: '27/12', c: '#1F5A47', f: '#DCEBE4' },
     { ns: 'liberna-portao', url: 'https://portaonafoto.netlify.app/?nossa', nome: 'Portão na Foto (aplicativo)', desde: '29/12', c: '#C8450B', f: '#FBE3D6', app: APP },  // ?nossa: o site fica em outro endereço e marca este aparelho lá
     { ns: 'liberna-editora', url: '/', nome: 'Loja da editora', desde: '27/12', c: '#33413C', f: '#DDE6E1', livros: LIVROS }],
-  ORIGENS = [['ig', 'Instagram'], ['fb', 'Facebook'], ['zap', 'WhatsApp'], ['org', 'Direto e outros']], MARCAS = [0, 10, 20, 40, 60, 120];
-document.getElementById('grade').innerHTML = PAGINAS.map((l, i) => `<section id="s${i}" style="--c:${l.c};--f:${l.f}"><h1>${l.nome}</h1><div class="on" role="status"><b data-on>–</b><span data-onl>no site agora</span></div>
+  ORIGENS = [['ig', 'Instagram'], ['fb', 'Facebook'], ['zap', 'WhatsApp'], ['tt', 'TikTok'], ['yt', 'YouTube'], ['org', 'Direto e outros']], MARCAS = [0, 10, 20, 40, 60, 120];
+document.getElementById('grade').innerHTML = PAGINAS.map((l, i) => `<section id="s${i}" style="--c:${l.c};--f:${l.f}"><h1>${l.nome}</h1><div class="on" role="status"><b data-on>–</b><span data-onl>no site agora</span><small data-onde></small></div>
   <p data-hora>Carregando…</p><a class="ir" href="${l.url}" target="_blank" rel="noopener" aria-label="Abrir o site: ${l.nome}">Abrir o site</a><h2>Hoje</h2><table data-hoje></table><h2>Desde ${l.desde}</h2><table data-total></table>${l.livros ? '<h2>Qual produto abriram</h2><table data-livros></table><h2>Clique em comprar na loja (desde 30/12)</h2><table data-compras></table>' : ''}${l.app ? '<h2>Uso do aplicativo</h2><table data-app></table>' : ''}<h2>Tempo na página</h2><table data-tempo></table></section>`).join('');
 const dorme = ms => new Promise(r => setTimeout(r, ms));
 let fila = Promise.resolve();
@@ -53,7 +53,10 @@ const dia = () => '-' + new Date(Date.now() - 4 * 36e5).toISOString().slice(0, 1
 const linha = l => `<tr>${l.map(x => `<td>${x}</td>`).join('')}</tr>`, cab = l => `<thead><tr>${l.map(x => `<th>${x}</th>`).join('')}</tr></thead>`;
 const origens = async (l, fim) => { const L = await Promise.all(ORIGENS.map(async ([o, n]) => [n, ...await Promise.all(['pagina', l.livros ? 'livro' : 'compra'].map(a => le(l.ns, `${o}-${a}${fim}`)))])), t = i => L.reduce((a, x) => a + x[i], 0);
   return cab(['De onde veio', 'Visitas', l.livros ? 'Abriu um produto' : 'Clique em comprar']) + `<tbody>${L.map(linha).join('')}</tbody><tfoot>${linha(['Total', t(1), t(2)])}</tfoot>`; };
-const agora = async (l, q) => { const m = Math.floor(Date.now() / 6e4), n = Math.max(...await Promise.all([m, m - 1].map(x => le(l.ns, 'on-' + x))));
+const agora = async (l, q) => { const m = Math.floor(Date.now() / 6e4), [a, b] = await Promise.all([m, m - 1].map(x => le(l.ns, 'on-' + x))), n = Math.max(a, b);
+  // De onde veio cada pessoa: lido só quando há alguém, no mesmo minuto do total, para a volta não ficar mais longa.
+  const onde = n ? await Promise.all(ORIGENS.map(async ([o, nome]) => [await le(l.ns, `on-${o}-${a >= b ? m : m - 1}`), nome])) : [];
+  q('onde').textContent = onde.filter(x => x[0]).map(x => x.join(' ')).join(' · ');
   q('on').textContent = n; q('onl').textContent = n === 1 ? 'pessoa no site agora' : 'pessoas no site agora'; };
 const hoje = async (l, q) => { q('hoje').innerHTML = await origens(l, dia()); };
 const resto = async (l, q) => { const [total, V, B] = await Promise.all([origens(l, ''), Promise.all(MARCAS.map(s => le(l.ns, 'tempo-' + s))), Promise.all((l.livros || l.app || []).map(async ([k, n]) => [n, ...await Promise.all([dia(), ''].map(d => le(l.ns, (l.app ? 'app-' : 'livro-') + k + d)))]))]);
