@@ -1,6 +1,7 @@
 // Contador anônimo lido no painel do dono: CNH, Super Manual, Anotação e página da editora. Só soma números, nada da pessoa.
 // Uso na página: <script defer src="/editora/visitas.js" data-ns="liberna-cnh"></script>
 // Não substitui os contadores antigos dessas páginas (funil.py da CNH, plantao-de-estudo da enfermagem). Proteína e temperos têm o próprio.
+import('/editora/faixa.js').catch(() => {});  // faixa "voltar à loja"; receitas e temperos chamam o faixa.js direto
 (() => {
   const ns = document.currentScript.dataset.ns, busca = location.search, de = document.referrer;
   // Prévia local, aparelho que abriu o painel (localStorage.nossa) e link antigo que a raiz desvia para a CNH não contam.
@@ -17,8 +18,9 @@
   setInterval(() => { if (document.hidden) return; seg++; if ([10, 20, 40, 60, 120].includes(seg)) soma('tempo-' + seg); }, 1000);
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]'); if (!a) return;
-    if (a.hostname === 'pay.hotmart.com') return conta(origem + '-compra');
-    const livro = ns === 'liberna-editora' && a.origin === location.origin && a.pathname.match(/^\/(.+)\/$/);  // /enfermagem/banco/ vira livro-enfermagem-banco
-    if (livro) { conta(origem + '-livro'); conta('livro-' + livro[1].replace('/', '-')); }
+    const loja = ns === 'liberna-editora', l = a.dataset?.l;  // data-l = produto do botão da loja
+    if (a.hostname === 'pay.hotmart.com') { conta(origem + '-compra'); if (loja && l) conta('compra-' + l); return; }
+    const livro = loja && (l || a.origin === location.origin && a.pathname.match(/^\/(.+)\/$/)?.[1].replace('/', '-'));  // /enfermagem/banco/ vira livro-enfermagem-banco
+    if (livro) { conta(origem + '-livro'); conta('livro-' + livro); }
   }, true);
 })();
