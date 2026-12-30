@@ -455,13 +455,14 @@ footer .at{margin-top:14px;font-size:13.5px;line-height:1.9}
 const CHECKOUT = "https://pay.hotmart.com/U109113905U?checkoutMode=10"; // checkoutMode=10 = página com os 4 extras
 // Contador anônimo (o mesmo da página da proteína): soma 1 em "origem-pagina" e "origem-compra", sem dado da pessoa. O dono lê em /painel-r8k3/.
 // Origem: ?o=ig|fb|zap no link, ou de onde a pessoa veio; fbclid = clique vindo da Meta (anúncio ou post). Segue para a Hotmart em src.
-const origem = (location.search.match(/[?&]o=(ig|zap|fb)\b/) || [])[1] || (/instagram/i.test(document.referrer) ? "ig" : /facebook|fb\.|fbclid/i.test(document.referrer + location.search) ? "fb" : "org");
+const origem = (location.search.match(/[?&]o=(ig|zap|fb|tt|yt)\b/) || [])[1] || (/tiktok|ttclid|musical_ly|bytedance|trill_/i.test(document.referrer + location.search + navigator.userAgent) ? "tt" : /youtu/i.test(document.referrer + location.search) ? "yt"
+  : /instagram/i.test(document.referrer) ? "ig" : /facebook|fb\.|fbclid/i.test(document.referrer + location.search) ? "fb" : "org");
 const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage[k]; } catch (e) {} };
 // Aparelho que abriu o painel fica com localStorage.nossa e não é contado; prévia local também não.
 const nosso = (() => { try { return localStorage.nossa; } catch (e) {} })();
 const soma = k => location.hostname.endsWith("edicoesliberna.com.br") && !nosso && fetch("https://abacus.jasoncameron.dev/hit/tempero-caseiro/" + k, { keepalive: true, mode: "no-cors" }).catch(() => {});
 const conta = k => { soma(origem + "-" + k); soma(origem + "-" + k + "-" + new Date(Date.now() - 4 * 36e5).toISOString().slice(0, 10)); }; // dia na hora de MS
-const online = () => { const m = "on-" + Math.floor(Date.now() / 6e4); if (document.hidden || memo("min") === m) return; memo("min", m); soma(m); };
+const online = () => { const m = "" + Math.floor(Date.now() / 6e4); if (document.hidden || memo("min") === m) return; memo("min", m); soma("on-" + m); soma("on-" + origem + "-" + m); };
 online(); setInterval(online, 3e4); document.addEventListener("visibilitychange", online);
 conta("pagina");
 let seg = 0; soma("tempo-0");
