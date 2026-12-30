@@ -27,7 +27,7 @@ p{font-size:.9em;color:#6B625A;margin:8px 0}.erro{color:#B3200F;font-weight:700}
 </main>
 <script>
 try { localStorage.nossa = 1; } catch (e) {}
-const LIVROS = [['receitas-proteicas', '100 Receitas'], ['cnh', 'CNH'], ['enfermagem-banco', 'Super Manual'], ['enfermagem-anotacao', 'Anotação'], ['temperos', 'Temperos'], ['devocional', 'Devocional']],
+const LIVROS = [['receitas-proteicas', '100 Receitas'], ['cnh', 'CNH'], ['enfermagem-banco', 'Super Manual'], ['enfermagem-anotacao', 'Anotação'], ['temperos', 'Temperos'], ['devocional', 'Devocional'], ['portao', 'Portão na Foto']],
   APP = [['abriu', 'Abriu o teste grátis'], ['exemplo', 'Testou com a casa de exemplo'], ['foto', 'Pôs a própria foto'], ['enviou', 'Mandou ou baixou a imagem'], ['trava', 'Tocou em função paga'], ['liberou', 'Ativou o código (comprou)']],
   PAGINAS = [
     { ns: 'proteina-na-medida', url: '/receitas-proteicas/', nome: '100 Receitas Proteicas', desde: '22/12', c: '#8E1A3F', f: '#FFE2A0' },
@@ -37,10 +37,10 @@ const LIVROS = [['receitas-proteicas', '100 Receitas'], ['cnh', 'CNH'], ['enferm
     { ns: 'liberna-anotacao', url: '/enfermagem/anotacao/', nome: 'Enfermagem: Anotação do Técnico', desde: '27/12', c: '#4B2A73', f: '#E8DEF3' },
     { ns: 'liberna-devocional', url: '/devocional/', nome: 'Devocional: Entre o Luto e a Saudade', desde: '27/12', c: '#1F5A47', f: '#DCEBE4' },
     { ns: 'liberna-portao', url: 'https://portaonafoto.netlify.app/?nossa', nome: 'Portão na Foto (aplicativo)', desde: '29/12', c: '#C8450B', f: '#FBE3D6', app: APP },  // ?nossa: o site fica em outro endereço e marca este aparelho lá
-    { ns: 'liberna-editora', url: '/', nome: 'Página da editora', desde: '27/12', c: '#33413C', f: '#DDE6E1', livros: LIVROS }],
+    { ns: 'liberna-editora', url: '/', nome: 'Loja da editora', desde: '27/12', c: '#33413C', f: '#DDE6E1', livros: LIVROS }],
   ORIGENS = [['ig', 'Instagram'], ['fb', 'Facebook'], ['zap', 'WhatsApp'], ['org', 'Direto e outros']], MARCAS = [0, 10, 20, 40, 60, 120];
 document.getElementById('grade').innerHTML = PAGINAS.map((l, i) => `<section id="s${i}" style="--c:${l.c};--f:${l.f}"><h1>${l.nome}</h1><div class="on" role="status"><b data-on>–</b><span data-onl>no site agora</span></div>
-  <p data-hora>Carregando…</p><a class="ir" href="${l.url}" target="_blank" rel="noopener" aria-label="Abrir o site: ${l.nome}">Abrir o site</a><h2>Hoje</h2><table data-hoje></table><h2>Desde ${l.desde}</h2><table data-total></table>${l.livros ? '<h2>Qual livro abriram</h2><table data-livros></table>' : ''}${l.app ? '<h2>Uso do aplicativo</h2><table data-app></table>' : ''}<h2>Tempo na página</h2><table data-tempo></table></section>`).join('');
+  <p data-hora>Carregando…</p><a class="ir" href="${l.url}" target="_blank" rel="noopener" aria-label="Abrir o site: ${l.nome}">Abrir o site</a><h2>Hoje</h2><table data-hoje></table><h2>Desde ${l.desde}</h2><table data-total></table>${l.livros ? '<h2>Qual produto abriram</h2><table data-livros></table><h2>Clique em comprar na loja (desde 30/12)</h2><table data-compras></table>' : ''}${l.app ? '<h2>Uso do aplicativo</h2><table data-app></table>' : ''}<h2>Tempo na página</h2><table data-tempo></table></section>`).join('');
 const dorme = ms => new Promise(r => setTimeout(r, ms));
 let fila = Promise.resolve();
 // Uma leitura por vez, no mínimo 0,38 s cada. 429 = limite gasto (painel aberto em outro aparelho da mesma internet): espera 2 s e repete a mesma.
@@ -52,12 +52,13 @@ const le = (ns, k) => { const p = fila.then(async () => { let r, n = 0;
 const dia = () => '-' + new Date(Date.now() - 4 * 36e5).toISOString().slice(0, 10);  // hora de MS
 const linha = l => `<tr>${l.map(x => `<td>${x}</td>`).join('')}</tr>`, cab = l => `<thead><tr>${l.map(x => `<th>${x}</th>`).join('')}</tr></thead>`;
 const origens = async (l, fim) => { const L = await Promise.all(ORIGENS.map(async ([o, n]) => [n, ...await Promise.all(['pagina', l.livros ? 'livro' : 'compra'].map(a => le(l.ns, `${o}-${a}${fim}`)))])), t = i => L.reduce((a, x) => a + x[i], 0);
-  return cab(['De onde veio', 'Visitas', l.livros ? 'Clique em um livro' : 'Clique em comprar']) + `<tbody>${L.map(linha).join('')}</tbody><tfoot>${linha(['Total', t(1), t(2)])}</tfoot>`; };
+  return cab(['De onde veio', 'Visitas', l.livros ? 'Abriu um produto' : 'Clique em comprar']) + `<tbody>${L.map(linha).join('')}</tbody><tfoot>${linha(['Total', t(1), t(2)])}</tfoot>`; };
 const agora = async (l, q) => { const m = Math.floor(Date.now() / 6e4), n = Math.max(...await Promise.all([m, m - 1].map(x => le(l.ns, 'on-' + x))));
   q('on').textContent = n; q('onl').textContent = n === 1 ? 'pessoa no site agora' : 'pessoas no site agora'; };
 const hoje = async (l, q) => { q('hoje').innerHTML = await origens(l, dia()); };
 const resto = async (l, q) => { const [total, V, B] = await Promise.all([origens(l, ''), Promise.all(MARCAS.map(s => le(l.ns, 'tempo-' + s))), Promise.all((l.livros || l.app || []).map(async ([k, n]) => [n, ...await Promise.all([dia(), ''].map(d => le(l.ns, (l.app ? 'app-' : 'livro-') + k + d)))]))]);
-  q('total').innerHTML = total; if (l.livros || l.app) q(l.app ? 'app' : 'livros').innerHTML = cab([l.app ? 'Pessoas que' : 'Livro', 'Hoje', 'Desde ' + l.desde]) + `<tbody>${B.map(linha).join('')}</tbody>`;
+  q('total').innerHTML = total; if (l.livros || l.app) q(l.app ? 'app' : 'livros').innerHTML = cab([l.app ? 'Pessoas que' : 'Produto', 'Hoje', 'Desde ' + l.desde]) + `<tbody>${B.map(linha).join('')}</tbody>`;
+  if (l.livros) q('compras').innerHTML = cab(['Produto', 'Hoje', 'Desde 30/12']) + `<tbody>${(await Promise.all(l.livros.map(async ([k, n]) => [n, ...await Promise.all([dia(), ''].map(d => le(l.ns, 'compra-' + k + d)))]))).map(linha).join('')}</tbody>`;
   q('tempo').innerHTML = cab(['Ficou pelo menos', 'Pessoas', 'De cada 100']) + `<tbody>${MARCAS.map((s, i) => linha([i ? s + ' segundos' : 'Abriu a página', V[i], V[0] ? Math.round(100 * V[i] / V[0]) : 0])).join('')}</tbody>`; };
 (async () => { for (;;) for (const grupo of [agora, hoje, agora, resto]) await Promise.all(PAGINAS.map(async (l, i) => {
   while (document.hidden) await dorme(1000);
