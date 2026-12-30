@@ -667,13 +667,14 @@ const PAGAR = 'a[href*="pay.hotmart.com"]';
 const memo = (k, v) => { try { return v ? sessionStorage[k] = v : sessionStorage[k]; } catch (e) {} };
 // Contador anônimo por origem (modelo da enfermagem): só soma 1 em "origem-pagina" ou "origem-compra", sem dado da pessoa. ?o=ig = link da bio.
 // Ler: https://abacus.jasoncameron.dev/get/proteina-na-medida/ig-pagina (ou ig-compra, org-pagina, org-compra). A origem segue para a Hotmart em src.
-const origem = (location.search.match(/[?&]o=(ig|zap|fb)\b/) || [])[1] || (/instagram/i.test(document.referrer) ? 'ig' : 'org');
+const origem = (location.search.match(/[?&]o=(ig|zap|fb|tt|yt)\b/) || [])[1] || (/tiktok|ttclid|musical_ly|bytedance|trill_/i.test(document.referrer + location.search + navigator.userAgent) ? 'tt' : /youtu/i.test(document.referrer + location.search) ? 'yt'
+  : /instagram/i.test(document.referrer) ? 'ig' : 'org');
 // Também soma por dia (hora de MS) e um "on-<minuto>" por aba aberta e visível: é o "online agora" do painel do dono (painel-r8k3/).
 // Aparelho que abriu o painel fica com localStorage.nossa e não é contado.
 const nosso = (() => { try { return localStorage.nossa; } catch (e) {} })();
 const soma = k => location.hostname.endsWith('edicoesliberna.com.br') && !nosso && fetch(`https://abacus.jasoncameron.dev/hit/proteina-na-medida/${k}`, { keepalive: true, mode: 'no-cors' }).catch(() => {});
 const conta = k => { soma(`${origem}-${k}`); soma(`${origem}-${k}-${new Date(Date.now() - 4 * 36e5).toISOString().slice(0, 10)}`); };
-const online = () => { const m = 'on-' + Math.floor(Date.now() / 6e4); if (document.hidden || memo('min') === m) return; memo('min', m); soma(m); };
+const online = () => { const m = '' + Math.floor(Date.now() / 6e4); if (document.hidden || memo('min') === m) return; memo('min', m); soma('on-' + m); soma(`on-${origem}-${m}`); };
 online(); setInterval(online, 3e4); document.addEventListener('visibilitychange', online);
 conta('pagina');
 $$(PAGAR).forEach(a => { a.href += '&src=' + origem; a.addEventListener('click', () => conta('compra')); });
