@@ -5,23 +5,25 @@
 <meta name="business-profile-verification" content="TzM_4h7ZocxH5N58-_syMMrboGHTZoxZVbf423tHWpM">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d1f4f">
-<title>Edições Liberna · Livros digitais práticos</title>
-<meta name="description" content="Edições Liberna: livros digitais de estudo, cozinha e renda extra, em linguagem simples. Conheça nossos títulos.">
+<title>Edições Liberna · Preparatórios, manuais e guias digitais</title>
+<meta name="description" content="Loja da Edições Liberna: preparatórios para o DETRAN e concurso de enfermagem, manuais de renda extra, receitas e devocional. Compra pela Hotmart, com 15 dias de garantia.">
 <link rel="canonical" href="https://edicoesliberna.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://edicoesliberna.com.br/">
-<meta property="og:title" content="Edições Liberna · Livros digitais práticos">
-<meta property="og:description" content="Livros digitais de estudo, cozinha e renda extra, em linguagem simples.">
+<meta property="og:title" content="Edições Liberna · Preparatórios, manuais e guias digitais">
+<meta property="og:description" content="Preparatórios, manuais de renda extra, receitas e devocional para aprender em casa.">
 <meta property="og:image" content="https://edicoesliberna.com.br/editora/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1f4f'/%3E%3Cpath d='M22 14v36h22' stroke='%23ffc83d' stroke-width='8' fill='none'/%3E%3C/svg%3E">
 <script>
 // Links antigos da raiz (bio, anúncios, e-mails com ?src= ou #ancora) eram do site da CNH: continuam indo para /cnh/. Só ?src= conta: o Instagram põe ?fbclid= e utm em todo link.
-if (new URLSearchParams(location.search).has("src") || (location.hash && !["#catalogo", "#sobre", "#contato"].includes(location.hash)))
+if (new URLSearchParams(location.search).has("src") || (location.hash && !["#catalogo", "#preparatorios", "#renda-extra", "#cozinha", "#devocional", "#sobre", "#contato"].includes(location.hash)))
   window.saindo = 1, location.replace("/cnh/" + location.search + location.hash);  // saindo: visitas.js não conta quem só passa por aqui
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- 24/12/2026, pedido do dono ("mais cara de profissional"): livros em 3D, sem emoji, catálogo em grade com a cor de cada livro.
+     30/12/2026, dono: vira LOJA por assunto, com compra direta na Hotmart (src=loja marca a venda) e a página de cada produto em "Ver o que vem".
+     Preço à vista junto da imagem é obrigatório em loja online (Lei 10.962/2004, art. 2º, III). Preço, cupom ou link mudou = mudar aqui também e rodar `python -X utf8 confere_loja.py`.
      Imagens: editora/livros.py. Kits com os bônus (26/12): editora/kits.py; antes em antigo-2026-12-26-antes-kits/. -->
 <style>
 :root{--marinho:#0d1f4f;--fundo:#081538;--azul:#1a3fa0;--ouro:#ffc83d;--papel:#f6f3ec;--ink:#131c36;--mut:#525c78;--linha:#dfe2ea;--f:Fraunces,Georgia,serif}
@@ -68,8 +70,11 @@ section{padding:clamp(72px,9vw,120px) 0}
 .liv h3{color:#fff;font-size:clamp(25px,2.3vw,30px);margin:6px 0 10px}
 .liv p{color:rgba(255,255,255,.86);font-size:16px;line-height:1.5;margin-bottom:16px}
 .liv .tx b{color:#fff;font-weight:600;font-size:15px;border:1.5px solid var(--d);border-radius:8px;padding:5px 12px;margin-bottom:20px}
-.liv a{margin-top:auto;text-decoration:none;background:#fff;color:var(--ink);font-weight:600;font-size:15.5px;border-radius:10px;padding:12px 20px}
-.liv a::after{content:"";position:absolute;inset:0}
+.grupo+.grupo{margin-top:clamp(60px,8vw,104px)}.gh{margin-bottom:clamp(22px,3vw,36px)}.gh p{margin-top:10px;font-size:18px}
+.pv{margin-top:auto;display:flex;align-items:baseline;gap:8px;color:#fff}.pv strong{font:600 34px/1 var(--f)}.pv small{font-size:16px}
+.ac{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;width:100%}.ac a{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:600;font-size:16px;border-radius:10px;padding:13px 18px}
+.cp{position:relative;z-index:1;background:var(--ouro);color:var(--marinho)}.cp:hover{background:#ffd868}.ver{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.ver::after{content:"";position:absolute;inset:0}/* o cartão inteiro abre a página do produto; só o botão amarelo vai para a Hotmart */
 
 .sobre{background:var(--papel)}
 .sobre .w{display:grid;gap:clamp(32px,6vw,88px)}
@@ -90,9 +95,10 @@ footer .w{display:grid;gap:32px}footer p{margin-top:12px;max-width:26em}
 footer ul{list-style:none;display:grid;gap:4px}footer li a{text-decoration:none;display:inline-block;padding:5px 0}footer li a:hover{color:#fff}footer b{display:block;color:#fff;font-weight:600;margin-bottom:8px}
 .fimr{border-top:1px solid rgba(255,255,255,.14);margin-top:36px;padding-top:22px;font-size:14px}
 
-@media(max-width:760px){nav a:not(:last-child){display:none}.estante a:first-child,.estante a:last-child{display:none}.bts .bt{flex:1 1 auto}}
-@media(min-width:760px){.grade{grid-template-columns:1fr 1fr}.liv .foto img{height:clamp(165px,20vw,250px)}.larga{grid-column:1/-1}.larga .foto{padding:44px 40px 12px}.larga .foto img{height:auto;max-height:330px}.larga .tx{padding:22px 40px 38px}.larga p{max-width:46em}}
+@media(max-width:760px){nav a:not(:last-child){display:none}.estante a:first-child,.estante a:last-child{display:none}.hero .bts{display:grid;grid-template-columns:1fr 1fr}.hero .bt{padding:14px 10px}.fale .bt{flex:1 1 auto}}
+@media(min-width:760px){.grade{grid-template-columns:1fr 1fr}.liv .foto img{height:clamp(165px,20vw,250px)}.larga{grid-column:1/-1}.larga .foto{padding:44px 40px 12px}.larga .foto img{height:auto;max-height:330px}.larga .tx{padding:22px 40px 38px}.larga p{max-width:46em}.larga .ac a{flex:0 1 auto;min-width:210px}}
 @media(min-width:1000px){
+ .tres{grid-template-columns:repeat(3,1fr)}.tres .foto{padding:32px 16px 8px}.tres .foto img{height:150px}.tres .tx{padding:18px 24px 26px}.tres h3{font-size:25px}.tres .ac{flex-direction:column}
  .sobre .w{grid-template-columns:.85fr 1.15fr}.sobre .cab{position:sticky;top:120px;align-self:start;margin:0}
  .compra .q{grid-template-columns:repeat(4,1fr)}.compra .q div{padding:32px 26px}
  .fale .w{grid-template-columns:1.2fr .8fr}.fale .bts{flex-direction:column}
@@ -105,15 +111,15 @@ footer ul{list-style:none;display:grid;gap:4px}footer li a{text-decoration:none;
 
 <header><div class="w">
   <a class="marca" href="/"><span class="selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15h9" stroke="#ffc83d" stroke-width="3.2" fill="none"/></svg></span>Edições Liberna</a>
-  <nav><a href="#catalogo">Livros</a><a href="#sobre">A editora</a><a href="#contato">Contato</a></nav>
+  <nav><a href="#preparatorios">Preparatórios</a><a href="#renda-extra">Renda extra</a><a href="#cozinha">Cozinha</a><a href="#devocional">Devocional</a><a href="#contato">Contato</a></nav>
 </div></header>
 
 <main>
 <div class="hero">
   <div class="w">
-    <h1>Livros digitais para aprender por conta própria.</h1>
-    <p>Estudo para provas, cozinha e renda extra, em linguagem simples e com o assunto organizado do começo ao fim.</p>
-    <div class="bts"><a class="bt ouro" href="#catalogo">Ver os livros</a><a class="bt vaza" href="#contato">Falar com a editora</a></div>
+    <h1>Preparatórios, manuais e guias para aprender em casa.</h1>
+    <p>Livros digitais em linguagem simples. Escolha o assunto e compre pela Hotmart. O acesso chega no seu e-mail.</p>
+    <div class="bts"><a class="bt vaza" href="#preparatorios">Preparatórios</a><a class="bt vaza" href="#renda-extra">Renda extra</a><a class="bt vaza" href="#cozinha">Cozinha</a><a class="bt vaza" href="#devocional">Devocional</a></div>
     <div class="estante">
       <a href="/temperos/"><img src="/editora/temperos.webp" alt="Tempero Caseiro que Vende"></a>
       <a href="/enfermagem/banco/"><img src="/editora/manual.webp" alt="Super Manual de Estudos de Enfermagem"></a>
@@ -126,32 +132,60 @@ footer ul{list-style:none;display:grid;gap:4px}footer li a{text-decoration:none;
 </div>
 
 <section id="catalogo"><div class="w">
-  <div class="cab"><h2>Nossos livros</h2><p>Escolha um título para ver tudo o que vem na compra.</p></div>
-  <div class="grade">
-    <article class="liv larga" style="--c:#8E1A3F;--l:#ff8a1f;--d:#ffdf9a">
-      <div class="foto"><img src="/editora/kit-receitas.webp" width="2028" height="600" alt="100 Receitas Proteicas e os 6 bônus" loading="lazy"></div>
-      <div class="tx"><span>Cozinha</span><h3>100 Receitas Proteicas para Quem Usa Mounjaro</h3><p>Porções pequenas, com a proteína de cada uma já calculada. Junto vêm marmitas, guia para comer fora, exercícios em casa, cardápio de 28 dias, listas de compras e o manual do app.</p><b>1 livro + 6 bônus</b><a href="/receitas-proteicas/">Conhecer o kit</a></div>
-    </article>
+  <div class="grupo" id="preparatorios">
+    <div class="gh"><h2>Preparatórios</h2><p>Para a prova do DETRAN, o concurso de enfermagem e a rotina do plantão.</p></div>
+    <div class="grade tres">
     <article class="liv" style="--c:#10285f;--l:#2f5fd0;--d:#ffd66b">
       <div class="foto"><img src="/editora/kit-cnh.webp?v=2" width="1707" height="600" alt="Manual da Primeira Habilitação e os 5 bônus" loading="lazy"></div>
-      <div class="tx"><span>Prova do DETRAN</span><h3>Manual da Primeira Habilitação</h3><p>As 6 matérias da prova teórica, com 225 questões comentadas. Junto vêm o simulador, o resumão em áudio, o guia do instrutor e os livros de placas e de mecânica.</p><b>1 manual + 5 bônus</b><a href="/cnh/">Conhecer o livro</a></div>
+      <div class="tx"><span>Prova do DETRAN</span><h3>Manual da Primeira Habilitação</h3><p>As 6 matérias da prova teórica, com 225 questões comentadas. Junto vêm o simulador, o resumão em áudio, o guia do instrutor e os livros de placas e de mecânica.</p><b>1 manual + 5 bônus</b><div class="pv"><strong>R$ 37,00</strong><small>à vista</small></div>
+        <div class="ac"><a class="cp" data-l="cnh" href="https://pay.hotmart.com/I108799445G?off=rn2ssrgj&amp;checkoutMode=10&amp;offDiscount=CNH1997&amp;src=loja" aria-label="Comprar com desconto: Manual da Primeira Habilitação">Comprar com desconto</a><a class="ver" data-l="cnh" href="/cnh/">Ver o que vem</a></div></div>
     </article>
     <article class="liv" style="--c:#5c1029;--l:#a8325a;--d:#ffd66b">
       <div class="foto"><img src="/editora/kit-manual.webp" width="1790" height="600" alt="Super Manual de Estudos de Enfermagem e os 5 bônus" loading="lazy"></div>
-      <div class="tx"><span>Concurso de enfermagem</span><h3>Super Manual de Estudos</h3><p>SUS, legislação, técnicas e clínica em 703 páginas. Junto vêm 592 questões comentadas, contas, dicionário, plano de 60 dias e simulador.</p><b>1 manual + 5 bônus</b><a href="/enfermagem/banco/">Conhecer o livro</a></div>
+      <div class="tx"><span>Concurso de enfermagem</span><h3>Super Manual de Estudos</h3><p>SUS, legislação, técnicas e clínica em 703 páginas. Junto vêm 592 questões comentadas, contas, dicionário, plano de 60 dias e simulador.</p><b>1 manual + 5 bônus</b><div class="pv"><strong>R$ 47,00</strong><small>à vista</small></div>
+        <div class="ac"><a class="cp" data-l="enfermagem-banco" href="https://pay.hotmart.com/C108949413W?offDiscount=SUPER2797&amp;src=loja" aria-label="Comprar com desconto: Super Manual de Estudos">Comprar com desconto</a><a class="ver" data-l="enfermagem-banco" href="/enfermagem/banco/">Ver o que vem</a></div></div>
     </article>
     <article class="liv" style="--c:#331a50;--l:#7a50ad;--d:#ffd66b">
       <div class="foto"><img src="/editora/kit-anotacao.webp" width="970" height="600" alt="Anotação de Enfermagem do Técnico, Dicionário de Termos e Contas do Plantão" loading="lazy"></div>
-      <div class="tx"><span>Rotina do plantão</span><h3>Anotação de Enfermagem do Técnico</h3><p>81 anotações prontas para adaptar, em 66 situações do plantão. O Dicionário de Termos e o Contas do Plantão vão junto.</p><b>1 livro + 2 bônus</b><a href="/enfermagem/anotacao/">Conhecer o livro</a></div>
+      <div class="tx"><span>Rotina do plantão</span><h3>Anotação de Enfermagem do Técnico</h3><p>81 anotações prontas para adaptar, em 66 situações do plantão. O Dicionário de Termos e o Contas do Plantão vão junto.</p><b>1 livro + 2 bônus</b><div class="pv"><strong>R$ 27,97</strong><small>à vista</small></div>
+        <div class="ac"><a class="cp" data-l="enfermagem-anotacao" href="https://pay.hotmart.com/L109084929F?checkoutMode=10&amp;offDiscount=ANOTA1997&amp;src=loja" aria-label="Comprar com desconto: Anotação de Enfermagem do Técnico">Comprar com desconto</a><a class="ver" data-l="enfermagem-anotacao" href="/enfermagem/anotacao/">Ver o que vem</a></div></div>
     </article>
+    </div>
+  </div>
+  <div class="grupo" id="renda-extra">
+    <div class="gh"><h2>Renda extra e trabalho</h2><p>Para aprender a fazer, pôr preço e vender o seu serviço.</p></div>
+    <div class="grade">
     <article class="liv" style="--c:#7a2a10;--l:#d06a34;--d:#ffe0a3">
       <div class="foto"><img src="/editora/kit-temperos.webp" width="1275" height="600" alt="Tempero Caseiro que Vende e os 3 bônus" loading="lazy"></div>
-      <div class="tx"><span>Renda extra</span><h3>Tempero Caseiro que Vende</h3><p>100 receitas em gramas, com pote, rótulo, validade e a conta do preço. Junto vêm chás, saladas no pote e jeitos de temperar frango.</p><b>1 manual + 3 bônus</b><a href="/temperos/">Conhecer o livro</a></div>
+      <div class="tx"><span>Aprenda a fazer e vender</span><h3>Tempero Caseiro que Vende</h3><p>100 receitas em gramas, com pote, rótulo, validade e a conta do preço. Junto vêm chás, saladas no pote e jeitos de temperar frango.</p><b>1 manual + 3 bônus</b><div class="pv"><strong>R$ 5,90</strong><small>à vista</small></div>
+        <div class="ac"><a class="cp" data-l="temperos" href="https://pay.hotmart.com/U109113905U?checkoutMode=10&amp;src=loja" aria-label="Comprar: Tempero Caseiro que Vende">Comprar</a><a class="ver" data-l="temperos" href="/temperos/">Ver o que vem</a></div></div>
     </article>
+    <article class="liv" style="--c:#16242e;--l:#3f5d70;--d:#ffb48a">
+      <div class="foto"><img src="/editora/kit-portao.webp" width="791" height="600" alt="Telas do aplicativo Portão na Foto: portão na foto da casa, orçamento e lista de corte" loading="lazy"></div>
+      <div class="tx"><span>Aplicativo para serralheiro</span><h3>Portão na Foto</h3><p>Mostre o portão pronto na foto da casa do cliente e mande no WhatsApp já com o preço. Depois, o aplicativo dá a lista de corte.</p><b>1 aplicativo, sem mensalidade</b><div class="pv"><strong>R$ 37,00</strong><small>à vista</small></div>
+        <div class="ac"><a class="cp" data-l="portao" href="https://pay.hotmart.com/W109286265Y?src=loja" aria-label="Comprar: Portão na Foto">Comprar</a><a class="ver" data-l="portao" href="https://portaonafoto.netlify.app/" target="_blank" rel="noopener">Testar grátis</a></div></div>
+    </article>
+    </div>
+  </div>
+  <div class="grupo" id="cozinha">
+    <div class="gh"><h2>Cozinha</h2><p>Receitas com a conta da proteína já feita.</p></div>
+    <div class="grade">
+    <article class="liv larga" style="--c:#8E1A3F;--l:#ff8a1f;--d:#ffdf9a">
+      <div class="foto"><img src="/editora/kit-receitas.webp" width="2028" height="600" alt="100 Receitas Proteicas e os 6 bônus" loading="lazy"></div>
+      <div class="tx"><span>Alimentação proteica</span><h3>100 Receitas Proteicas para Quem Usa Mounjaro</h3><p>Porções pequenas, com a proteína de cada uma já calculada. Junto vêm marmitas, guia para comer fora, exercícios em casa, cardápio de 28 dias, listas de compras e o manual do app.</p><b>1 livro + 6 bônus</b><div class="pv"><strong>R$ 27,00</strong><small>à vista</small></div>
+        <div class="ac"><a class="cp" data-l="receitas-proteicas" href="https://pay.hotmart.com/W108910520I?checkoutMode=10&amp;offDiscount=RECEITAS1997&amp;src=loja" aria-label="Comprar com desconto: 100 Receitas Proteicas para Quem Usa Mounjaro">Comprar com desconto</a><a class="ver" data-l="receitas-proteicas" href="/receitas-proteicas/">Ver o que vem</a></div></div>
+    </article>
+    </div>
+  </div>
+  <div class="grupo" id="devocional">
+    <div class="gh"><h2>Devocional</h2><p>Leitura cristã para os dias de luto.</p></div>
+    <div class="grade">
     <article class="liv larga" style="--c:#0f2f26;--l:#2e6a55;--d:#ebc98c">
       <div class="foto"><img src="/editora/kit-devocional.webp" width="371" height="600" alt="Entre o Luto e a Saudade, devocional cristão" loading="lazy"></div>
-      <div class="tx"><span>Devocional cristão</span><h3>Entre o Luto e a Saudade</h3><p>Leituras com versículo, reflexão e oração para quem perdeu alguém que amava. Um índice ajuda a encontrar a página pelo que dói hoje. Junto vêm as orações para as datas difíceis e o caderno de memórias.</p><b>1 livro + 2 bônus</b><a href="/devocional/">Conhecer o livro</a></div>
+      <div class="tx"><span>Devocional cristão</span><h3>Entre o Luto e a Saudade</h3><p>Leituras com versículo, reflexão e oração para quem perdeu alguém que amava. Um índice ajuda a encontrar a página pelo que dói hoje. Junto vêm as orações para as datas difíceis e o caderno de memórias.</p><b>1 livro + 2 bônus</b><div class="pv"><strong>R$ 49,90</strong><small>à vista</small></div>
+        <div class="ac"><a class="cp" data-l="devocional" href="https://pay.hotmart.com/Y109211463A?checkoutMode=10&amp;src=loja" aria-label="Comprar: Entre o Luto e a Saudade">Comprar</a><a class="ver" data-l="devocional" href="/devocional/">Ver o que vem</a></div></div>
     </article>
+    </div>
   </div>
 </div></section>
 
@@ -175,7 +209,7 @@ footer ul{list-style:none;display:grid;gap:4px}footer li a{text-decoration:none;
 </div></section>
 
 <section id="contato" class="fale"><div class="w">
-  <div><h2>Fale com a editora</h2><p>Dúvida sobre um livro, sobre a compra ou sobre o acesso? Escreva para a gente.</p></div>
+  <div><h2>Fale com a editora</h2><p>Dúvida sobre um produto, sobre a compra ou sobre o acesso? Escreva para a gente.</p></div>
   <div class="bts">
     <a class="bt ouro" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20um%20livro%20da%20Edi%C3%A7%C3%B5es%20Liberna." target="_blank" rel="noopener">WhatsApp (67) 98101-6297</a>
     <a class="bt vaza" href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a>
@@ -186,7 +220,7 @@ footer ul{list-style:none;display:grid;gap:4px}footer li a{text-decoration:none;
 <footer>
   <div class="w g">
     <div><a class="marca" href="/"><span class="selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15h9" stroke="#ffc83d" stroke-width="3.2" fill="none"/></svg></span>Edições Liberna</a><p>Livros digitais de estudo, cozinha e renda extra.</p></div>
-    <div><b>Livros</b><ul><li><a href="/cnh/">Primeira Habilitação</a></li><li><a href="/enfermagem/banco/">Super Manual de Enfermagem</a></li><li><a href="/enfermagem/anotacao/">Anotação de Enfermagem</a></li><li><a href="/temperos/">Tempero Caseiro que Vende</a></li><li><a href="/receitas-proteicas/">100 Receitas Proteicas</a></li><li><a href="/devocional/">Entre o Luto e a Saudade</a></li></ul></div>
+    <div><b>Produtos</b><ul><li><a href="/cnh/">Primeira Habilitação</a></li><li><a href="/enfermagem/banco/">Super Manual de Enfermagem</a></li><li><a href="/enfermagem/anotacao/">Anotação de Enfermagem</a></li><li><a href="/temperos/">Tempero Caseiro que Vende</a></li><li><a href="/receitas-proteicas/">100 Receitas Proteicas</a></li><li><a href="/devocional/">Entre o Luto e a Saudade</a></li><li><a data-l="portao" href="https://portaonafoto.netlify.app/" target="_blank" rel="noopener">Portão na Foto</a></li></ul></div>
     <div><b>Editora</b><ul><li><a href="https://wa.me/5567981016297" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:contato@edicoesliberna.com.br">E-mail</a></li><li><a href="https://refund.hotmart.com/" target="_blank" rel="noopener">Pedir reembolso</a></li><li><a href="/cnh/privacidade.html">Política de privacidade</a></li></ul></div>
   </div>
   <div class="w"><div class="siga-redes" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 12px;margin:24px auto 22px;color:inherit;text-align:center"><span style="font-size:14px;font-weight:600;margin-right:4px">Siga a gente</span><a href="https://www.instagram.com/edicoesliberna/" target="_blank" rel="noopener" aria-label="Instagram da Edições Liberna" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid currentColor;border-radius:50%;color:inherit;text-decoration:none;box-sizing:border-box"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a></div></div>
