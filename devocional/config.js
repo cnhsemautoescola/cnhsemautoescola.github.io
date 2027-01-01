@@ -8,7 +8,7 @@ window.CONFIG = {
   LINK_VIDEO: "",              // arquivo .mp4 do vídeo de apresentação; vazio = a seção do vídeo não aparece
   CAPA_VIDEO: "",              // imagem de capa do vídeo
 
-  WHATSAPP_SUPORTE: "5567981016297",              // o mesmo da página da editora
+  WHATSAPP_SUPORTE: "",              // vazio desde 01/01/2027: a editora atende só por e-mail
   EMAIL_SUPORTE: "contato@edicoesliberna.com.br",
 
   // Só preencha depois de configurar na Hotmart. Vazio ou zero = não aparece na página.
