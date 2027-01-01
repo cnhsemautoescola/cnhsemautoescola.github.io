@@ -222,7 +222,7 @@ details p{margin:0 0 20px;padding:0 4px;color:var(--mu);max-width:700px}details 
 .zp{width:1.05em;height:1.05em;fill:currentColor;stroke:none;vertical-align:-.15em;margin-right:.35em;color:#128C7E}.rodape .zp{color:#25D366}
 .zap{position:fixed;right:18px;bottom:18px;z-index:14;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:#fff;color:#2B0F1B;font:700 14px var(--sans);text-decoration:none;border:1px solid var(--li);box-shadow:0 14px 30px -14px rgba(58,13,34,.55);transition:bottom .35s,transform .2s}
 .zap:hover{transform:translateY(-2px)}.zap small{display:block;font:600 11px var(--sans);color:var(--mu)}
-.zap i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#25D366}.zap i svg{width:24px;height:24px;fill:#fff;stroke:none}
+.zap i{color:#fff;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#25D366}.zap i svg{width:24px;height:24px;fill:#fff;stroke:none}
 .fixa .p{font:600 21px/1 var(--serif);color:var(--f);white-space:nowrap;padding-right:14px;border-right:1px solid var(--li)}.fixa .p small{display:block;font:700 9.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:3px}
 .fixa .btn{flex:1;min-height:48px;padding:12px 14px;font-size:13px}
 
@@ -385,7 +385,7 @@ main{padding-top:32px}
 <a class="pula" href="#conteudo">Pular para o conteúdo</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-  <symbol id="zap" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+  <symbol id="env" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 5.500h18v13H3zM3.500 6l8.500 7 8.500-7"/></symbol><symbol id="zap" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
   <symbol id="seta" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
   <symbol id="escudo" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
@@ -405,7 +405,7 @@ main{padding-top:32px}
   <symbol id="selo" viewBox="0 0 24 24"><circle cx="12" cy="10" r="5.500"/><path d="m8.500 14.500-1.500 6 5-2.500 5 2.500-1.500-6"/></symbol>
 </svg>
 
-<header class="topo" id="topo"><div class="tb"><span>15 dias de garantia</span><span>Receba seu kit pelo e-mail ou pelo WhatsApp</span><span class="so">Pagamento seguro pela Hotmart</span></div><div class="wrap topo-in">
+<header class="topo" id="topo"><div class="tb"><span>15 dias de garantia</span><span>Receba seu kit pelo e-mail</span><span class="so">Pagamento seguro pela Hotmart</span></div><div class="wrap topo-in">
   <a class="marca" href="#" aria-label="100 Receitas Proteicas, Edições Liberna: início"><small>Edições Liberna</small>100 Receitas Proteicas</a>
   <nav aria-label="Seções da página"><a class="tx" href="#receitas">Receitas</a><a class="tx" href="#ferramentas">Ferramentas</a><a class="tx" href="#duvidas">Dúvidas</a><a class="btn mini" href="https://pay.hotmart.com/W108910520I?checkoutMode=10&amp;offDiscount=RECEITAS1997">Quero meu kit completo</a></nav>
 </div></header>
@@ -575,14 +575,14 @@ main{padding-top:32px}
       <p class="garmini"><svg class="i"><use href="#escudo"/></svg>Não gostou? Em até 15 dias você pede o dinheiro de volta.</p>
       <a class="btn" href="https://pay.hotmart.com/W108910520I?checkoutMode=10">Quero receber meu kit completo <svg class="i"><use href="#seta"/></svg></a>
       <a class="btn verde" id="desconto" href="https://pay.hotmart.com/W108910520I?checkoutMode=10&amp;offDiscount=RECEITAS1997"><span>Comprar com desconto<small>Desconto temporário de fim de ano</small></span> <svg class="i"><use href="#seta"/></svg></a>
-      <p class="micro">Compra segura pela Hotmart. Você recebe o kit no seu e-mail após a confirmação do pagamento ou, se preferir, pelo WhatsApp.</p>
+      <p class="micro">Compra segura pela Hotmart. Você recebe o kit no seu e-mail após a confirmação do pagamento.</p>
       <ul class="paga" aria-label="Formas de pagamento"><li><svg class="i"><use href="#cartao"/></svg>Cartão de crédito</li><li><svg class="i"><use href="#raio"/></svg>Pix</li><li><svg class="i"><use href="#tabela"/></svg>Boleto</li></ul>
       <div class="dv"><h4>Antes de clicar</h4><dl>
         <div><dt>Serve para mim?</dt><dd>São receitas de comida comum, em porção pequena, com a proteína de cada uma já calculada. Não é dieta nem tratamento.</dd></div>
         <div><dt>E se eu não gostar?</dt><dd>Você tem 15 dias para pedir o dinheiro de volta, direto na Hotmart.</dd></div>
-        <div><dt>Como eu recebo?</dt><dd>O acesso chega no seu e-mail depois do pagamento. No Pix e no cartão, costuma ser na hora. Prefere pelo WhatsApp? <a href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Comprei%20o%20kit%20100%20Receitas%20Proteicas%20e%20quero%20receber%20pelo%20WhatsApp." target="_blank" rel="noopener">Chame a editora</a> depois da compra e enviamos os arquivos por lá.</dd></div>
+        <div><dt>Como eu recebo?</dt><dd>O acesso chega no seu e-mail depois do pagamento. No Pix e no cartão, costuma ser na hora.</dd></div>
         <div><dt>É seguro pagar?</dt><dd>O pagamento é feito na Hotmart, por Pix, cartão ou boleto. Os dados do seu cartão ficam com a Hotmart, não com a gente.</dd></div>
-      </dl><a class="zp2" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20livro%20100%20Receitas%20Proteicas." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Dúvida? Chame no WhatsApp</a></div>
+      </dl><a class="zp2" href="mailto:contato@edicoesliberna.com.br?subject=D%C3%BAvida%20sobre%20livro%20100%20Receitas%20Proteicas"><svg aria-hidden="true"><use href="#env"/></svg>Dúvida? Escreva para a editora</a></div>
     </div>
   </div>
   <div class="gar rev" id="garantia">
@@ -608,13 +608,12 @@ main{padding-top:32px}
   <details><summary>Consigo acessar pelo celular?</summary><p>Sim. Os e-books são arquivos em PDF, que abrem no celular, no tablet e no computador. As ferramentas abrem no navegador do celular.</p></details>
   <details><summary>Preciso instalar algum aplicativo?</summary><p>Não. O PDF abre no leitor que o seu celular já tem e as quatro ferramentas funcionam direto no navegador.</p></details>
   <details><summary>Como receberei o produto?</summary><p>Depois da confirmação do pagamento, a Hotmart envia o acesso para o e-mail informado na compra. No Pix e no cartão a confirmação costuma ser imediata; no boleto, depende da compensação bancária.</p></details>
-  <details><summary>Não uso e-mail. Posso receber pelo WhatsApp?</summary><p>Pode. Depois da compra, chame a editora no <a href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Comprei%20o%20kit%20100%20Receitas%20Proteicas%20e%20quero%20receber%20pelo%20WhatsApp." target="_blank" rel="noopener"><svg class="zp" aria-hidden="true"><use href="#zap"/></svg>WhatsApp (67) 98101-6297</a> e diga o nome usado na compra. Nós conferimos o pagamento e enviamos os sete arquivos por lá. O formulário de pagamento da Hotmart pede um e-mail; se tiver dificuldade para preencher, chame a gente antes de comprar que ajudamos.</p></details>
   <details><summary>O pagamento é único?</summary><p>Sim. Você paga uma única vez, sem mensalidade e sem cobrança futura.</p></details>
   <details><summary>Por quanto tempo terei acesso?</summary><p>O acesso é vitalício. Os arquivos são seus: baixe e guarde no celular ou no computador. Eles também ficam disponíveis na sua conta da Hotmart, e o endereço das ferramentas vem dentro do livro.</p></details>
   <details><summary>Posso imprimir o material?</summary><p>Pode, para uso pessoal. Os livros foram diagramados para a tela do celular; as listas de compras, as etiquetas e os planejadores vêm em um arquivo próprio, em A4, feito para imprimir.</p></details>
   <details><summary>O e-book substitui um nutricionista?</summary><p>Não. O material é educativo e informativo. A quantidade de proteína certa para você é individual e deve ser definida pelo seu médico ou nutricionista.</p></details>
   <details><summary>Como funciona a garantia?</summary><p>Você tem 15 dias a partir da compra para pedir o reembolso. O pedido é feito em <a href="https://refund.hotmart.com/" target="_blank" rel="noopener">refund.hotmart.com</a>, com o código que está no e-mail de confirmação, ou pelo nosso atendimento.</p></details>
-  <details><summary>Como entro em contato com o suporte?</summary><p>Pelo <a href="https://wa.me/5567981016297" target="_blank" rel="noopener"><svg class="zp" aria-hidden="true"><use href="#zap"/></svg>WhatsApp (67) 98101-6297</a> ou pelo e-mail <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a>.</p></details>
+  <details><summary>Como entro em contato com o suporte?</summary><p>Pelo e-mail <a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a>.</p></details>
   </div>
 </div></section>
 
@@ -631,7 +630,6 @@ main{padding-top:32px}
     <div><span class="marca-r"><svg viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Logotipo da Edições Liberna"><rect width="40" height="40" rx="9" fill="#8E1A3F"/><path d="M14 9v21h14" stroke="#FFC945" stroke-width="4.4" fill="none"/></svg><span class="marca"><small>Editora digital</small>Edições Liberna</span></span>
       <p>100 Receitas Proteicas é uma publicação da Edições Liberna. Venda, pagamento e entrega processados pela Hotmart.</p></div>
     <div><h3>Atendimento</h3><ul>
-      <li><a href="https://wa.me/5567981016297" target="_blank" rel="noopener"><svg class="zp" aria-hidden="true"><use href="#zap"/></svg>WhatsApp (67) 98101-6297</a></li>
       <li><a href="mailto:contato@edicoesliberna.com.br">contato@edicoesliberna.com.br</a></li>
       <li><a href="https://edicoesliberna.com.br/">Catálogo da editora</a></li></ul></div>
     <div><h3>Informações</h3><ul>
@@ -650,7 +648,7 @@ main{padding-top:32px}
 </div></footer>
 
 <div class="fixa" id="fixa"><span class="p"><small>Kit completo</small>Com desconto</span><a class="btn" href="https://pay.hotmart.com/W108910520I?checkoutMode=10&amp;offDiscount=RECEITAS1997" tabindex="-1">Quero as receitas</a></div>
-<a class="zap" href="https://wa.me/5567981016297?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20livro%20100%20Receitas%20Proteicas." target="_blank" rel="noopener"><i><svg aria-hidden="true"><use href="#zap"/></svg></i><span>Suporte pelo WhatsApp<small>(67) 98101-6297 · Edições Liberna</small></span></a>
+<a class="zap" href="mailto:contato@edicoesliberna.com.br?subject=D%C3%BAvida%20sobre%20livro%20100%20Receitas%20Proteicas" aria-label="Suporte por e-mail"><i><svg aria-hidden="true"><use href="#env"/></svg></i><span>Suporte por e-mail<small>contato@edicoesliberna.com.br</small></span></a>
 
 
 <script src="leitor/dados.js?v=100"></script>
